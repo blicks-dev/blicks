@@ -158,6 +158,26 @@ const CASES: Case[] = [
 		title: 'button, link and label bound to a Loop field',
 		block: block( 'button', 'c1000010', { text: 'View trip', metadata: { bindings: { url: { source: 'blicks/item', args: { key: 'url' } } } } } ),
 	},
+	{
+		title: 'steps, across with a current step, label and status',
+		block: block( 'steps', 'h1000001', { current: 2, markerColour: 'primary', lineColour: '#E1E4E8', markerSize: 125, gap: 'roomy' }, [
+			block( 'step', 'h1000002', { state: 'done' }, [ block( 'heading', 'h1000003', { level: 3, content: 'Book' } ) ] ),
+			block( 'step', 'h1000004', { state: 'cur', label: 'Day <em>1</em>', status: 'Now & next <soon>' }, [ block( 'heading', 'h1000005', { level: 3, content: 'Meet' } ), block( 'text', 'h1000006', { content: 'At the hotel.' } ) ] ),
+			block( 'step', 'h1000007', { state: 'next', icon: 'flag' }, [ block( 'heading', 'h1000008', { level: 3, content: 'Home' } ) ] ),
+		] ),
+	},
+	{
+		title: 'steps, down with icons, square plain markers, dashed, labels, no tick',
+		block: block( 'steps', 'h1000009', { layout: 'down', marker: 'icons', icon: 'map-pin', markerShape: 'square', line: 'dashed', labels: true, tickDone: false }, [
+			block( 'step', 'h100000a', { label: 'Week 1' }, [ block( 'text', 'h100000b', { content: 'Arrive' } ) ] ),
+		] ),
+	},
+	{
+		title: 'steps, plain outlined zero-padded numbers, not joined, styled',
+		block: block( 'steps', 'h100000c', { markerShape: 'plain', outline: true, numbering: '01', join: false, line: 'dashed', blicks: { 'layout.gapRow': { default: { base: '24px' } } } }, [
+			block( 'step', 'h100000d', {}, [ block( 'heading', 'h100000e', { level: 4, content: 'One' } ) ] ),
+		] ),
+	},
 	{ title: 'list, plain bullets', block: block( 'list', 'f1000001', {}, [ block( 'list-item', 'f1000002', { content: 'Pack a <strong>light</strong> jacket' } ) ] ) },
 	{
 		title: 'list, icons in a row with a separator, item icons and states',

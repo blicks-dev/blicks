@@ -1055,6 +1055,165 @@
 		"markup": "<!-- wp:blicks/button {\"uniqueId\":\"c1000010\",\"text\":\"View trip\",\"metadata\":{\"bindings\":{\"url\":{\"source\":\"blicks/item\",\"args\":{\"key\":\"url\"}}}}} -->\n<a class=\"bl-button bl-c1000010 bl-button--default bl-button--default-size\" href=\"#\"><span class=\"bl-button__label\">View trip</span></a>\n<!-- /wp:blicks/button -->"
 	},
 	{
+		"title": "steps, across with a current step, label and status",
+		"block": {
+			"name": "blicks/steps",
+			"attributes": {
+				"uniqueId": "h1000001",
+				"current": 2,
+				"markerColour": "primary",
+				"lineColour": "#E1E4E8",
+				"markerSize": 125,
+				"gap": "roomy"
+			},
+			"innerBlocks": [
+				{
+					"name": "blicks/step",
+					"attributes": {
+						"uniqueId": "h1000002",
+						"state": "done"
+					},
+					"innerBlocks": [
+						{
+							"name": "blicks/heading",
+							"attributes": {
+								"uniqueId": "h1000003",
+								"level": 3,
+								"content": "Book"
+							},
+							"innerBlocks": []
+						}
+					]
+				},
+				{
+					"name": "blicks/step",
+					"attributes": {
+						"uniqueId": "h1000004",
+						"state": "cur",
+						"label": "Day <em>1</em>",
+						"status": "Now & next <soon>"
+					},
+					"innerBlocks": [
+						{
+							"name": "blicks/heading",
+							"attributes": {
+								"uniqueId": "h1000005",
+								"level": 3,
+								"content": "Meet"
+							},
+							"innerBlocks": []
+						},
+						{
+							"name": "blicks/text",
+							"attributes": {
+								"uniqueId": "h1000006",
+								"content": "At the hotel."
+							},
+							"innerBlocks": []
+						}
+					]
+				},
+				{
+					"name": "blicks/step",
+					"attributes": {
+						"uniqueId": "h1000007",
+						"state": "next",
+						"icon": "flag"
+					},
+					"innerBlocks": [
+						{
+							"name": "blicks/heading",
+							"attributes": {
+								"uniqueId": "h1000008",
+								"level": 3,
+								"content": "Home"
+							},
+							"innerBlocks": []
+						}
+					]
+				}
+			]
+		},
+		"markup": "<!-- wp:blicks/steps {\"uniqueId\":\"h1000001\",\"current\":2,\"gap\":\"roomy\",\"markerColour\":\"primary\",\"markerSize\":125,\"lineColour\":\"#E1E4E8\"} -->\n<ol class=\"bl-steps bl-h1000001 bl-steps--across bl-steps--numbers bl-steps--join bl-steps--tick bl-steps--has-current bl-steps--gap-roomy\" style=\"--bl-st-mc:var(--blicks-color-primary);--bl-st-ms:1.25;--bl-st-line:#E1E4E8\"><!-- wp:blicks/step {\"uniqueId\":\"h1000002\",\"state\":\"done\"} -->\n<li class=\"bl-step bl-h1000002 bl-step--done\"><span class=\"bl-step__marker\" aria-hidden=\"true\"></span><div class=\"bl-step__body\"><!-- wp:blicks/heading {\"uniqueId\":\"h1000003\",\"level\":3,\"content\":\"Book\"} -->\n<h3 class=\"bl-heading bl-h1000003\">Book</h3>\n<!-- /wp:blicks/heading --></div></li>\n<!-- /wp:blicks/step -->\n\n<!-- wp:blicks/step {\"uniqueId\":\"h1000004\",\"label\":\"Day \\u003cem\\u003e1\\u003c/em\\u003e\",\"state\":\"cur\",\"status\":\"Now \\u0026 next \\u003csoon\\u003e\"} -->\n<li class=\"bl-step bl-h1000004 bl-step--cur\" aria-current=\"step\"><span class=\"bl-step__marker\" aria-hidden=\"true\"></span><span class=\"bl-step__label\">Day <em>1</em></span><span class=\"bl-step__status\">Now &amp; next &lt;soon></span><div class=\"bl-step__body\"><!-- wp:blicks/heading {\"uniqueId\":\"h1000005\",\"level\":3,\"content\":\"Meet\"} -->\n<h3 class=\"bl-heading bl-h1000005\">Meet</h3>\n<!-- /wp:blicks/heading -->\n\n<!-- wp:blicks/text {\"uniqueId\":\"h1000006\",\"content\":\"At the hotel.\"} -->\n<p class=\"bl-text bl-h1000006\">At the hotel.</p>\n<!-- /wp:blicks/text --></div></li>\n<!-- /wp:blicks/step -->\n\n<!-- wp:blicks/step {\"uniqueId\":\"h1000007\",\"icon\":\"flag\",\"state\":\"next\"} -->\n<li class=\"bl-step bl-h1000007 bl-step--next bl-li-ic-flag\"><span class=\"bl-step__marker\" aria-hidden=\"true\"></span><div class=\"bl-step__body\"><!-- wp:blicks/heading {\"uniqueId\":\"h1000008\",\"level\":3,\"content\":\"Home\"} -->\n<h3 class=\"bl-heading bl-h1000008\">Home</h3>\n<!-- /wp:blicks/heading --></div></li>\n<!-- /wp:blicks/step --></ol>\n<!-- /wp:blicks/steps -->"
+	},
+	{
+		"title": "steps, down with icons, square plain markers, dashed, labels, no tick",
+		"block": {
+			"name": "blicks/steps",
+			"attributes": {
+				"uniqueId": "h1000009",
+				"layout": "down",
+				"marker": "icons",
+				"icon": "map-pin",
+				"markerShape": "square",
+				"line": "dashed",
+				"labels": true,
+				"tickDone": false
+			},
+			"innerBlocks": [
+				{
+					"name": "blicks/step",
+					"attributes": {
+						"uniqueId": "h100000a",
+						"label": "Week 1"
+					},
+					"innerBlocks": [
+						{
+							"name": "blicks/text",
+							"attributes": {
+								"uniqueId": "h100000b",
+								"content": "Arrive"
+							},
+							"innerBlocks": []
+						}
+					]
+				}
+			]
+		},
+		"markup": "<!-- wp:blicks/steps {\"uniqueId\":\"h1000009\",\"layout\":\"down\",\"marker\":\"icons\",\"icon\":\"map-pin\",\"tickDone\":false,\"line\":\"dashed\",\"labels\":true,\"markerShape\":\"square\"} -->\n<ol class=\"bl-steps bl-h1000009 bl-steps--down bl-steps--icons bl-li-ic-map-pin bl-steps--square bl-steps--join bl-steps--dashed bl-steps--labels\"><!-- wp:blicks/step {\"uniqueId\":\"h100000a\",\"label\":\"Week 1\"} -->\n<li class=\"bl-step bl-h100000a\"><span class=\"bl-step__marker\" aria-hidden=\"true\"></span><span class=\"bl-step__label\">Week 1</span><div class=\"bl-step__body\"><!-- wp:blicks/text {\"uniqueId\":\"h100000b\",\"content\":\"Arrive\"} -->\n<p class=\"bl-text bl-h100000b\">Arrive</p>\n<!-- /wp:blicks/text --></div></li>\n<!-- /wp:blicks/step --></ol>\n<!-- /wp:blicks/steps -->"
+	},
+	{
+		"title": "steps, plain outlined zero-padded numbers, not joined, styled",
+		"block": {
+			"name": "blicks/steps",
+			"attributes": {
+				"uniqueId": "h100000c",
+				"markerShape": "plain",
+				"outline": true,
+				"numbering": "01",
+				"join": false,
+				"line": "dashed",
+				"blicks": {
+					"layout.gapRow": {
+						"default": {
+							"base": "24px"
+						}
+					}
+				}
+			},
+			"innerBlocks": [
+				{
+					"name": "blicks/step",
+					"attributes": {
+						"uniqueId": "h100000d"
+					},
+					"innerBlocks": [
+						{
+							"name": "blicks/heading",
+							"attributes": {
+								"uniqueId": "h100000e",
+								"level": 4,
+								"content": "One"
+							},
+							"innerBlocks": []
+						}
+					]
+				}
+			]
+		},
+		"markup": "<!-- wp:blicks/steps {\"uniqueId\":\"h100000c\",\"blicks\":{\"layout.gapRow\":{\"default\":{\"base\":\"24px\"}}},\"numbering\":\"01\",\"join\":false,\"line\":\"dashed\",\"markerShape\":\"plain\",\"outline\":true} -->\n<ol class=\"bl-steps bl-h100000c bl-gap-r bl-steps--across bl-steps--numbers bl-steps--n-01 bl-steps--plain bl-steps--outline bl-steps--tick\" style=\"--bl-gap-r:24px\"><!-- wp:blicks/step {\"uniqueId\":\"h100000d\"} -->\n<li class=\"bl-step bl-h100000d\"><span class=\"bl-step__marker\" aria-hidden=\"true\"></span><div class=\"bl-step__body\"><!-- wp:blicks/heading {\"uniqueId\":\"h100000e\",\"level\":4,\"content\":\"One\"} -->\n<h4 class=\"bl-heading bl-h100000e\">One</h4>\n<!-- /wp:blicks/heading --></div></li>\n<!-- /wp:blicks/step --></ol>\n<!-- /wp:blicks/steps -->"
+	},
+	{
 		"title": "list, plain bullets",
 		"block": {
 			"name": "blicks/list",

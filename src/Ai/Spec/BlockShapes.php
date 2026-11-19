@@ -118,6 +118,18 @@ final class BlockShapes {
 		'blicks/list-item' => [
 			'state' => [ '', 'hi', 'out', 'done' ],
 		],
+		// `blocks/steps/model.ts`: LAYOUTS, MARKERS, NUMS, SHAPES, LINES, GAPS, STATES, fallback first.
+		'blicks/steps' => [
+			'layout' => [ 'across', 'down' ],
+			'marker' => [ 'numbers', 'icons', 'dots' ],
+			'numbering' => [ '1', '01' ],
+			'markerShape' => [ 'circle', 'square', 'plain' ],
+			'line' => [ 'solid', 'dashed' ],
+			'gap' => [ '', 'tight', 'roomy' ],
+		],
+		'blicks/step' => [
+			'state' => [ '', 'done', 'cur', 'next' ],
+		],
 	];
 
 	/**
@@ -144,6 +156,8 @@ final class BlockShapes {
 		'blicks/button' => [ 'icon' ],
 		'blicks/list' => [ 'icon' ],
 		'blicks/list-item' => [ 'icon' ],
+		'blicks/steps' => [ 'icon' ],
+		'blicks/step' => [ 'icon' ],
 	];
 
 	/**
@@ -574,6 +588,43 @@ final class BlockShapes {
 				},
 			],
 
+			// `blocks/steps`: an ordered list; its look is classes and custom properties on the `<ol>`.
+			'blicks/steps' => [
+				'tag' => 'ol',
+				'classes' => static fn ( array $a ): array => self::stepsClasses( $a ),
+				'vars' => static fn ( array $a ): array => self::stepsVars( $a ),
+			],
+
+			// `blocks/step`: its marker, label and status, then its blocks in `bl-step__body`.
+			'blicks/step' => [
+				'tag' => 'li',
+				'classes' => static function ( array $a ): array {
+					$state = self::option( $a['state'] ?? null, self::OPTIONS['blicks/step']['state'], '' );
+
+					return array_values(
+						array_filter(
+							[
+								'' !== $state ? 'bl-step--' . $state : '',
+								self::truthy( $a['icon'] ?? null ) ? self::listIconClass( $a['icon'] ) : '',
+							]
+						)
+					);
+				},
+				'attrs' => static fn ( array $a ): array => 'cur' === self::option( $a['state'] ?? null, self::OPTIONS['blicks/step']['state'], '' ) ? [ 'aria-current' => 'step' ] : [],
+				'prepend' => static function ( array $a ): string {
+					$label = (string) ( $a['label'] ?? '' );
+					$status = $a['status'] ?? '';
+
+					return '<span class="bl-step__marker" aria-hidden="true"></span>'
+						. ( '' !== $label ? '<span class="bl-step__label">' . $label . '</span>' : '' )
+						. ( self::truthy( $status ) ? '<span class="bl-step__status">' . self::text( (string) $status ) . '</span>' : '' );
+				},
+				'inner' => static fn (): array => [
+					'tag' => 'div',
+					'class' => 'bl-step__body',
+				],
+			],
+
 			// `blocks/list-item`: its words, a line of detail when written, then an inner list.
 			'blicks/list-item' => [
 				'tag' => 'li',
@@ -603,6 +654,65 @@ final class BlockShapes {
 				},
 			],
 		];
+	}
+
+	/**
+	 * The Steps' classes, as `stepsClasses()` in `blocks/steps/model.ts`.
+	 *
+	 * @param array<string, mixed> $a
+	 * @return list<string>
+	 */
+	private static function stepsClasses( array $a ): array {
+		$o = self::OPTIONS['blicks/steps'];
+		$layout = self::option( $a['layout'] ?? null, $o['layout'], 'across' );
+		$marker = self::option( $a['marker'] ?? null, $o['marker'], 'numbers' );
+		$shape = self::option( $a['markerShape'] ?? null, $o['markerShape'], 'circle' );
+		$gap = self::option( $a['gap'] ?? null, $o['gap'], '' );
+		$join = false !== ( $a['join'] ?? true );
+		$current = is_numeric( $a['current'] ?? null ) ? max( 0, (int) round( (float) $a['current'] ) ) : 0;
+
+		return array_values(
+			array_filter(
+				[
+					'bl-steps--' . $layout,
+					'bl-steps--' . $marker,
+					'numbers' === $marker && '01' === ( $a['numbering'] ?? null ) ? 'bl-steps--n-01' : '',
+					'icons' === $marker ? self::listIconClass( self::truthy( $a['icon'] ?? null ) ? $a['icon'] : 'check' ) : '',
+					'circle' !== $shape ? 'bl-steps--' . $shape : '',
+					'plain' === $shape && 'numbers' === $marker && self::truthy( $a['outline'] ?? null ) ? 'bl-steps--outline' : '',
+					$join ? 'bl-steps--join' : '',
+					$join && 'dashed' === ( $a['line'] ?? null ) ? 'bl-steps--dashed' : '',
+					false !== ( $a['tickDone'] ?? true ) ? 'bl-steps--tick' : '',
+					$current > 0 ? 'bl-steps--has-current' : '',
+					self::truthy( $a['labels'] ?? null ) && 'down' === $layout ? 'bl-steps--labels' : '',
+					'' !== $gap ? 'bl-steps--gap-' . $gap : '',
+				]
+			)
+		);
+	}
+
+	/**
+	 * The Steps' custom properties, as `stepsVars()`: only what differs from the stylesheet.
+	 *
+	 * @param array<string, mixed> $a
+	 * @return array<string, string>
+	 */
+	private static function stepsVars( array $a ): array {
+		$vars = [];
+		$colour = self::listColour( $a['markerColour'] ?? null );
+		if ( '' !== $colour ) {
+			$vars['--bl-st-mc'] = $colour;
+		}
+		$size = is_numeric( $a['markerSize'] ?? null ) ? (float) $a['markerSize'] : 0.0;
+		if ( 0.0 !== $size && 100.0 !== $size ) {
+			$vars['--bl-st-ms'] = self::jsNumber( min( 3.0, max( 0.5, $size / 100 ) ) );
+		}
+		$line = self::listColour( $a['lineColour'] ?? null );
+		if ( '' !== $line ) {
+			$vars['--bl-st-line'] = $line;
+		}
+
+		return $vars;
 	}
 
 	/**

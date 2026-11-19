@@ -84,9 +84,10 @@ final class PostLayout {
 			return [ 'errors' => $checked['errors'] ?? [] ];
 		}
 
-		// A slug from this site's design system means its token, as a pick in the inspector does.
+		// A slug from this site's design system means its token, as a pick in the inspector does; a
+		// Step's state follows its Steps block, as the editor keeps it.
 		$site = Catalogue::catalogue();
-		$specs = self::withIds( array_map( static fn ( array $block ): BlockSpec => SiteTokens::apply( BlockSpec::fromArray( $block ), $site ), $blocks ) );
+		$specs = self::withIds( array_map( static fn ( array $block ): BlockSpec => StepStates::apply( SiteTokens::apply( BlockSpec::fromArray( $block ), $site ) ), $blocks ) );
 		$foreign = self::notFromPost( $specs, $existing );
 
 		if ( [] !== $foreign ) {
