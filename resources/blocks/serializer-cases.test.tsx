@@ -142,6 +142,31 @@ const CASES: Case[] = [
 	{ title: 'menu link, plain', block: block( 'menu-link', 'e1000001', { label: 'Pricing', url: '/pricing' } ) },
 	{ title: 'menu link, icon, description, badge, new tab', block: block( 'menu-link', 'e1000002', { label: 'Docs', description: 'Guides & <em>reference</em>', url: 'https://example.test/docs?a=1&b=2', linkTarget: '_blank', rel: 'noopener', icon: 'book-open', badge: 'R&D <beta>' } ) },
 	{ title: 'menu link, no link yet', block: block( 'menu-link', 'e1000003', { label: 'Soon' } ) },
+	{ title: 'list, plain bullets', block: block( 'list', 'f1000001', {}, [ block( 'list-item', 'f1000002', { content: 'Pack a <strong>light</strong> jacket' } ) ] ) },
+	{
+		title: 'list, icons in a row with a separator, item icons and states',
+		block: block( 'list', 'f1000003', { kind: 'icons', icon: 'check', arrange: 'row', separator: 'dot', gap: 'roomy', markerColour: 'accent', markerBehind: 'circle', lines: true }, [
+			block( 'list-item', 'f1000004', { content: '12 travellers max', icon: 'users' } ),
+			block( 'list-item', 'f1000005', { content: 'Protected', icon: 'shield-check', markerColour: '#0F766E', state: 'hi' } ),
+			block( 'list-item', 'f1000006', { content: 'Unknown icon', icon: 'no-such-icon' } ),
+		] ),
+	},
+	{
+		title: 'list, numbered outline, reversed from 5, with a nested list and detail',
+		block: block( 'list', 'f1000007', { kind: 'numbers', numbering: '1.1', start: 5, reversed: true, innerMono: true, innerMarkerColour: 'primary' }, [
+			block( 'list-item', 'f1000008', { content: 'Arrive', desc: 'Kathmandu, <em>day one</em>' }, [
+				block( 'list', 'f1000009', { kind: 'numbers', nested: true }, [ block( 'list-item', 'f100000a', { content: 'Transfer' } ) ] ),
+			] ),
+			block( 'list-item', 'f100000b', { content: 'Skipped', state: 'out' } ),
+		] ),
+	},
+	{
+		title: 'list, cards in three columns, sized and spaced markers',
+		block: block( 'list', 'f100000c', { kind: 'plain', arrange: 'cols', columns: 3, look: 'cards', cardFill: 'background', cardCorners: 'lg', markerSize: 150, markerSpace: 4, content: 'titled', strikeDone: true }, [
+			block( 'list-item', 'f100000d', { content: 'Card', state: 'done' } ),
+		] ),
+	},
+	{ title: 'list, styled', block: block( 'list', 'f100000e', { kind: 'bullets', bullet: 'chevron', blicks: { 'spacing.margin': { default: { base: { top: '0', bottom: '0' } } } } }, [ block( 'list-item', 'f100000f', { content: 'One' } ) ] ) },
 ];
 
 const FILE = resolve( __dirname, '../../tests/fixtures/serializer-cases.json' );

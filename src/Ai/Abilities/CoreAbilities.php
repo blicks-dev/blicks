@@ -21,6 +21,7 @@ use Blicks\Ai\Spec\BlockSpec;
 use Blicks\Ai\Spec\Icons;
 use Blicks\Ai\Spec\Limits;
 use Blicks\Ai\Spec\PostLayout;
+use Blicks\Ai\Spec\SpecSerializer;
 use Blicks\Ai\Spec\SpecValidator;
 use Blicks\Data\Bindings;
 use Blicks\Data\EndpointRegistry;
@@ -230,7 +231,9 @@ final class CoreAbilities {
 			'description' => 'Everything needed to build one block: its attributes and their defaults, every style '
 				. 'control it accepts with the JSON Schema of that control\'s value, the states it can be styled in, '
 				. 'how values are stored per state and breakpoint, and the token slugs each scale offers. A '
-				. 'control that is not listed here is dropped by the style engine.',
+				. 'control that is not listed here is dropped by the style engine. Inside a Box laid out as a grid '
+				. 'or a row, the gap spaces the children, but a Heading, Text or List keeps the theme\'s own top and '
+				. 'bottom margin on top of it: set their `spacing.margin` to 0 there, as the built-in patterns do.',
 			'category' => self::CATEGORY,
 			'input_schema' => [
 				'type' => 'object',
@@ -675,6 +678,25 @@ final class CoreAbilities {
 							],
 						]
 				);
+			}
+		}
+
+		// A layout can be valid and still not writable: a block this side cannot reproduce byte for
+		// byte. Saying so here, beside every other error, saves a caller from learning it on save.
+		if ( [] === $errors ) {
+			foreach ( array_values( $blocks ) as $index => $block ) {
+				$unsupported = SpecSerializer::unsupported( [ BlockSpec::fromArray( $block ) ] );
+
+				if ( [] !== $unsupported ) {
+					$errors[] = [
+						'path' => sprintf( 'blocks[%d]', $index ),
+						'reason' => 'unsupported',
+						'message' => sprintf(
+							'Cannot write %s here: only the editor can produce that markup. Leave it out, or build it from other blocks.',
+							implode( ', ', $unsupported )
+						),
+					];
+				}
 			}
 		}
 

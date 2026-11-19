@@ -155,7 +155,9 @@ final class SpecSerializer {
 		}
 
 		foreach ( is_callable( $shape['attrs'] ?? null ) ? $shape['attrs']( $attributes ) : [] as $key => $value ) {
-			$html .= ' ' . $key . '="' . self::escapeAttribute( (string) $value ) . '"';
+			// A boolean attribute set to true is written by its name alone, as React writes
+			// `reversed`.
+			$html .= true === $value ? ' ' . $key : ' ' . $key . '="' . self::escapeAttribute( (string) $value ) . '"';
 		}
 
 		$void = $shape['void'] ?? false;
@@ -177,6 +179,13 @@ final class SpecSerializer {
 			// trusted for that — an agent's input has been through nothing yet. `MarkupGuard`
 			// checks the finished markup, for every account, before anything is saved.
 			$content = (string) ( $attributes[ $shape['content'] ] ?? '' );
+
+			// Words, then what follows them, then the children: a List item's line of detail
+			// and its inner list.
+			if ( true === ( $shape['children'] ?? false ) ) {
+				$content .= ( is_callable( $shape['after'] ?? null ) ? (string) $shape['after']( $attributes ) : '' )
+					. self::toMarkup( $spec->innerBlocks );
+			}
 		} else {
 			$content = self::toMarkup( $spec->innerBlocks );
 		}

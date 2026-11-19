@@ -105,6 +105,18 @@ final class Icons {
 	}
 
 	/**
+	 * The name an icon is drawn by, as `getIconName()` returns it: the alias resolved, or the
+	 * fallback's name when there is no such icon. A List writes it into a class
+	 * (`bl-li-ic-<name>`), so a typo saves `bl-li-ic-star`, not the typo.
+	 */
+	public static function name( mixed $name ): string {
+		$registry = self::registry();
+		$key = self::resolve( is_string( $name ) ? $name : '' );
+
+		return isset( $registry['icons'][ $key ] ) ? $key : (string) $registry['fallback'];
+	}
+
+	/**
 	 * The inner SVG for a name, following the registry's own fallback.
 	 *
 	 * `getIcon()` falls back to `star` for an unknown name and `renderIcon()` draws it, so an

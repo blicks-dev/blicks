@@ -945,5 +945,192 @@
 			"innerBlocks": []
 		},
 		"markup": "<!-- wp:blicks/menu-link {\"uniqueId\":\"e1000003\",\"label\":\"Soon\"} -->\n<a class=\"bl-menu-link bl-e1000003\"><span class=\"bl-menu-link__text\"><span class=\"bl-menu-link__label\">Soon</span></span></a>\n<!-- /wp:blicks/menu-link -->"
+	},
+	{
+		"title": "list, plain bullets",
+		"block": {
+			"name": "blicks/list",
+			"attributes": {
+				"uniqueId": "f1000001"
+			},
+			"innerBlocks": [
+				{
+					"name": "blicks/list-item",
+					"attributes": {
+						"uniqueId": "f1000002",
+						"content": "Pack a <strong>light</strong> jacket"
+					},
+					"innerBlocks": []
+				}
+			]
+		},
+		"markup": "<!-- wp:blicks/list {\"uniqueId\":\"f1000001\"} -->\n<ul class=\"bl-list bl-f1000001 bl-list--bullets bl-list--m-dot\"><!-- wp:blicks/list-item {\"uniqueId\":\"f1000002\",\"content\":\"Pack a \\u003cstrong\\u003elight\\u003c/strong\\u003e jacket\"} -->\n<li class=\"bl-list-item bl-f1000002\">Pack a <strong>light</strong> jacket</li>\n<!-- /wp:blicks/list-item --></ul>\n<!-- /wp:blicks/list -->"
+	},
+	{
+		"title": "list, icons in a row with a separator, item icons and states",
+		"block": {
+			"name": "blicks/list",
+			"attributes": {
+				"uniqueId": "f1000003",
+				"kind": "icons",
+				"icon": "check",
+				"arrange": "row",
+				"separator": "dot",
+				"gap": "roomy",
+				"markerColour": "accent",
+				"markerBehind": "circle",
+				"lines": true
+			},
+			"innerBlocks": [
+				{
+					"name": "blicks/list-item",
+					"attributes": {
+						"uniqueId": "f1000004",
+						"content": "12 travellers max",
+						"icon": "users"
+					},
+					"innerBlocks": []
+				},
+				{
+					"name": "blicks/list-item",
+					"attributes": {
+						"uniqueId": "f1000005",
+						"content": "Protected",
+						"icon": "shield-check",
+						"markerColour": "#0F766E",
+						"state": "hi"
+					},
+					"innerBlocks": []
+				},
+				{
+					"name": "blicks/list-item",
+					"attributes": {
+						"uniqueId": "f1000006",
+						"content": "Unknown icon",
+						"icon": "no-such-icon"
+					},
+					"innerBlocks": []
+				}
+			]
+		},
+		"markup": "<!-- wp:blicks/list {\"uniqueId\":\"f1000003\",\"kind\":\"icons\",\"arrange\":\"row\",\"separator\":\"dot\",\"gap\":\"roomy\",\"lines\":true,\"markerColour\":\"accent\",\"markerBehind\":\"circle\"} -->\n<ul class=\"bl-list bl-f1000003 bl-list--icons bl-li-ic-check bl-list--b-circle bl-list--row bl-list--sep-dot bl-list--gap-roomy\" style=\"--bl-li-mc:var(--blicks-color-accent)\"><!-- wp:blicks/list-item {\"uniqueId\":\"f1000004\",\"content\":\"12 travellers max\",\"icon\":\"users\"} -->\n<li class=\"bl-list-item bl-f1000004 bl-li-ic-users\">12 travellers max</li>\n<!-- /wp:blicks/list-item -->\n\n<!-- wp:blicks/list-item {\"uniqueId\":\"f1000005\",\"content\":\"Protected\",\"state\":\"hi\",\"icon\":\"shield-check\",\"markerColour\":\"#0F766E\"} -->\n<li class=\"bl-list-item bl-f1000005 bl-list-item--hi bl-li-ic-shield-check\" style=\"--bl-li-mc:#0F766E\">Protected</li>\n<!-- /wp:blicks/list-item -->\n\n<!-- wp:blicks/list-item {\"uniqueId\":\"f1000006\",\"content\":\"Unknown icon\",\"icon\":\"no-such-icon\"} -->\n<li class=\"bl-list-item bl-f1000006 bl-li-ic-star\">Unknown icon</li>\n<!-- /wp:blicks/list-item --></ul>\n<!-- /wp:blicks/list -->"
+	},
+	{
+		"title": "list, numbered outline, reversed from 5, with a nested list and detail",
+		"block": {
+			"name": "blicks/list",
+			"attributes": {
+				"uniqueId": "f1000007",
+				"kind": "numbers",
+				"numbering": "1.1",
+				"start": 5,
+				"reversed": true,
+				"innerMono": true,
+				"innerMarkerColour": "primary"
+			},
+			"innerBlocks": [
+				{
+					"name": "blicks/list-item",
+					"attributes": {
+						"uniqueId": "f1000008",
+						"content": "Arrive",
+						"desc": "Kathmandu, <em>day one</em>"
+					},
+					"innerBlocks": [
+						{
+							"name": "blicks/list",
+							"attributes": {
+								"uniqueId": "f1000009",
+								"kind": "numbers",
+								"nested": true
+							},
+							"innerBlocks": [
+								{
+									"name": "blicks/list-item",
+									"attributes": {
+										"uniqueId": "f100000a",
+										"content": "Transfer"
+									},
+									"innerBlocks": []
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "blicks/list-item",
+					"attributes": {
+						"uniqueId": "f100000b",
+						"content": "Skipped",
+						"state": "out"
+					},
+					"innerBlocks": []
+				}
+			]
+		},
+		"markup": "<!-- wp:blicks/list {\"uniqueId\":\"f1000007\",\"kind\":\"numbers\",\"numbering\":\"1.1\",\"start\":5,\"reversed\":true,\"innerMarkerColour\":\"primary\",\"innerMono\":true} -->\n<ol class=\"bl-list bl-f1000007 bl-list--numbers bl-list--n-1-1 bl-list--inner-mc bl-list--inner-mono\" style=\"--bl-li-mc2:var(--blicks-color-primary)\" start=\"5\" reversed><!-- wp:blicks/list-item {\"uniqueId\":\"f1000008\",\"content\":\"Arrive\",\"desc\":\"Kathmandu, \\u003cem\\u003eday one\\u003c/em\\u003e\"} -->\n<li class=\"bl-list-item bl-f1000008\">Arrive<span class=\"bl-list-item__desc\">Kathmandu, <em>day one</em></span><!-- wp:blicks/list {\"uniqueId\":\"f1000009\",\"kind\":\"numbers\",\"nested\":true} -->\n<ol class=\"bl-list bl-f1000009\"><!-- wp:blicks/list-item {\"uniqueId\":\"f100000a\",\"content\":\"Transfer\"} -->\n<li class=\"bl-list-item bl-f100000a\">Transfer</li>\n<!-- /wp:blicks/list-item --></ol>\n<!-- /wp:blicks/list --></li>\n<!-- /wp:blicks/list-item -->\n\n<!-- wp:blicks/list-item {\"uniqueId\":\"f100000b\",\"content\":\"Skipped\",\"state\":\"out\"} -->\n<li class=\"bl-list-item bl-f100000b bl-list-item--out\">Skipped</li>\n<!-- /wp:blicks/list-item --></ol>\n<!-- /wp:blicks/list -->"
+	},
+	{
+		"title": "list, cards in three columns, sized and spaced markers",
+		"block": {
+			"name": "blicks/list",
+			"attributes": {
+				"uniqueId": "f100000c",
+				"kind": "plain",
+				"arrange": "cols",
+				"columns": 3,
+				"look": "cards",
+				"cardFill": "background",
+				"cardCorners": "lg",
+				"markerSize": 150,
+				"markerSpace": 4,
+				"content": "titled",
+				"strikeDone": true
+			},
+			"innerBlocks": [
+				{
+					"name": "blicks/list-item",
+					"attributes": {
+						"uniqueId": "f100000d",
+						"content": "Card",
+						"state": "done"
+					},
+					"innerBlocks": []
+				}
+			]
+		},
+		"markup": "<!-- wp:blicks/list {\"uniqueId\":\"f100000c\",\"kind\":\"plain\",\"arrange\":\"cols\",\"columns\":3,\"look\":\"cards\",\"markerSize\":150,\"markerSpace\":4,\"cardFill\":\"background\",\"cardCorners\":\"lg\",\"content\":\"titled\",\"strikeDone\":true} -->\n<ul class=\"bl-list bl-f100000c bl-list--plain bl-list--cols-3 bl-list--cards bl-list--titled bl-list--strike-done\" style=\"--bl-li-ms:1.5;--bl-li-mg:4px;--bl-li-card:var(--blicks-color-background);--bl-li-cb:1px solid var(--blicks-color-border);--bl-li-cr:16px\"><!-- wp:blicks/list-item {\"uniqueId\":\"f100000d\",\"content\":\"Card\",\"state\":\"done\"} -->\n<li class=\"bl-list-item bl-f100000d bl-list-item--done\">Card</li>\n<!-- /wp:blicks/list-item --></ul>\n<!-- /wp:blicks/list -->"
+	},
+	{
+		"title": "list, styled",
+		"block": {
+			"name": "blicks/list",
+			"attributes": {
+				"uniqueId": "f100000e",
+				"kind": "bullets",
+				"bullet": "chevron",
+				"blicks": {
+					"spacing.margin": {
+						"default": {
+							"base": {
+								"top": "0",
+								"bottom": "0"
+							}
+						}
+					}
+				}
+			},
+			"innerBlocks": [
+				{
+					"name": "blicks/list-item",
+					"attributes": {
+						"uniqueId": "f100000f",
+						"content": "One"
+					},
+					"innerBlocks": []
+				}
+			]
+		},
+		"markup": "<!-- wp:blicks/list {\"uniqueId\":\"f100000e\",\"blicks\":{\"spacing.margin\":{\"default\":{\"base\":{\"top\":\"0\",\"bottom\":\"0\"}}}},\"bullet\":\"chevron\"} -->\n<ul class=\"bl-list bl-f100000e bl-mar bl-list--bullets bl-list--m-chevron\" style=\"--bl-mt:0;--bl-mr:0;--bl-mb:0;--bl-ml:0\"><!-- wp:blicks/list-item {\"uniqueId\":\"f100000f\",\"content\":\"One\"} -->\n<li class=\"bl-list-item bl-f100000f\">One</li>\n<!-- /wp:blicks/list-item --></ul>\n<!-- /wp:blicks/list -->"
 	}
 ]

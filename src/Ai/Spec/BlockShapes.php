@@ -99,12 +99,30 @@ final class BlockShapes {
 			'appearance' => [ '', 'chips', 'cards', 'segmented', 'switch', 'stepper' ],
 			'width' => [ 'full', 'two', 'half', 'third' ],
 		],
+		// `blocks/list/model.ts`: KINDS, BULLETS, NUMBERS, ARRANGES and the rest, fallback first.
+		'blicks/list' => [
+			'kind' => [ 'bullets', 'numbers', 'icons', 'plain' ],
+			'bullet' => [ 'dot', 'ring', 'square', 'dash', 'chevron' ],
+			'numbering' => [ '1', '01', 'a', 'i', '1.1' ],
+			'arrange' => [ 'stack', 'row', 'cols' ],
+			'separator' => [ '', 'dot', 'slash', 'pipe', 'arrow' ],
+			'gap' => [ '', 'tight', 'roomy', 'spacious' ],
+			'markerBehind' => [ '', 'tint', 'circle', 'solid' ],
+			'look' => [ '', 'cards', 'stripes' ],
+			'cardCorners' => [ '', 'none', 'md', 'lg' ],
+			'content' => [ '', 'titled' ],
+		],
+		'blicks/list-item' => [
+			'state' => [ '', 'hi', 'out', 'done' ],
+		],
 	];
 
 	/** Attributes holding an icon name, which must be a real one. */
 	public const ICON_ATTRIBUTES = [
 		'blicks/icon' => [ 'icon' ],
 		'blicks/button' => [ 'icon' ],
+		'blicks/list' => [ 'icon' ],
+		'blicks/list-item' => [ 'icon' ],
 	];
 
 	/**
@@ -121,6 +139,9 @@ final class BlockShapes {
 	 *                than before, which is the difference between an attribute being a default
 	 *                and being an override. Both orders occur in the blocks as written.
 	 * - `content`  — the attribute holding rich text, written inside the element as stored.
+	 * - `children` — with `content`: the inner blocks follow the rich text, after `after`, as a
+	 *                List item's inner list follows its words.
+	 * - `after`    — markup written after the rich text and before the children.
 	 * - `html`     — builds the element's inside itself, for a block whose children are neither
 	 *                inner blocks nor a single rich-text field. Returning null falls through to
 	 *                `content` or the inner blocks.
@@ -507,7 +528,178 @@ final class BlockShapes {
 						. ( '' !== $badge ? '<span class="bl-menu-link__badge">' . self::text( $badge ) . '</span>' : '' );
 				},
 			],
+
+			// `blocks/list`: `listTag`, `listClasses` and `listVars` in `model.ts`. An inner list
+			// (`nested`) saves only its tag: it takes the outer list's look.
+			'blicks/list' => [
+				'tag' => static fn ( array $a ): string => 'numbers' === self::option( $a['kind'] ?? null, self::OPTIONS['blicks/list']['kind'], 'bullets' ) ? 'ol' : 'ul',
+				'classes' => static fn ( array $a ): array => self::listClasses( $a ),
+				'vars' => static fn ( array $a ): array => self::listVars( $a ),
+				'attrs' => static function ( array $a ): array {
+					$numbered = 'numbers' === self::option( $a['kind'] ?? null, self::OPTIONS['blicks/list']['kind'], 'bullets' ) && ! self::truthy( $a['nested'] ?? null );
+					$attrs = [];
+
+					if ( $numbered && ( is_int( $a['start'] ?? null ) || is_float( $a['start'] ?? null ) ) ) {
+						$attrs['start'] = self::jsNumber( (float) $a['start'] );
+					}
+
+					if ( $numbered && self::truthy( $a['reversed'] ?? null ) ) {
+						$attrs['reversed'] = true;
+					}
+
+					return $attrs;
+				},
+			],
+
+			// `blocks/list-item`: its words, a line of detail when written, then an inner list.
+			'blicks/list-item' => [
+				'tag' => 'li',
+				'classes' => static function ( array $a ): array {
+					$state = self::option( $a['state'] ?? null, self::OPTIONS['blicks/list-item']['state'], '' );
+
+					return array_values(
+						array_filter(
+							[
+								'' !== $state ? 'bl-list-item--' . $state : '',
+								self::truthy( $a['icon'] ?? null ) ? self::listIconClass( $a['icon'] ) : '',
+							]
+						)
+					);
+				},
+				'vars' => static function ( array $a ): array {
+					$colour = self::listColour( $a['markerColour'] ?? null );
+
+					return '' !== $colour ? [ '--bl-li-mc' => $colour ] : [];
+				},
+				'content' => 'content',
+				'children' => true,
+				'after' => static function ( array $a ): string {
+					$desc = (string) ( $a['desc'] ?? '' );
+
+					return '' !== $desc ? '<span class="bl-list-item__desc">' . $desc . '</span>' : '';
+				},
+			],
 		];
+	}
+
+	/**
+	 * The outer list's classes, as `listClasses()`.
+	 *
+	 * @param array<string, mixed> $a
+	 * @return list<string>
+	 */
+	private static function listClasses( array $a ): array {
+		if ( self::truthy( $a['nested'] ?? null ) ) {
+			return [];
+		}
+
+		$o = self::OPTIONS['blicks/list'];
+		$kind = self::option( $a['kind'] ?? null, $o['kind'], 'bullets' );
+		$arrange = self::option( $a['arrange'] ?? null, $o['arrange'], 'stack' );
+		$sep = 'row' === $arrange ? self::option( $a['separator'] ?? null, $o['separator'], '' ) : '';
+		$gap = self::option( $a['gap'] ?? null, $o['gap'], '' );
+		$behind = 'icons' === $kind || 'numbers' === $kind ? self::option( $a['markerBehind'] ?? null, $o['markerBehind'], '' ) : '';
+		$look = self::option( $a['look'] ?? null, $o['look'], '' );
+
+		return array_values(
+			array_filter(
+				[
+					'bl-list--' . $kind,
+					'bullets' === $kind ? 'bl-list--m-' . self::option( $a['bullet'] ?? null, $o['bullet'], 'dot' ) : '',
+					'numbers' === $kind ? 'bl-list--n-' . preg_replace( '/\./', '-', self::option( $a['numbering'] ?? null, $o['numbering'], '1' ), 1 ) : '',
+					'icons' === $kind ? self::listIconClass( self::truthy( $a['icon'] ?? null ) ? $a['icon'] : 'check' ) : '',
+					'' !== $behind ? 'bl-list--b-' . $behind : '',
+					'row' === $arrange ? 'bl-list--row' : '',
+					'cols' === $arrange ? 'bl-list--cols-' . self::listColumns( $a['columns'] ?? null ) : '',
+					'' !== $sep ? 'bl-list--sep-' . $sep : '',
+					'' !== $gap ? 'bl-list--gap-' . $gap : '',
+					self::truthy( $a['lines'] ?? null ) && 'row' !== $arrange ? 'bl-list--lines' : '',
+					'' !== $look ? 'bl-list--' . $look : '',
+					'titled' === ( $a['content'] ?? null ) ? 'bl-list--titled' : '',
+					self::truthy( $a['strikeDone'] ?? null ) ? 'bl-list--strike-done' : '',
+					'' !== self::listColour( $a['innerMarkerColour'] ?? null ) ? 'bl-list--inner-mc' : '',
+					self::truthy( $a['innerMono'] ?? null ) && 'numbers' === $kind ? 'bl-list--inner-mono' : '',
+				]
+			)
+		);
+	}
+
+	/**
+	 * The outer list's custom properties, as `listVars()`: only what differs from the stylesheet.
+	 *
+	 * @param array<string, mixed> $a
+	 * @return array<string, string>
+	 */
+	private static function listVars( array $a ): array {
+		if ( self::truthy( $a['nested'] ?? null ) ) {
+			return [];
+		}
+
+		$vars = [];
+		$colour = self::listColour( $a['markerColour'] ?? null );
+		if ( '' !== $colour ) {
+			$vars['--bl-li-mc'] = $colour;
+		}
+		$inner = self::listColour( $a['innerMarkerColour'] ?? null );
+		if ( '' !== $inner ) {
+			$vars['--bl-li-mc2'] = $inner;
+		}
+		$size = is_numeric( $a['markerSize'] ?? null ) ? (float) $a['markerSize'] : 0.0;
+		if ( 0.0 !== $size && 100.0 !== $size ) {
+			$vars['--bl-li-ms'] = self::jsNumber( min( 2.0, max( 0.5, $size / 100 ) ) );
+		}
+		$space = $a['markerSpace'] ?? null;
+		if ( is_numeric( $space ) && 10.0 !== (float) $space ) {
+			$vars['--bl-li-mg'] = self::jsNumber( min( 48.0, max( 0.0, (float) $space ) ) ) . 'px';
+		}
+		if ( 'cards' === self::option( $a['look'] ?? null, self::OPTIONS['blicks/list']['look'], '' ) ) {
+			$fill = self::listColour( $a['cardFill'] ?? null );
+			if ( '' !== $fill ) {
+				$vars['--bl-li-card'] = $fill;
+			}
+			if ( 'background' === ( $a['cardFill'] ?? null ) ) {
+				$vars['--bl-li-cb'] = '1px solid var(--blicks-color-border)';
+			}
+			$radius = [
+				'none' => '0',
+				'md' => '10px',
+				'lg' => '16px',
+			][ (string) ( $a['cardCorners'] ?? '' ) ] ?? '';
+			if ( '' !== $radius ) {
+				$vars['--bl-li-cr'] = $radius;
+			}
+		}
+
+		return $vars;
+	}
+
+	/** An icon marker's class, as `iconClass()`: the resolved name, the fallback for an unknown one. */
+	private static function listIconClass( mixed $name ): string {
+		$resolved = Icons::name( $name );
+
+		return 1 === preg_match( '/^[a-z0-9-]+$/', $resolved ) ? 'bl-li-ic-' . $resolved : '';
+	}
+
+	/** A theme colour slug as its variable, a literal colour as written, else '' — `colourValue()`. */
+	private static function listColour( mixed $value ): string {
+		$v = trim( is_scalar( $value ) ? (string) $value : '' );
+
+		if ( '' === $v ) {
+			return '';
+		}
+
+		if ( 1 === preg_match( '/^[a-z][a-z0-9-]*$/', $v ) ) {
+			return 'var(--blicks-color-' . $v . ')';
+		}
+
+		return 1 === preg_match( '/^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%\/]+\)|hsla?\([\d\s.,%\/deg]+\))$/i', $v ) ? $v : '';
+	}
+
+	/** `cleanColumns()`: 2–4, and 2 for anything unreadable. */
+	private static function listColumns( mixed $value ): int {
+		$n = is_numeric( $value ) ? (int) round( (float) $value ) : 0;
+
+		return min( 4, max( 2, 0 === $n ? 2 : $n ) );
 	}
 
 	/**

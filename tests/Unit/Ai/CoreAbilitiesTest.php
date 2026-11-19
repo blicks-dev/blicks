@@ -179,4 +179,27 @@ final class CoreAbilitiesTest extends TestCase
             'innerBlocks' => [['name' => 'blicks/heading', 'attributes' => ['content' => 'Hi', 'level' => 2]]],
         ]]));
     }
+
+    public function test_validate_reports_a_block_it_cannot_write_before_anything_is_saved(): void
+    {
+        $result = CoreAbilities::validate([[
+            'name' => 'blicks/box',
+            'innerBlocks' => [[
+                'name' => 'blicks/image',
+                'attributes' => ['url' => 'https://example.test/a.jpg', 'duotone' => ['shadows' => '#000000', 'highlights' => '#ffffff']],
+            ]],
+        ]]);
+
+        $this->assertFalse($result['valid']);
+        $this->assertSame('unsupported', $result['errors'][0]['reason']);
+        $this->assertStringContainsString('blicks/image (with a duotone filter)', $result['errors'][0]['message']);
+    }
+
+    public function test_describe_block_lists_a_list_s_options(): void
+    {
+        $attributes = CoreAbilities::describe('blicks/list')['attributes'];
+
+        $this->assertSame(['bullets', 'numbers', 'icons', 'plain'], $attributes['kind']['enum']);
+        $this->assertSame(['stack', 'row', 'cols'], $attributes['arrange']['enum']);
+    }
 }
