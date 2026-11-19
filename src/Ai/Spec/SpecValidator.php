@@ -340,7 +340,7 @@ final class SpecValidator {
 				continue;
 			}
 
-			$allowed = BlockShapes::OPTIONS[ $spec->name ][ $name ] ?? null;
+			$allowed = BlockShapes::options( $spec->name )[ $name ] ?? null;
 
 			// An option outside its list is not refused by WordPress — `render()` quietly writes the
 			// fallback instead, so `tag: "a"` saves a div and nobody is told.

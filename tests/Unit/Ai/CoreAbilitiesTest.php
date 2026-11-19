@@ -202,4 +202,22 @@ final class CoreAbilitiesTest extends TestCase
         $this->assertSame(['bullets', 'numbers', 'icons', 'plain'], $attributes['kind']['enum']);
         $this->assertSame(['stack', 'row', 'cols'], $attributes['arrange']['enum']);
     }
+
+    public function test_a_loop_may_read_a_source_another_plugin_registers(): void
+    {
+        $GLOBALS['blicks_test_filters']['blicks_loop_sources'][] = static fn (array $sources): array => $sources + ['acme/trips' => ['label' => 'Trips', 'items' => static fn (): array => []]];
+        \Blicks\Data\LoopSources::reset();
+
+        try {
+            $loop = ['name' => 'blicks/loop', 'attributes' => ['source' => 'acme/trips'], 'innerBlocks' => [['name' => 'blicks/box', 'attributes' => ['kind' => 'card']]]];
+            $this->assertSame(['valid' => true], CoreAbilities::validate([$loop]));
+            $this->assertContains('acme/trips', CoreAbilities::describe('blicks/loop')['attributes']['source']['enum']);
+
+            $loop['attributes']['source'] = 'acme/unknown';
+            $this->assertSame('invalid-option', CoreAbilities::validate([$loop])['errors'][0]['reason']);
+        } finally {
+            unset($GLOBALS['blicks_test_filters']['blicks_loop_sources']);
+            \Blicks\Data\LoopSources::reset();
+        }
+    }
 }

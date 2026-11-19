@@ -299,7 +299,7 @@ final class CoreAbilities {
 
 		$block['controls'] = $controls;
 
-		foreach ( BlockShapes::OPTIONS[ $name ] ?? [] as $attribute => $allowed ) {
+		foreach ( BlockShapes::options( $name ) as $attribute => $allowed ) {
 			if ( isset( $block['attributes'][ $attribute ] ) && is_array( $block['attributes'][ $attribute ] ) ) {
 				$block['attributes'][ $attribute ]['enum'] = $allowed;
 			}

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Blicks\Ai\Spec;
 
+use Blicks\Data\LoopSources;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -116,6 +118,24 @@ final class BlockShapes {
 			'state' => [ '', 'hi', 'out', 'done' ],
 		],
 	];
+
+	/**
+	 * A block's option table as this site has it: {@see self::OPTIONS}, with the Loop's `source`
+	 * extended by every source another plugin registers (`blicks_loop_sources`, e.g. Kits'
+	 * `blicks-kits/trips`). The validator and describe-block both read this, so a registered
+	 * source is offered and accepted, and an unregistered one is still refused by name.
+	 *
+	 * @return array<string, list<string>>
+	 */
+	public static function options( string $name ): array {
+		$options = self::OPTIONS[ $name ] ?? [];
+
+		if ( 'blicks/loop' === $name && function_exists( 'apply_filters' ) ) {
+			$options['source'] = array_values( array_unique( array_merge( $options['source'], array_keys( LoopSources::all() ) ) ) );
+		}
+
+		return $options;
+	}
 
 	/** Attributes holding an icon name, which must be a real one. */
 	public const ICON_ATTRIBUTES = [
