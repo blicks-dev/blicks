@@ -154,6 +154,10 @@ const CASES: Case[] = [
 		title: 'image, bound link over a real picture',
 		block: block( 'image', 'a1000011', { url: img, metadata: { bindings: { href: { source: 'blicks/item', args: { key: 'url' } } } } } ),
 	},
+	{
+		title: 'button, link and label bound to a Loop field',
+		block: block( 'button', 'c1000010', { text: 'View trip', metadata: { bindings: { url: { source: 'blicks/item', args: { key: 'url' } } } } } ),
+	},
 	{ title: 'list, plain bullets', block: block( 'list', 'f1000001', {}, [ block( 'list-item', 'f1000002', { content: 'Pack a <strong>light</strong> jacket' } ) ] ) },
 	{
 		title: 'list, icons in a row with a separator, item icons and states',

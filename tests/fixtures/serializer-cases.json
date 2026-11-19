@@ -1033,6 +1033,28 @@
 		"markup": "<!-- wp:blicks/image {\"uniqueId\":\"a1000011\",\"url\":\"https://example.test/wp-content/uploads/photo.jpg\",\"metadata\":{\"bindings\":{\"href\":{\"source\":\"blicks/item\",\"args\":{\"key\":\"url\"}}}}} -->\n<figure class=\"bl-image bl-a1000011\"><a href=\"#\"><img src=\"https://example.test/wp-content/uploads/photo.jpg\" alt=\"\" style=\"object-fit:cover\"/></a></figure>\n<!-- /wp:blicks/image -->"
 	},
 	{
+		"title": "button, link and label bound to a Loop field",
+		"block": {
+			"name": "blicks/button",
+			"attributes": {
+				"uniqueId": "c1000010",
+				"text": "View trip",
+				"metadata": {
+					"bindings": {
+						"url": {
+							"source": "blicks/item",
+							"args": {
+								"key": "url"
+							}
+						}
+					}
+				}
+			},
+			"innerBlocks": []
+		},
+		"markup": "<!-- wp:blicks/button {\"uniqueId\":\"c1000010\",\"text\":\"View trip\",\"metadata\":{\"bindings\":{\"url\":{\"source\":\"blicks/item\",\"args\":{\"key\":\"url\"}}}}} -->\n<a class=\"bl-button bl-c1000010 bl-button--default bl-button--default-size\" href=\"#\"><span class=\"bl-button__label\">View trip</span></a>\n<!-- /wp:blicks/button -->"
+	},
+	{
 		"title": "list, plain bullets",
 		"block": {
 			"name": "blicks/list",

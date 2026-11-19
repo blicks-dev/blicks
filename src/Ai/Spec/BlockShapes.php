@@ -305,7 +305,7 @@ final class BlockShapes {
 				// A button with a link is an anchor. The block decides this from the attribute
 				// alone, so the element changes under a caller that only set `url`.
 				// Open dialog, Close dialog, Send form and Clear form are always a `<button>`, whatever `url` holds.
-				'tag' => static fn ( array $a ): string => 'link' === self::buttonAction( $a ) && '' !== (string) ( $a['url'] ?? '' ) ? 'a' : 'button',
+				'tag' => static fn ( array $a ): string => 'link' === self::buttonAction( $a ) && '' !== self::buttonHref( $a ) ? 'a' : 'button',
 				'classes' => static function ( array $a ): array {
 					$size = self::option( $a['size'] ?? null, self::OPTIONS['blicks/button']['size'], 'default' );
 
@@ -336,7 +336,7 @@ final class BlockShapes {
 					return ! self::buttonBlocks( $a ) && '' !== $size ? [ '--bl-button-icon-size' => $size ] : [];
 				},
 				'attrs' => static function ( array $a ): array {
-					$url = (string) ( $a['url'] ?? '' );
+					$url = self::buttonHref( $a );
 					$action = self::buttonAction( $a );
 
 					if ( 'link' !== $action || '' === $url ) {
@@ -857,6 +857,18 @@ final class BlockShapes {
 	 * @param list<string> $allowed
 	 */
 	/** What a Button's click does, as `buttonAction()` in resources/blocks/button/controls.tsx decides it. */
+	/**
+	 * The button's address: its URL, or `#` when the URL is bound to a Loop field — the anchor must
+	 * be saved for the page to write each item's address into it (`drawButton()`).
+	 *
+	 * @param array<string, mixed> $a
+	 */
+	private static function buttonHref( array $a ): string {
+		$url = (string) ( $a['url'] ?? '' );
+
+		return '' !== $url ? $url : ( self::bound( $a, 'url', true ) ? '#' : '' );
+	}
+
 	private static function buttonAction( array $a ): string {
 		if ( 'close' === ( $a['action'] ?? '' ) ) {
 			return 'close';
