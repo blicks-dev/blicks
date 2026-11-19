@@ -947,6 +947,92 @@
 		"markup": "<!-- wp:blicks/menu-link {\"uniqueId\":\"e1000003\",\"label\":\"Soon\"} -->\n<a class=\"bl-menu-link bl-e1000003\"><span class=\"bl-menu-link__text\"><span class=\"bl-menu-link__label\">Soon</span></span></a>\n<!-- /wp:blicks/menu-link -->"
 	},
 	{
+		"title": "image, bound to a Loop field with no picture yet",
+		"block": {
+			"name": "blicks/image",
+			"attributes": {
+				"uniqueId": "a100000f",
+				"aspectRatio": "4/3",
+				"metadata": {
+					"bindings": {
+						"url": {
+							"source": "blicks/item",
+							"args": {
+								"key": "featured_image"
+							}
+						},
+						"alt": {
+							"source": "blicks/item",
+							"args": {
+								"key": "featured_image_alt"
+							}
+						}
+					}
+				}
+			},
+			"innerBlocks": []
+		},
+		"markup": "<!-- wp:blicks/image {\"uniqueId\":\"a100000f\",\"aspectRatio\":\"4/3\",\"metadata\":{\"bindings\":{\"url\":{\"source\":\"blicks/item\",\"args\":{\"key\":\"featured_image\"}},\"alt\":{\"source\":\"blicks/item\",\"args\":{\"key\":\"featured_image_alt\"}}}}} -->\n<figure class=\"bl-image bl-a100000f has-aspect-ratio\"><img alt=\"\" style=\"aspect-ratio:4/3;object-fit:cover\"/></figure>\n<!-- /wp:blicks/image -->"
+	},
+	{
+		"title": "image, bound picture and link",
+		"block": {
+			"name": "blicks/image",
+			"attributes": {
+				"uniqueId": "a1000010",
+				"aspectRatio": "3/4",
+				"linkTo": "custom",
+				"metadata": {
+					"bindings": {
+						"url": {
+							"source": "blicks/item",
+							"args": {
+								"key": "image"
+							}
+						},
+						"href": {
+							"source": "blicks/item",
+							"args": {
+								"key": "url"
+							}
+						}
+					}
+				},
+				"blicks": {
+					"border.radius": {
+						"default": {
+							"base": "12px"
+						}
+					}
+				}
+			},
+			"innerBlocks": []
+		},
+		"markup": "<!-- wp:blicks/image {\"uniqueId\":\"a1000010\",\"blicks\":{\"border.radius\":{\"default\":{\"base\":\"12px\"}}},\"aspectRatio\":\"3/4\",\"linkTo\":\"custom\",\"metadata\":{\"bindings\":{\"url\":{\"source\":\"blicks/item\",\"args\":{\"key\":\"image\"}},\"href\":{\"source\":\"blicks/item\",\"args\":{\"key\":\"url\"}}}}} -->\n<figure class=\"bl-image bl-a1000010 bl-br has-aspect-ratio\" style=\"--bl-brtl:12px;--bl-brtr:12px;--bl-brbr:12px;--bl-brbl:12px\"><a href=\"#\"><img alt=\"\" style=\"aspect-ratio:3/4;object-fit:cover\"/></a></figure>\n<!-- /wp:blicks/image -->"
+	},
+	{
+		"title": "image, bound link over a real picture",
+		"block": {
+			"name": "blicks/image",
+			"attributes": {
+				"uniqueId": "a1000011",
+				"url": "https://example.test/wp-content/uploads/photo.jpg",
+				"metadata": {
+					"bindings": {
+						"href": {
+							"source": "blicks/item",
+							"args": {
+								"key": "url"
+							}
+						}
+					}
+				}
+			},
+			"innerBlocks": []
+		},
+		"markup": "<!-- wp:blicks/image {\"uniqueId\":\"a1000011\",\"url\":\"https://example.test/wp-content/uploads/photo.jpg\",\"metadata\":{\"bindings\":{\"href\":{\"source\":\"blicks/item\",\"args\":{\"key\":\"url\"}}}}} -->\n<figure class=\"bl-image bl-a1000011\"><a href=\"#\"><img src=\"https://example.test/wp-content/uploads/photo.jpg\" alt=\"\" style=\"object-fit:cover\"/></a></figure>\n<!-- /wp:blicks/image -->"
+	},
+	{
 		"title": "list, plain bullets",
 		"block": {
 			"name": "blicks/list",

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Blicks\Ai\Spec;
 
+use Blicks\Data\Bindings;
 use Blicks\Data\LoopSources;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -450,8 +451,10 @@ final class BlockShapes {
 
 			'blicks/image' => [
 				// Inline (inside a Button): a span with the picture only — see `inline` in index.tsx.
-				// `save()` returns null until there is a picture, which stores as `<!-- wp:… /-->`.
-				'empty' => static fn ( array $a ): bool => '' === (string) ( $a['url'] ?? '' ),
+				// `save()` returns null until there is a picture, which stores as `<!-- wp:… /-->` —
+				// unless the picture is bound to a Loop field: then the figure is saved without an
+				// address, and the page fills it in per item.
+				'empty' => static fn ( array $a ): bool => '' === (string) ( $a['url'] ?? '' ) && ! self::bound( $a, 'url' ),
 				'refuse' => static fn ( array $a ): ?string => self::isDuotone( $a['duotone'] ?? null ) ? 'a duotone filter' : null,
 				'tag' => static fn ( array $a ): string => true === ( $a['inline'] ?? false ) ? 'span' : 'figure',
 				'classes' => static fn ( array $a ): array => true === ( $a['inline'] ?? false ) ? [ 'bl-image--inline' ] : array_merge(
@@ -1033,6 +1036,19 @@ final class BlockShapes {
 	 *
 	 * @param array<string, mixed> $a
 	 */
+	/**
+	 * Whether an attribute is bound (`metadata.bindings.<key>`). With `$item`, only to a Loop field
+	 * (`bindingOf()`: source `blicks/item`); without, to anything (`!! metadata?.bindings?.url`).
+	 *
+	 * @param array<string, mixed> $a
+	 */
+	private static function bound( array $a, string $key, bool $item = false ): bool {
+		$bindings = is_array( $a['metadata'] ?? null ) && is_array( $a['metadata']['bindings'] ?? null ) ? $a['metadata']['bindings'] : [];
+		$binding = $bindings[ $key ] ?? null;
+
+		return $item ? is_array( $binding ) && Bindings::SOURCE === ( $binding['source'] ?? null ) : self::truthy( $binding );
+	}
+
 	private static function imageInner( array $a ): string {
 		$ratio = self::aspectRatio( $a['aspectRatio'] ?? null );
 		$fit = self::option( $a['objectFit'] ?? null, self::OPTIONS['blicks/image']['objectFit'], 'cover' );
@@ -1056,7 +1072,9 @@ final class BlockShapes {
 			$style[] = 'filter:' . $filter;
 		}
 
-		$img = '<img src="' . SpecSerializer::escapeAttribute( (string) $a['url'] ) . '"'
+		$url = (string) ( $a['url'] ?? '' );
+		// `src={ url || undefined }`: a bound picture with no address yet saves no `src`.
+		$img = '<img' . ( '' !== $url ? ' src="' . SpecSerializer::escapeAttribute( $url ) . '"' : '' )
 			. ' alt="' . SpecSerializer::escapeAttribute( true === ( $a['decorative'] ?? false ) ? '' : self::jsString( $a['alt'] ?? null, '' ) ) . '"'
 			. ' style="' . SpecSerializer::escapeAttribute( implode( ';', $style ) ) . '"'
 			. ( true === ( $a['eager'] ?? false ) ? ' loading="eager" fetchpriority="high"' : '' )
@@ -1067,7 +1085,13 @@ final class BlockShapes {
 		}
 
 		$linkTo = $a['linkTo'] ?? null;
-		$href = 'media' === $linkTo ? self::href( $a['url'] ?? '' ) : ( 'custom' === $linkTo ? self::href( $a['href'] ?? '' ) : '' );
+		// A link bound to a Loop field saves `#`, for the page to write the item's address into.
+		$href = 'media' === $linkTo
+			? self::href( $a['url'] ?? '' )
+			: ( 'custom' === $linkTo || self::bound( $a, 'href', true ) ? self::href( $a['href'] ?? '' ) : '' );
+		if ( '' === $href && 'media' !== $linkTo && self::bound( $a, 'href', true ) ) {
+			$href = '#';
+		}
 
 		if ( '' !== $href ) {
 			$newTab = 'custom' === $linkTo && '_blank' === ( $a['linkTarget'] ?? null );

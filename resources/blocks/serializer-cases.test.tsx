@@ -142,6 +142,18 @@ const CASES: Case[] = [
 	{ title: 'menu link, plain', block: block( 'menu-link', 'e1000001', { label: 'Pricing', url: '/pricing' } ) },
 	{ title: 'menu link, icon, description, badge, new tab', block: block( 'menu-link', 'e1000002', { label: 'Docs', description: 'Guides & <em>reference</em>', url: 'https://example.test/docs?a=1&b=2', linkTarget: '_blank', rel: 'noopener', icon: 'book-open', badge: 'R&D <beta>' } ) },
 	{ title: 'menu link, no link yet', block: block( 'menu-link', 'e1000003', { label: 'Soon' } ) },
+	{
+		title: 'image, bound to a Loop field with no picture yet',
+		block: block( 'image', 'a100000f', { aspectRatio: '4/3', metadata: { bindings: { url: { source: 'blicks/item', args: { key: 'featured_image' } }, alt: { source: 'blicks/item', args: { key: 'featured_image_alt' } } } } } ),
+	},
+	{
+		title: 'image, bound picture and link',
+		block: block( 'image', 'a1000010', { aspectRatio: '3/4', linkTo: 'custom', metadata: { bindings: { url: { source: 'blicks/item', args: { key: 'image' } }, href: { source: 'blicks/item', args: { key: 'url' } } } }, blicks: { 'border.radius': { default: { base: '12px' } } } } ),
+	},
+	{
+		title: 'image, bound link over a real picture',
+		block: block( 'image', 'a1000011', { url: img, metadata: { bindings: { href: { source: 'blicks/item', args: { key: 'url' } } } } } ),
+	},
 	{ title: 'list, plain bullets', block: block( 'list', 'f1000001', {}, [ block( 'list-item', 'f1000002', { content: 'Pack a <strong>light</strong> jacket' } ) ] ) },
 	{
 		title: 'list, icons in a row with a separator, item icons and states',
