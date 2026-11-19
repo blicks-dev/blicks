@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use Blicks\Ai\Abilities\CoreAbilities;
+use Blicks\DesignSystem\Catalogue;
 
 /**
  * Reads one post's content as a block tree, and replaces it.
@@ -83,7 +84,9 @@ final class PostLayout {
 			return [ 'errors' => $checked['errors'] ?? [] ];
 		}
 
-		$specs = self::withIds( array_map( static fn ( array $block ): BlockSpec => BlockSpec::fromArray( $block ), $blocks ) );
+		// A slug from this site's design system means its token, as a pick in the inspector does.
+		$site = Catalogue::catalogue();
+		$specs = self::withIds( array_map( static fn ( array $block ): BlockSpec => SiteTokens::apply( BlockSpec::fromArray( $block ), $site ), $blocks ) );
 		$foreign = self::notFromPost( $specs, $existing );
 
 		if ( [] !== $foreign ) {
