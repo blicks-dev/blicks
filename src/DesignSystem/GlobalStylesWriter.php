@@ -136,14 +136,55 @@ final class GlobalStylesWriter {
 			return false;
 		}
 
+		$data = self::read();
+		if ( null === $data ) {
+			return false;
+		}
+
+		$settings = isset( $data['settings'] ) && is_array( $data['settings'] ) ? $data['settings'] : [];
+		$data['settings'] = self::mergeSettings( $settings, $tokens, $breakpoints );
+
+		if ( [] !== $typeRoles ) {
+			$data = self::mergeTypeRoles( $data, $typeRoles );
+		}
+
+		return self::write( $data );
+	}
+
+	/**
+	 * Switches a Font Library family on, as the Site Editor's Font Library does: the family, with its
+	 * faces, in the global styles' `custom` font families, replacing one with the same slug.
+	 *
+	 * @param array{name: string, slug: string, fontFamily: string, fontFace: list<array<string, mixed>>} $family
+	 */
+	public static function activateFontFamily( array $family ): bool {
+		$data = self::isAvailable() ? self::read() : null;
+		if ( null === $data ) {
+			return false;
+		}
+
+		$custom = self::getPath( $data, [ 'settings', 'typography', 'fontFamilies', 'custom' ] );
+		$custom = is_array( $custom ) ? array_values( array_filter( $custom, static fn ( $f ): bool => is_array( $f ) && ( $f['slug'] ?? null ) !== $family['slug'] ) ) : [];
+		$custom[] = $family;
+		self::setPath( $data, [ 'settings', 'typography', 'fontFamilies', 'custom' ], $custom );
+
+		return self::write( $data );
+	}
+
+	/**
+	 * The user's global styles, decoded; null when the theme has no user global styles post.
+	 *
+	 * @return array<string, mixed>|null
+	 */
+	private static function read(): ?array {
 		$postId = (int) \WP_Theme_JSON_Resolver::get_user_global_styles_post_id();
 		if ( $postId <= 0 ) {
-			return false;
+			return null;
 		}
 
 		$post = get_post( $postId );
 		if ( ! is_object( $post ) || ! isset( $post->post_content ) ) {
-			return false;
+			return null;
 		}
 
 		$content = is_string( $post->post_content ) ? $post->post_content : '{}';
@@ -152,17 +193,15 @@ final class GlobalStylesWriter {
 		} catch ( \JsonException ) {
 			$data = [];
 		}
-		if ( ! is_array( $data ) ) {
-			$data = [];
-		}
-
-		$settings = isset( $data['settings'] ) && is_array( $data['settings'] ) ? $data['settings'] : [];
+		$data = is_array( $data ) ? $data : [];
 		$data['version'] = isset( $data['version'] ) && is_int( $data['version'] ) ? $data['version'] : 3;
-		$data['settings'] = self::mergeSettings( $settings, $tokens, $breakpoints );
 
-		if ( [] !== $typeRoles ) {
-			$data = self::mergeTypeRoles( $data, $typeRoles );
-		}
+		return $data;
+	}
+
+	/** @param array<string, mixed> $data */
+	private static function write( array $data ): bool {
+		$postId = (int) \WP_Theme_JSON_Resolver::get_user_global_styles_post_id();
 
 		$encoded = function_exists( 'wp_json_encode' )
 			? wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE )
@@ -173,10 +212,12 @@ final class GlobalStylesWriter {
 			return false;
 		}
 
+		// wp_update_post() unslashes its input: slash the JSON, or a quoted font stack (`\"DM Sans\"`)
+		// loses its escapes and the global styles no longer decode.
 		$result = wp_update_post(
 			[
 				'ID' => $postId,
-				'post_content' => $encoded,
+				'post_content' => wp_slash( $encoded ),
 			],
 			true
 		);
@@ -186,6 +227,8 @@ final class GlobalStylesWriter {
 		}
 
 		\WP_Theme_JSON_Resolver::clean_cached_data();
+		// wp_get_global_settings() keeps its own cache; drop it so this request reads the new styles.
+		wp_clean_theme_json_cache();
 
 		return true;
 	}
