@@ -1055,6 +1055,209 @@
 		"markup": "<!-- wp:blicks/button {\"uniqueId\":\"c1000010\",\"text\":\"View trip\",\"metadata\":{\"bindings\":{\"url\":{\"source\":\"blicks/item\",\"args\":{\"key\":\"url\"}}}}} -->\n<a class=\"bl-button bl-c1000010 bl-button--default bl-button--default-size\" href=\"#\"><span class=\"bl-button__label\">View trip</span></a>\n<!-- /wp:blicks/button -->"
 	},
 	{
+		"title": "accordion, lines, first item saved open",
+		"block": {
+			"name": "blicks/accordion",
+			"attributes": {
+				"uniqueId": "k1000001"
+			},
+			"innerBlocks": [
+				{
+					"name": "blicks/accordion-item",
+					"attributes": {
+						"uniqueId": "k1000011",
+						"open": true
+					},
+					"innerBlocks": [
+						{
+							"name": "blicks/accordion-title",
+							"attributes": {
+								"uniqueId": "k1000012"
+							},
+							"innerBlocks": [
+								{
+									"name": "blicks/heading",
+									"attributes": {
+										"uniqueId": "k1000013",
+										"level": 3,
+										"content": "Can I travel solo?"
+									},
+									"innerBlocks": []
+								}
+							]
+						},
+						{
+							"name": "blicks/accordion-panel",
+							"attributes": {
+								"uniqueId": "k1000014"
+							},
+							"innerBlocks": [
+								{
+									"name": "blicks/text",
+									"attributes": {
+										"uniqueId": "k1000015",
+										"content": "Yes. Around half come alone."
+									},
+									"innerBlocks": []
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "blicks/accordion-item",
+					"attributes": {
+						"uniqueId": "k1000021"
+					},
+					"innerBlocks": [
+						{
+							"name": "blicks/accordion-title",
+							"attributes": {
+								"uniqueId": "k1000022"
+							},
+							"innerBlocks": [
+								{
+									"name": "blicks/heading",
+									"attributes": {
+										"uniqueId": "k1000023",
+										"level": 3,
+										"content": "How fit?"
+									},
+									"innerBlocks": []
+								}
+							]
+						},
+						{
+							"name": "blicks/accordion-panel",
+							"attributes": {
+								"uniqueId": "k1000024"
+							},
+							"innerBlocks": [
+								{
+									"name": "blicks/text",
+									"attributes": {
+										"uniqueId": "k1000025",
+										"content": "Each trip shows a level &amp; its days."
+									},
+									"innerBlocks": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"markup": "<!-- wp:blicks/accordion {\"uniqueId\":\"k1000001\"} -->\n<div class=\"bl-accordion bl-k1000001 bl-fold bl-fold--lines bl-fold--icon-chevron bl-fold--side-end\"><!-- wp:blicks/accordion-item {\"uniqueId\":\"k1000011\",\"open\":true} -->\n<details class=\"bl-accordion-item bl-k1000011 bl-group--card\" open><!-- wp:blicks/accordion-title {\"uniqueId\":\"k1000012\"} -->\n<summary class=\"bl-accordion-title bl-k1000012\"><span class=\"bl-accordion-title__icon\" aria-hidden=\"true\"></span><!-- wp:blicks/heading {\"uniqueId\":\"k1000013\",\"level\":3,\"content\":\"Can I travel solo?\"} -->\n<h3 class=\"bl-heading bl-k1000013\">Can I travel solo?</h3>\n<!-- /wp:blicks/heading --></summary>\n<!-- /wp:blicks/accordion-title -->\n\n<!-- wp:blicks/accordion-panel {\"uniqueId\":\"k1000014\"} -->\n<div class=\"bl-accordion-panel bl-k1000014\"><!-- wp:blicks/text {\"uniqueId\":\"k1000015\",\"content\":\"Yes. Around half come alone.\"} -->\n<p class=\"bl-text bl-k1000015\">Yes. Around half come alone.</p>\n<!-- /wp:blicks/text --></div>\n<!-- /wp:blicks/accordion-panel --></details>\n<!-- /wp:blicks/accordion-item -->\n\n<!-- wp:blicks/accordion-item {\"uniqueId\":\"k1000021\"} -->\n<details class=\"bl-accordion-item bl-k1000021 bl-group--card\"><!-- wp:blicks/accordion-title {\"uniqueId\":\"k1000022\"} -->\n<summary class=\"bl-accordion-title bl-k1000022\"><span class=\"bl-accordion-title__icon\" aria-hidden=\"true\"></span><!-- wp:blicks/heading {\"uniqueId\":\"k1000023\",\"level\":3,\"content\":\"How fit?\"} -->\n<h3 class=\"bl-heading bl-k1000023\">How fit?</h3>\n<!-- /wp:blicks/heading --></summary>\n<!-- /wp:blicks/accordion-title -->\n\n<!-- wp:blicks/accordion-panel {\"uniqueId\":\"k1000024\"} -->\n<div class=\"bl-accordion-panel bl-k1000024\"><!-- wp:blicks/text {\"uniqueId\":\"k1000025\",\"content\":\"Each trip shows a level \\u0026amp; its days.\"} -->\n<p class=\"bl-text bl-k1000025\">Each trip shows a level &amp; its days.</p>\n<!-- /wp:blicks/text --></div>\n<!-- /wp:blicks/accordion-panel --></details>\n<!-- /wp:blicks/accordion-item --></div>\n<!-- /wp:blicks/accordion -->"
+	},
+	{
+		"title": "accordion, cards, plus icon on the left, gap, one at a time, FAQ",
+		"block": {
+			"name": "blicks/accordion",
+			"attributes": {
+				"uniqueId": "k1000002",
+				"fold": {
+					"kind": "cards",
+					"icon": "plus",
+					"side": "start",
+					"gap": "small",
+					"single": true,
+					"first": true,
+					"all": true,
+					"faq": true
+				}
+			},
+			"innerBlocks": [
+				{
+					"name": "blicks/accordion-item",
+					"attributes": {
+						"uniqueId": "k1000031"
+					},
+					"innerBlocks": [
+						{
+							"name": "blicks/accordion-title",
+							"attributes": {
+								"uniqueId": "k1000032"
+							},
+							"innerBlocks": [
+								{
+									"name": "blicks/heading",
+									"attributes": {
+										"uniqueId": "k1000033",
+										"level": 3,
+										"content": "Which permits?"
+									},
+									"innerBlocks": []
+								}
+							]
+						},
+						{
+							"name": "blicks/accordion-panel",
+							"attributes": {
+								"uniqueId": "k1000034"
+							},
+							"innerBlocks": [
+								{
+									"name": "blicks/text",
+									"attributes": {
+										"uniqueId": "k1000035",
+										"content": "It depends on the trek."
+									},
+									"innerBlocks": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"markup": "<!-- wp:blicks/accordion {\"uniqueId\":\"k1000002\",\"fold\":{\"kind\":\"cards\",\"icon\":\"plus\",\"side\":\"start\",\"gap\":\"small\",\"single\":true,\"first\":true,\"all\":true,\"faq\":true}} -->\n<div class=\"bl-accordion bl-k1000002 bl-fold bl-fold--cards bl-fold--icon-plus bl-fold--side-start bl-fold--gap-small\"><!-- wp:blicks/accordion-item {\"uniqueId\":\"k1000031\"} -->\n<details class=\"bl-accordion-item bl-k1000031 bl-group--card\"><!-- wp:blicks/accordion-title {\"uniqueId\":\"k1000032\"} -->\n<summary class=\"bl-accordion-title bl-k1000032\"><span class=\"bl-accordion-title__icon\" aria-hidden=\"true\"></span><!-- wp:blicks/heading {\"uniqueId\":\"k1000033\",\"level\":3,\"content\":\"Which permits?\"} -->\n<h3 class=\"bl-heading bl-k1000033\">Which permits?</h3>\n<!-- /wp:blicks/heading --></summary>\n<!-- /wp:blicks/accordion-title -->\n\n<!-- wp:blicks/accordion-panel {\"uniqueId\":\"k1000034\"} -->\n<div class=\"bl-accordion-panel bl-k1000034\"><!-- wp:blicks/text {\"uniqueId\":\"k1000035\",\"content\":\"It depends on the trek.\"} -->\n<p class=\"bl-text bl-k1000035\">It depends on the trek.</p>\n<!-- /wp:blicks/text --></div>\n<!-- /wp:blicks/accordion-panel --></details>\n<!-- /wp:blicks/accordion-item --></div>\n<!-- /wp:blicks/accordion -->"
+	},
+	{
+		"title": "accordion title with a badge box beside its heading, styled",
+		"block": {
+			"name": "blicks/accordion-title",
+			"attributes": {
+				"uniqueId": "k1000004",
+				"blicks": {
+					"layout.gapColumn": {
+						"default": {
+							"base": "12px"
+						}
+					}
+				}
+			},
+			"innerBlocks": [
+				{
+					"name": "blicks/box",
+					"attributes": {
+						"uniqueId": "k1000005",
+						"kind": "badge"
+					},
+					"innerBlocks": [
+						{
+							"name": "blicks/text",
+							"attributes": {
+								"uniqueId": "k1000006",
+								"content": "Day 1"
+							},
+							"innerBlocks": []
+						}
+					]
+				},
+				{
+					"name": "blicks/heading",
+					"attributes": {
+						"uniqueId": "k1000007",
+						"level": 3,
+						"content": "Arrive"
+					},
+					"innerBlocks": []
+				}
+			]
+		},
+		"markup": "<!-- wp:blicks/accordion-title {\"uniqueId\":\"k1000004\",\"blicks\":{\"layout.gapColumn\":{\"default\":{\"base\":\"12px\"}}}} -->\n<summary class=\"bl-accordion-title bl-k1000004 bl-gap-c\" style=\"--bl-gap-c:12px\"><span class=\"bl-accordion-title__icon\" aria-hidden=\"true\"></span><!-- wp:blicks/box {\"uniqueId\":\"k1000005\",\"kind\":\"badge\"} -->\n<span class=\"bl-box bl-k1000005 bl-box--badge\"></span>\n<!-- /wp:blicks/box -->\n\n<!-- wp:blicks/heading {\"uniqueId\":\"k1000007\",\"level\":3,\"content\":\"Arrive\"} -->\n<h3 class=\"bl-heading bl-k1000007\">Arrive</h3>\n<!-- /wp:blicks/heading --></summary>\n<!-- /wp:blicks/accordion-title -->"
+	},
+	{
 		"title": "steps, across with a current step, label and status",
 		"block": {
 			"name": "blicks/steps",

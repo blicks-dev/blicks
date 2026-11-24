@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use Blicks\Blocks\Fold;
 use Blicks\Style\ElementStyle;
 use WP_Block;
 use WP_Block_Type_Registry;
@@ -39,7 +40,7 @@ final class LoopRenderer {
 		'lg' => 'var(--blicks-spacing-lg, 1.5rem)',
 	];
 
-	private const LAYOUTS = [ 'grid', 'bento', 'list' ];
+	private const LAYOUTS = [ 'grid', 'bento', 'list', 'accordion' ];
 
 	/** The child block that holds what shows when there are no items. */
 	public const EMPTY_BLOCK = 'blicks/loop-empty';
@@ -111,7 +112,10 @@ final class LoopRenderer {
 			'data-bl-loop' => substr( $arg, 5 ),
 		];
 
-		return '<div ' . self::wrapper( $attributes, $extra ) . '>' . $body . '</div>';
+		$html = '<div ' . self::wrapper( $attributes, $extra ) . '>' . $body . '</div>';
+
+		// The Accordion layout's Expand all button; its first item is opened as the cards render.
+		return 'accordion' === self::layout( $attributes ) ? Fold::wrapper( $html, [ 'first' => false ] + Fold::clean( $attributes['fold'] ?? [] ) ) : $html;
 	}
 
 	/**
@@ -137,7 +141,7 @@ final class LoopRenderer {
 		foreach ( $items as $index => $item ) {
 			$span = 'bento' === $layout ? Rules::slotSpan( $tiles, $index, $repeat ) : [ 1, 1 ];
 			$fx = Rules::effects( $rules, $item, $index + 1, $span );
-			if ( 'list' === $layout ) {
+			if ( 'list' === $layout || 'accordion' === $layout ) {
 				$fx['span'] = [ 1, 1 ];
 			}
 
@@ -152,6 +156,11 @@ final class LoopRenderer {
 			$card = '';
 			foreach ( Bindings::apply( $template, $item, [ self::class, 'bindable' ], $fx['hide'] ) as $parsed ) {
 				$card .= ( new WP_Block( $parsed, $cardContext ) )->render();
+			}
+
+			// The Accordion layout: a card holding an Accordion title (its `<summary>`) is one item.
+			if ( 'accordion' === $layout && false !== stripos( $card, '<summary' ) ) {
+				$card = self::fold( $card, $attributes, 0 === $from + $index );
 			}
 
 			// The card's dialog: this item's blocks, ready for the dialog behaviour to copy in.
@@ -309,6 +318,19 @@ final class LoopRenderer {
 	}
 
 	/**
+	 * One card of the Accordion layout as an item: `<details>`, sharing the Loop's group name when
+	 * one at a time, the very first opened when asked, its words noted for the FAQ data.
+	 *
+	 * @param array<string, mixed> $attributes
+	 */
+	private static function fold( string $card, array $attributes, bool $first ): string {
+		$fold = Fold::clean( $attributes['fold'] ?? [] );
+		$open = $first && $fold['first'] ? ' open' : '';
+
+		return Fold::item( '<details class="bl-accordion-item bl-group--card"' . $open . '>' . $card . '</details>', $fold, is_string( $attributes['uniqueId'] ?? null ) ? $attributes['uniqueId'] : '' );
+	}
+
+	/**
 	 * @param array<string, mixed>  $attributes
 	 * @param array<string, string> $extra Attributes a paged Loop adds: its id and `data-bl-loop`.
 	 */
@@ -335,6 +357,9 @@ final class LoopRenderer {
 		}
 
 		$class = $props['class'] . ' bl-loop--' . $layout . ( 'bento' !== $layout && false === ( $attributes['equalHeights'] ?? true ) ? ' bl-loop--top' : '' );
+		if ( 'accordion' === $layout ) {
+			$class .= ' ' . implode( ' ', Fold::classes( Fold::clean( $attributes['fold'] ?? [] ) ) );
+		}
 		$args = [
 			'class' => $class,
 			'style' => $style,

@@ -236,6 +236,32 @@ const IDENTITIES: Record< string, Identity > = {
 			innerBlocks: [ { name: 'blicks/heading', attributes: { level: 3, content: 'Invite your team' } }, { name: 'blicks/text', attributes: { content: 'They can join now or later.' } } ],
 		},
 	},
+	'blicks/accordion': {
+		title: __( 'Accordion', 'blicks' ),
+		description: __( 'Titles that open to show what is under them: questions and answers, days of a trip, details that fold.', 'blicks' ),
+		keywords: [ __( 'faq', 'blicks' ), __( 'questions', 'blicks' ), __( 'collapse', 'blicks' ), __( 'toggle', 'blicks' ), __( 'details', 'blicks' ), __( 'itinerary', 'blicks' ) ],
+		example: {
+			innerBlocks: [
+				{ name: 'blicks/accordion-item', attributes: { open: true }, innerBlocks: [ { name: 'blicks/accordion-title', innerBlocks: [ { name: 'blicks/heading', attributes: { level: 3, content: 'Can I travel solo?' } } ] }, { name: 'blicks/accordion-panel', innerBlocks: [ { name: 'blicks/text', attributes: { content: 'Yes. Around half our travellers come alone.' } } ] } ] },
+				{ name: 'blicks/accordion-item', attributes: { }, innerBlocks: [ { name: 'blicks/accordion-title', innerBlocks: [ { name: 'blicks/heading', attributes: { level: 3, content: 'How fit do I need to be?' } } ] }, { name: 'blicks/accordion-panel', innerBlocks: [ { name: 'blicks/text', attributes: { content: 'Each trip shows a difficulty level.' } } ] } ] },
+			],
+		},
+	},
+	'blicks/accordion-item': {
+		title: __( 'Accordion item', 'blicks' ),
+		description: __( 'One item of an Accordion: a title that opens its panel.', 'blicks' ),
+		example: { innerBlocks: [ { name: 'blicks/accordion-title', innerBlocks: [ { name: 'blicks/heading', attributes: { level: 3, content: 'Can I travel solo?' } } ] }, { name: 'blicks/accordion-panel', innerBlocks: [ { name: 'blicks/text', attributes: { content: 'Yes. Around half our travellers come alone.' } } ] } ] },
+	},
+	'blicks/accordion-title': {
+		title: __( 'Accordion title', 'blicks' ),
+		description: __( 'The row a visitor clicks to open an item: a heading, and text, an icon, an image or a box beside it.', 'blicks' ),
+		example: { innerBlocks: [ { name: 'blicks/heading', attributes: { level: 3, content: 'Can I travel solo?' } } ] },
+	},
+	'blicks/accordion-panel': {
+		title: __( 'Accordion panel', 'blicks' ),
+		description: __( 'What an item shows when it is open. It holds any blocks.', 'blicks' ),
+		example: { innerBlocks: [ { name: 'blicks/text', attributes: { content: 'Yes. Around half our travellers come alone.' } } ] },
+	},
 	'blicks/buttons': {
 		title: __( 'Buttons', 'blicks' ),
 		description: __( 'A row or column of Button blocks with shared alignment, spacing, and wrapping.', 'blicks' ),

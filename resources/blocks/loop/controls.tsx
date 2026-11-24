@@ -22,10 +22,12 @@ import { useLoop } from './binding';
 import { DEFAULT_PER_PAGE, paging, type Pagination } from './pager';
 import { loopLayout } from './canvas';
 import { CardSec } from './card-picker';
+import { FoldFaq, FoldKind, FoldOpening } from '@/blocks/shared/fold-controls';
+import type { Fold } from '@/blocks/shared/fold';
 import { isSourceId, loopSource, loopSources } from '@/framework/loop-sources';
 
 const SOURCES: Option[] = [ [ 'json', __( 'Pasted', 'blicks' ) ], [ 'endpoint', __( 'Feed', 'blicks' ) ], [ 'query', __( 'WordPress', 'blicks' ) ] ];
-const LAYOUTS: Option[] = [ [ 'grid', __( 'Grid', 'blicks' ) ], [ 'bento', __( 'Bento', 'blicks' ) ], [ 'list', __( 'List', 'blicks' ) ] ];
+const LAYOUTS: Option[] = [ [ 'grid', __( 'Grid', 'blicks' ) ], [ 'bento', __( 'Bento', 'blicks' ) ], [ 'list', __( 'List', 'blicks' ) ], [ 'accordion', __( 'Accordion', 'blicks' ) ] ];
 const GAPS: Option[] = [ [ 'sm', __( 'Small', 'blicks' ) ], [ 'md', __( 'Medium', 'blicks' ) ], [ 'lg', __( 'Large', 'blicks' ) ] ];
 const COLS: Option[] = [ [ '1', '1' ], [ '2', '2' ], [ '3', '3' ], [ '4', '4' ] ];
 const ROWS: Option[] = [ [ '1', '1' ], [ '2', '2' ], [ '3', '3' ] ];
@@ -520,10 +522,39 @@ function usePreviewDevice(): 'desktop' | 'tablet' | 'phone' {
 	return useSelect( ( select: any ) => DEVICE_KEY[ select( 'core/editor' )?.getDeviceType?.() ?? 'Desktop' ] ?? 'desktop', [] );
 }
 
+/** Sets the layout; to Accordion, the card first becomes a title and a panel ({@see foldCard}). */
+function useSetLayout( clientId: string | undefined, setAttributes: ( a: any ) => void ) {
+	const { replaceInnerBlocks } = useDispatch( 'core/block-editor' ) as any;
+	const blocks = useSelect( ( select: any ) => ( clientId ? select( 'core/block-editor' ).getBlocks( clientId ) : [] ), [ clientId ] );
+	return ( layout: string ) => {
+		if ( layout === 'accordion' && clientId ) {
+			const next = foldCard( blocks );
+			if ( next ) replaceInnerBlocks( clientId, next, false );
+		}
+		setAttributes( { layout } );
+	};
+}
+
 const loopColumns = ( attributes: any ) => ( { desktop: 3, tablet: 2, phone: 1, ...( attributes.columns ?? {} ) } );
 
-function LayoutSec( { attributes, setAttributes, onBento }: PanelProps & { onBento: () => void } ) {
+/**
+ * The Accordion layout's card is an Accordion title and an Accordion panel. Switching to it turns
+ * the card into one: the card's first Heading becomes the title, everything else the panel.
+ */
+export function foldCard( blocks: any[] ): any[] | null {
+	const card = blocks.filter( ( b ) => b.name !== 'blicks/dialog' && b.name !== 'blicks/loop-empty' );
+	if ( card[ 0 ]?.name === 'blicks/accordion-title' ) return null;
+	const flat = card.length === 1 && card[ 0 ].name === 'blicks/box' ? card[ 0 ].innerBlocks : card;
+	const heading = flat.find( ( b: any ) => b.name === 'blicks/heading' );
+	const rest = flat.filter( ( b: any ) => b !== heading );
+	const title = createBlock( 'blicks/accordion-title', {}, [ heading ?? createBlock( 'blicks/heading', { level: 3 } ) ] );
+	const panel = createBlock( 'blicks/accordion-panel', {}, rest.length ? rest : [ createBlock( 'blicks/text' ) ] );
+	return [ title, panel, ...blocks.filter( ( b ) => b.name === 'blicks/dialog' || b.name === 'blicks/loop-empty' ) ];
+}
+
+function LayoutSec( { attributes, setAttributes, onBento, clientId }: PanelProps & { onBento: () => void } ) {
 	const layout = loopLayout( attributes );
+	const setLayout = useSetLayout( clientId, setAttributes );
 	const device = usePreviewDevice();
 	const columns = loopColumns( attributes );
 	const tiles: number = Array.isArray( attributes.bento?.tiles ) && attributes.bento.tiles.length ? attributes.bento.tiles.length : 1;
@@ -537,9 +568,9 @@ function LayoutSec( { attributes, setAttributes, onBento }: PanelProps & { onBen
 				note={ layout === 'bento' ? sprintf( /* translators: %d: tiles */ _n( '%d tile in the pattern', '%d tiles in the pattern', tiles, 'blicks' ), tiles ) : undefined }
 				action={ layout === 'bento' ? { label: __( 'Customize', 'blicks' ), run: onBento } : undefined }
 			>
-				<SegText label={ __( 'Arrange', 'blicks' ) } options={ LAYOUTS } value={ layout } onChange={ ( v ) => setAttributes( { layout: v } ) } />
+				<SegText label={ __( 'Arrange', 'blicks' ) } options={ LAYOUTS } value={ layout } onChange={ setLayout } />
 			</Row>
-			{ layout !== 'list' && (
+			{ layout !== 'list' && layout !== 'accordion' && (
 				<Row
 					label={ sprintf( /* translators: %s: desktop, tablet or phone */ __( 'Columns on %s', 'blicks' ), DEVICE_NAME[ device ] ) }
 					stack
@@ -550,10 +581,12 @@ function LayoutSec( { attributes, setAttributes, onBento }: PanelProps & { onBen
 					<Steps label={ __( 'Columns', 'blicks' ) } options={ COLS } value={ String( columns[ device ] ) } onChange={ ( v ) => setAttributes( { columns: { ...columns, [ device ]: Number( v ) } } ) } />
 				</Row>
 			) }
-			<Row label={ __( 'Space between', 'blicks' ) } stack hint="gap" set={ ( attributes.gap ?? 'md' ) !== 'md' }>
-				<Steps label={ __( 'Space between', 'blicks' ) } options={ GAPS } value={ attributes.gap ?? 'md' } onChange={ ( gap ) => setAttributes( { gap } ) } />
-			</Row>
-			{ layout !== 'bento' && <Switch label={ __( 'Same height in a row', 'blicks' ) } checked={ attributes.equalHeights !== false } onChange={ ( equalHeights ) => setAttributes( { equalHeights } ) } /> }
+			{ layout !== 'accordion' && (
+				<Row label={ __( 'Space between', 'blicks' ) } stack hint="gap" set={ ( attributes.gap ?? 'md' ) !== 'md' }>
+					<Steps label={ __( 'Space between', 'blicks' ) } options={ GAPS } value={ attributes.gap ?? 'md' } onChange={ ( gap ) => setAttributes( { gap } ) } />
+				</Row>
+			) }
+			{ layout !== 'bento' && layout !== 'accordion' && <Switch label={ __( 'Same height in a row', 'blicks' ) } checked={ attributes.equalHeights !== false } onChange={ ( equalHeights ) => setAttributes( { equalHeights } ) } /> }
 		</Sec>
 	);
 }
@@ -728,12 +761,23 @@ export function LoopSettings( props: PanelProps ) {
 			<DataSec { ...props } />
 			<CardSec { ...props } />
 			<LayoutSec { ...props } onBento={ () => setSub( 'bento' ) } />
+			{ loopLayout( props.attributes ) === 'accordion' && (
+				<>
+					<FoldKind title={ __( 'Accordion look', 'blicks' ) } value={ props.attributes.fold } onChange={ ( fold: Partial< Fold > ) => props.setAttributes( { fold } ) } />
+					<FoldOpening value={ props.attributes.fold } onChange={ ( fold: Partial< Fold > ) => props.setAttributes( { fold } ) } />
+				</>
+			) }
 			<DialogSec { ...props } />
 			{ /* The Loop's own sections, after the fixed ones. */ }
 			<ItemsSec { ...props } />
 			<PagesSec { ...props } onWords={ () => setSub( 'words' ) } />
 			<RulesSec { ...props } />
 			<EmptySec { ...props } />
+			{ loopLayout( props.attributes ) === 'accordion' && (
+				<Sec title={ __( 'Meaning and access', 'blicks' ) } icon="accessibility_new">
+					<FoldFaq value={ props.attributes.fold } onChange={ ( fold: Partial< Fold > ) => props.setAttributes( { fold } ) } />
+				</Sec>
+			) }
 		</>
 	);
 }
@@ -742,14 +786,15 @@ export function LoopSettings( props: PanelProps ) {
  * The Loop's toolbar: Layout and, for a grid or bento, Columns on the preview device — the writes
  * its Settings Layout section makes. Card design stays on the canvas toolbar (canvas.tsx).
  */
-export function LoopToolbar( { attributes, setAttributes }: PanelProps ) {
+export function LoopToolbar( { attributes, setAttributes, clientId }: PanelProps ) {
 	const layout = loopLayout( attributes );
+	const setLayout = useSetLayout( clientId, setAttributes );
 	const device = usePreviewDevice();
 	const columns = loopColumns( attributes );
 	return (
 		<ToolbarGroup>
-			<ToolbarChoice label={ __( 'Layout', 'blicks' ) } value={ layout } options={ LAYOUTS } onChange={ ( v ) => setAttributes( { layout: v } ) } />
-			{ layout !== 'list' && (
+			<ToolbarChoice label={ __( 'Layout', 'blicks' ) } value={ layout } options={ LAYOUTS } onChange={ setLayout } />
+			{ layout !== 'list' && layout !== 'accordion' && (
 				<ToolbarChoice
 					label={ sprintf( /* translators: %s: desktop, tablet or phone */ __( 'Columns on %s', 'blicks' ), DEVICE_NAME[ device ] ) }
 					value={ String( columns[ device ] ) }

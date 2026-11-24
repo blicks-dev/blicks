@@ -364,7 +364,13 @@ final class CoreAbilities {
 				. 'the card to the item\'s "url" field opens that dialog with the item; other links (author, category) and '
 				. 'Ctrl/Cmd-clicks keep their target. "itemInUrl": true adds ?item=<slug, else id, else position> while it is open. '
 				. 'Card rules ("rules") apply to the dialog\'s blocks too: "hide" takes a uniqueId of a card or a dialog block, '
-				. 'and badge and heading colours carry over.',
+				. 'and badge and heading colours carry over. '
+				. 'With "layout": "accordion" each card is an item that opens: its inner blocks are exactly a blicks/accordion-title '
+				. '(a Heading bound to the item\'s title, optionally Text/Icon/Image/Box beside it, never a link or button) then a '
+				. 'blicks/accordion-panel (any blocks), and "fold" takes the same settings as a blicks/accordion: { "kind"?: '
+				. '"lines"|"cards"|"plain", "icon"?: "chevron"|"plus"|"none", "side"?: "end"|"start", "gap"?: ""|"small"|"medium"|"large", '
+				. '"single"?: one open at a time, "first"?: first item open, "all"?: Expand all button, "faq"?: FAQPage data }. '
+				. 'For hand-written items use blicks/accordion > blicks/accordion-item > (accordion-title, accordion-panel) instead.',
 			'pagination' => [
 				'modes' => Pager::MODES,
 				'show' => Pager::SHOWS,

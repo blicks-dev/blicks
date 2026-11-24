@@ -52,7 +52,11 @@ Keep only the items where one field matches.
 
 ### layout
 
-`Grid` sets columns per device in **columns**. `Bento` repeats a pattern of tiles (1 × 1, 2 × 1, 1 × 2, 2 × 2) at a row height, set in **bento**. `List` shows one card per row.
+`Grid` sets columns per device in **columns**. `Bento` repeats a pattern of tiles (1 × 1, 2 × 1, 1 × 2, 2 × 2) at a row height, set in **bento**. `List` shows one card per row. `Accordion` makes each card an item that opens: the card becomes an Accordion title and an Accordion panel (switching to it moves the card's first Heading into the title), and the Accordion's settings — look, icon, one at a time, first open, Expand all, FAQ for search — are in **fold**.
+
+### fold
+
+The Accordion layout's settings, as on an Accordion block: **Look**, **Icon**, **Space between**, **One open at a time**, **First item open**, **Expand all button** and **Mark up as FAQ for search**.
 
 ### gap
 

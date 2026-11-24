@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Blicks\Ai\Spec;
 
+use Blicks\Blocks\Fold;
 use Blicks\Data\Bindings;
 use Blicks\Data\LoopSources;
 
@@ -75,7 +76,7 @@ final class BlockShapes {
 		],
 		'blicks/loop' => [
 			'source' => [ 'json', 'endpoint', 'query' ],
-			'layout' => [ 'grid', 'bento', 'list' ],
+			'layout' => [ 'grid', 'bento', 'list', 'accordion' ],
 			'gap' => [ 'md', 'sm', 'lg' ],
 		],
 		'blicks/dialog' => [
@@ -586,6 +587,26 @@ final class BlockShapes {
 
 					return $attrs;
 				},
+			],
+
+			// The fold: an Accordion's look is classes on its `<div>` (Fold::classes()); an item is a
+			// `<details>`, its title a `<summary>` with the icon before its blocks, its panel a `<div>`.
+			// The group name, the first item opened and Expand all are added at render, never saved.
+			'blicks/accordion' => [
+				'tag' => 'div',
+				'classes' => static fn ( array $a ): array => Fold::classes( Fold::clean( $a['fold'] ?? [] ) ),
+			],
+			'blicks/accordion-item' => [
+				'tag' => 'details',
+				'classes' => static fn (): array => [ 'bl-group--card' ],
+				'attrs' => static fn ( array $a ): array => self::truthy( $a['open'] ?? null ) ? [ 'open' => true ] : [],
+			],
+			'blicks/accordion-title' => [
+				'tag' => 'summary',
+				'prepend' => static fn (): string => '<span class="bl-accordion-title__icon" aria-hidden="true"></span>',
+			],
+			'blicks/accordion-panel' => [
+				'tag' => 'div',
 			],
 
 			// `blocks/steps`: an ordered list; its look is classes and custom properties on the `<ol>`.

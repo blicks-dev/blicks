@@ -50,7 +50,7 @@ final class Behaviours {
 
 		$builtins = [];
 
-		foreach ( [ 'dialog', 'disclosure', 'hover-intent', 'sticky-shrink', 'portal', 'form' ] as $name ) {
+		foreach ( [ 'dialog', 'disclosure', 'hover-intent', 'sticky-shrink', 'portal', 'form', 'accordion' ] as $name ) {
 			$asset = BasePlugin::path( "build/behaviours/{$name}.asset.php" );
 			$manifest = is_readable( $asset ) ? include $asset : [];
 

@@ -75,6 +75,31 @@
 			{ "type": "rect", "x": 2.5, "y": 14, "w": 19, "h": 2.5, "r": 1.25, "filled": true },
 			{ "type": "rect", "x": 2.5, "y": 18.5, "w": 12, "h": 2.5, "r": 1.25, "filled": true }
 		],
+		"blicks/accordion": [
+			{ "type": "rect", "x": 2.5, "y": 3.5, "w": 19, "h": 4.5, "r": 1.5, "filled": true },
+			{ "type": "line", "points": [ [ 16.5, 5 ], [ 18, 6.5 ], [ 19.5, 5 ] ], "width": 1.5, "cut": true },
+			{ "type": "rect", "x": 2.5, "y": 9.75, "w": 19, "h": 4.5, "r": 1.5, "filled": true, "accent": true },
+			{ "type": "line", "points": [ [ 16.5, 12.75 ], [ 18, 11.25 ], [ 19.5, 12.75 ] ], "width": 1.5, "accent": true, "cut": true },
+			{ "type": "rect", "x": 2.5, "y": 16, "w": 19, "h": 4.5, "r": 1.5, "filled": true },
+			{ "type": "line", "points": [ [ 16.5, 17.5 ], [ 18, 19 ], [ 19.5, 17.5 ] ], "width": 1.5, "cut": true }
+		],
+		"blicks/accordion-item": [
+			{ "type": "rect", "x": 2.5, "y": 4, "w": 19, "h": 5, "r": 1.5, "filled": true, "accent": true },
+			{ "type": "line", "points": [ [ 16.5, 7.25 ], [ 18, 5.75 ], [ 19.5, 7.25 ] ], "width": 1.5, "accent": true, "cut": true },
+			{ "type": "rect", "x": 4, "y": 12, "w": 16, "h": 2.5, "r": 1.25, "filled": true },
+			{ "type": "rect", "x": 4, "y": 17, "w": 11, "h": 2.5, "r": 1.25, "filled": true }
+		],
+		"blicks/accordion-title": [
+			{ "type": "rect", "x": 2.5, "y": 8.5, "w": 19, "h": 7, "r": 2, "filled": true, "accent": true },
+			{ "type": "line", "points": [ [ 16, 11 ], [ 18, 13 ], [ 20, 11 ] ], "width": 1.6, "accent": true, "cut": true },
+			{ "type": "rect", "x": 5, "y": 11, "w": 8, "h": 2, "r": 1, "filled": true, "accent": true, "cut": true }
+		],
+		"blicks/accordion-panel": [
+			{ "type": "rect", "x": 2.5, "y": 3.5, "w": 19, "h": 17, "r": 2.5 },
+			{ "type": "rect", "x": 5.5, "y": 7, "w": 13, "h": 2.5, "r": 1.25, "filled": true, "accent": true },
+			{ "type": "rect", "x": 5.5, "y": 11.5, "w": 13, "h": 2.5, "r": 1.25, "filled": true },
+			{ "type": "rect", "x": 5.5, "y": 16, "w": 8, "h": 2.5, "r": 1.25, "filled": true }
+		],
 		"blicks/dialog": [
 			{ "type": "rect", "x": 3, "y": 4, "w": 18, "h": 16, "r": 3 },
 			{ "type": "rect", "x": 6.5, "y": 8, "w": 8, "h": 2.5, "r": 1.25, "filled": true, "accent": true },

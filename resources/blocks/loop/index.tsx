@@ -5,7 +5,7 @@ import { LoopCanvas, loopLayout } from './canvas';
 import { LoopSettings, LoopToolbar } from './controls';
 import { loopSource } from '@/framework/loop-sources';
 
-const LAYOUT_NAMES: Record< string, string > = { grid: __( 'Grid', 'blicks' ), bento: __( 'Bento', 'blicks' ), list: __( 'List', 'blicks' ) };
+const LAYOUT_NAMES: Record< string, string > = { grid: __( 'Grid', 'blicks' ), bento: __( 'Bento', 'blicks' ), list: __( 'List', 'blicks' ), accordion: __( 'Accordion', 'blicks' ) };
 const SOURCE_NAMES: Record< string, string > = { json: __( 'Pasted', 'blicks' ), endpoint: __( 'Feed', 'blicks' ), query: __( 'WordPress', 'blicks' ), item: __( 'List above', 'blicks' ) };
 
 /**

@@ -9,6 +9,34 @@ export interface GeneratedBlockHelp {
 }
 
 export const GENERATED_BLOCK_HELP: Record< string, GeneratedBlockHelp > = {
+	"accordion": {
+		description: __( "Accordion holds items that open to show what is under them: questions and answers, the days of a trip, details a visitor reads only if they want to. Each item is a title and a panel, both made of blocks. On the page it is the browser's own `<details>`, so it works without JavaScript and the browser's find-in-page opens a closed item that holds the words it found.\n\nFor items that come from data — a trip's days, its FAQs, any list — use a Loop with the Accordion layout instead: it has the same settings and draws the same markup.", 'blicks' ),
+		controls: {
+			"fold": __( "The Accordion's settings. **Look**: Lines between the rows, Cards, or Plain. **Icon**: a chevron, plus and minus, or none, on the left or the right. **Space between** the items. **One open at a time**: opening an item closes the one that was open. **First item open** when the page loads. **Expand all button** above the items. **Mark up as FAQ for search**: FAQPage data for search engines, each title a question and its panel the answer.", 'blicks' )
+		},
+		tips: [ __( "Style an item when it is open under **Style › States › On**, or a title's or panel's blocks under **Card on**: an open item counts as on.", 'blicks' ), __( "Give an item an HTML anchor under **More**, and a link to `#that-anchor` opens it and scrolls to it.", 'blicks' ), __( "Turn on FAQ for search on one Accordion per page.", 'blicks' ) ],
+	},
+	"accordion-item": {
+		description: __( "One item of an Accordion: an Accordion title, the row a visitor clicks, and an Accordion panel, shown when the item is open. An item is always that title and that panel; what goes inside each is up to you.", 'blicks' ),
+		controls: {
+			"open": __( "**Open when the page loads.** The Accordion's **First item open** opens the first item too.", 'blicks' )
+		},
+		tips: [ __( "In the editor an item stays open while you work inside it.", 'blicks' ) ],
+	},
+	"accordion-panel": {
+		description: __( "What an Accordion item shows when it is open. It holds any blocks: text, a list, an image, buttons, even another Accordion.", 'blicks' ),
+		controls: {
+			
+		},
+		tips: [  ],
+	},
+	"accordion-title": {
+		description: __( "The row a visitor clicks to open an Accordion item, with the Accordion's icon at its side. It starts with a Heading; add Text, an Icon, an Image or a Box beside it — a day badge, a short line under the title.\n\nThe whole row opens and closes the item, so it takes no links or buttons: put those in the panel.", 'blicks' ),
+		controls: {
+			
+		},
+		tips: [ __( "Set the question's heading level on its Heading, so screen readers list it with the page's headings.", 'blicks' ) ],
+	},
 	"box": {
 		description: __( "Box is the one block for every surface on a page. Pick what it is — a plain wrapper, a card, a panel, a cover, a badge, a divider or a spacer — and how it arranges what's inside: one under another, side by side, in even columns, or layered on top of each other. Each choice is a starting point that sets ordinary style values, so everything it sets can be changed in the Style tab.", 'blicks' ),
 		controls: {
@@ -183,7 +211,8 @@ export const GENERATED_BLOCK_HELP: Record< string, GeneratedBlockHelp > = {
 			"offset": __( "How many items to skip from the start.", 'blicks' ),
 			"sort": __( "Sort JSON and endpoint items by one of their fields.", 'blicks' ),
 			"filter": __( "Keep only the items where one field matches.", 'blicks' ),
-			"layout": __( "`Grid` sets columns per device in **columns**. `Bento` repeats a pattern of tiles (1 × 1, 2 × 1, 1 × 2, 2 × 2) at a row height, set in **bento**. `List` shows one card per row.", 'blicks' ),
+			"layout": __( "`Grid` sets columns per device in **columns**. `Bento` repeats a pattern of tiles (1 × 1, 2 × 1, 1 × 2, 2 × 2) at a row height, set in **bento**. `List` shows one card per row. `Accordion` makes each card an item that opens: the card becomes an Accordion title and an Accordion panel (switching to it moves the card's first Heading into the title), and the Accordion's settings — look, icon, one at a time, first open, Expand all, FAQ for search — are in **fold**.", 'blicks' ),
+			"fold": __( "The Accordion layout's settings, as on an Accordion block: **Look**, **Icon**, **Space between**, **One open at a time**, **First item open**, **Expand all button** and **Mark up as FAQ for search**.", 'blicks' ),
 			"gap": __( "The space between cards: small, medium or large.", 'blicks' ),
 			"equalHeights": __( "**Same height in a row** keeps a row's cards level when their text runs to different lengths.", 'blicks' ),
 			"rules": __( "**Card rules** change a card when its item or position matches: a larger tile, the Highlight style, a different badge color, or a block hidden for some items. Rules run top to bottom, and the lower one wins when two change the same thing.", 'blicks' ),

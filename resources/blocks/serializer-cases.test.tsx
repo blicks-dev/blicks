@@ -159,6 +159,23 @@ const CASES: Case[] = [
 		block: block( 'button', 'c1000010', { text: 'View trip', metadata: { bindings: { url: { source: 'blicks/item', args: { key: 'url' } } } } } ),
 	},
 	{
+		title: 'accordion, lines, first item saved open',
+		block: block( 'accordion', 'k1000001', {}, [
+			block( 'accordion-item', 'k1000011', { open: true }, [ block( 'accordion-title', 'k1000012', {}, [ block( 'heading', 'k1000013', { level: 3, content: 'Can I travel solo?' } ) ] ), block( 'accordion-panel', 'k1000014', {}, [ block( 'text', 'k1000015', { content: 'Yes. Around half come alone.' } ) ] ) ] ),
+			block( 'accordion-item', 'k1000021', {}, [ block( 'accordion-title', 'k1000022', {}, [ block( 'heading', 'k1000023', { level: 3, content: 'How fit?' } ) ] ), block( 'accordion-panel', 'k1000024', {}, [ block( 'text', 'k1000025', { content: 'Each trip shows a level &amp; its days.' } ) ] ) ] ),
+		] ),
+	},
+	{
+		title: 'accordion, cards, plus icon on the left, gap, one at a time, FAQ',
+		block: block( 'accordion', 'k1000002', { fold: { kind: 'cards', icon: 'plus', side: 'start', gap: 'small', single: true, first: true, all: true, faq: true } }, [
+			block( 'accordion-item', 'k1000031', {}, [ block( 'accordion-title', 'k1000032', {}, [ block( 'heading', 'k1000033', { level: 3, content: 'Which permits?' } ) ] ), block( 'accordion-panel', 'k1000034', {}, [ block( 'text', 'k1000035', { content: 'It depends on the trek.' } ) ] ) ] ),
+		] ),
+	},
+	{
+		title: 'accordion title with a badge box beside its heading, styled',
+		block: block( 'accordion-title', 'k1000004', { blicks: { 'layout.gapColumn': { default: { base: '12px' } } } }, [ block( 'box', 'k1000005', { kind: 'badge' }, [ block( 'text', 'k1000006', { content: 'Day 1' } ) ] ), block( 'heading', 'k1000007', { level: 3, content: 'Arrive' } ) ] ),
+	},
+	{
 		title: 'steps, across with a current step, label and status',
 		block: block( 'steps', 'h1000001', { current: 2, markerColour: 'primary', lineColour: '#E1E4E8', markerSize: 125, gap: 'roomy' }, [
 			block( 'step', 'h1000002', { state: 'done' }, [ block( 'heading', 'h1000003', { level: 3, content: 'Book' } ) ] ),

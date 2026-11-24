@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blicks/accordion-panel",
+	"title": "Accordion panel",
+	"category": "blicks",
+	"icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M5 3.5H19A2.5 2.5 0 0 1 21.5 6V18A2.5 2.5 0 0 1 19 20.5H5A2.5 2.5 0 0 1 2.5 18V6A2.5 2.5 0 0 1 5 3.5ZM5 5.5A0.5 0.5 0 0 0 4.5 6V18A0.5 0.5 0 0 0 5 18.5H19A0.5 0.5 0 0 0 19.5 18V6A0.5 0.5 0 0 0 19 5.5ZM6.75 11.5H17.25A1.25 1.25 0 0 1 18.5 12.75V12.75A1.25 1.25 0 0 1 17.25 14H6.75A1.25 1.25 0 0 1 5.5 12.75V12.75A1.25 1.25 0 0 1 6.75 11.5ZM6.75 16H12.25A1.25 1.25 0 0 1 13.5 17.25V17.25A1.25 1.25 0 0 1 12.25 18.5H6.75A1.25 1.25 0 0 1 5.5 17.25V17.25A1.25 1.25 0 0 1 6.75 16Z\" fill=\"currentColor\"/><path d=\"M6.75 7H17.25A1.25 1.25 0 0 1 18.5 8.25V8.25A1.25 1.25 0 0 1 17.25 9.5H6.75A1.25 1.25 0 0 1 5.5 8.25V8.25A1.25 1.25 0 0 1 6.75 7Z\" fill=\"#002bff\"/></svg>",
+	"parent": [
+		"blicks/accordion-item",
+		"blicks/loop"
+	],
+	"description": "What an item shows when it is open. It holds any blocks.",
+	"textdomain": "blicks",
+	"supports": {
+		"html": false,
+		"className": false,
+		"blicks": {
+			"controls": [
+				"gridChild.*",
+				"typography.*",
+				"colors.text",
+				"colors.background",
+				"spacing.*",
+				"border.*",
+				"effects.*",
+				"animation.*",
+				"layout.width",
+				"layout.minWidth",
+				"layout.maxWidth",
+				"layout.height",
+				"layout.minHeight",
+				"layout.maxHeight",
+				"flexChild.*",
+				"background.*",
+				"layout.*"
+			],
+			"states": [
+				"default",
+				"group",
+				"groupActive",
+				"hover",
+				"focus",
+				"active",
+				"play",
+				"on",
+				"groupOn",
+				"reduced"
+			]
+		}
+	},
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"blicks": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"editorScript": "blicks-editor"
+}

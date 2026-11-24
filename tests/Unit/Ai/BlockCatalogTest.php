@@ -38,12 +38,14 @@ final class BlockCatalogTest extends TestCase
         $this->assertContains('blicks/list-item', $names);
         $this->assertContains('blicks/steps', $names);
         $this->assertContains('blicks/loop', $names);
+        $this->assertContains('blicks/accordion', $names);
+        $this->assertContains('blicks/accordion-item', $names);
         $this->assertContains('blicks/dialog', $names);
         $this->assertContains('blicks/menu-link', $names);
         $this->assertContains('blicks/form', $names);
         $this->assertContains('blicks/field', $names);
         $this->assertContains('blicks/input', $names);
-        $this->assertCount(18, $names, 'eight layout primitives, the List pair, the Steps pair, the Loop, the Dialog, the Menu link and the Form, Field and Input ship today');
+        $this->assertCount(22, $names, 'eight layout primitives, the List pair, the Steps pair, the Accordion and its item, title and panel, the Loop, the Dialog, the Menu link and the Form, Field and Input ship today');
     }
 
     /**

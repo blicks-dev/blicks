@@ -1,0 +1,224 @@
+/*
+ * The fold: an Accordion's items, and a Loop's cards in its Accordion layout. Every look is a class
+ * on the wrapper (`.bl-fold--<kind>`, `--icon-<icon>`, `--side-<side>`, `--gap-<size>`) or a custom
+ * property, so a Style tab value on any of the blocks still wins:
+ *
+ *   --bl-fold-line   the rows' dividing line     --bl-fold-pad   space above and below a title
+ *   --bl-fold-gap    space between items         --bl-fold-icon  the icon's size
+ *
+ * On the page an item is `<details>` with a `<summary>` title; in the editor both are `<div>`s, the
+ * item marked `[data-bl-open]` while it is open there. Each rule names both.
+ */
+
+$chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+.bl-fold {
+	--bl-fold-line: var(--blicks-color-border, #e4e4e7);
+	--bl-fold-pad: 1rem;
+	--bl-fold-gap: 0px;
+	--bl-fold-icon: 1.25em;
+
+	display: flex;
+	flex-direction: column;
+	gap: var(--bl-fold-gap);
+}
+
+// A Loop in the Accordion layout: its list is the column, each card's `<li>` one item.
+.bl-loop.bl-fold {
+	display: block;
+
+	> .bl-loop__items {
+		display: flex;
+		flex-direction: column;
+		gap: var(--bl-fold-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+}
+
+.bl-fold--cards { --bl-fold-gap: 0.625rem; }
+.bl-fold--plain { --bl-fold-pad: 0.625rem; }
+.bl-fold--gap-small { --bl-fold-gap: 0.5rem; }
+.bl-fold--gap-medium { --bl-fold-gap: 1rem; }
+.bl-fold--gap-large { --bl-fold-gap: 1.5rem; }
+
+.bl-accordion-item {
+	display: block;
+	margin: 0;
+}
+
+.bl-fold--lines .bl-accordion-item {
+	border-block-start: 1px solid var(--bl-fold-line);
+}
+
+.bl-fold--lines > .bl-accordion-item:last-child,
+.bl-fold--lines > .bl-loop__items > .bl-loop__item:last-child > .bl-accordion-item {
+	border-block-end: 1px solid var(--bl-fold-line);
+}
+
+.bl-fold--cards .bl-accordion-item {
+	padding-inline: 1.25rem;
+	border-radius: var(--blicks-radius-lg, 0.75rem);
+	background-color: var(--blicks-color-card, #fff);
+	color: var(--blicks-color-card-foreground, inherit);
+}
+
+.bl-accordion-title {
+	display: flex;
+	align-items: center;
+	gap: 0.75em;
+	padding-block: var(--bl-fold-pad);
+	cursor: pointer;
+	list-style: none;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--blicks-color-ring, currentColor);
+		outline-offset: 2px;
+		border-radius: var(--blicks-radius-sm, 0.25rem);
+	}
+
+	// The title's words take the room; the icon keeps its size.
+	> :where(.bl-heading, .bl-text) {
+		flex: 1 1 auto;
+		min-width: 0;
+		margin: 0;
+	}
+}
+
+.bl-accordion-title__icon {
+	position: relative;
+	flex: none;
+	width: var(--bl-fold-icon);
+	height: var(--bl-fold-icon);
+	order: 1;
+	margin-inline-start: auto;
+	color: currentcolor;
+}
+
+.bl-fold--side-start .bl-accordion-title__icon {
+	order: -1;
+	margin-inline-start: 0;
+}
+
+.bl-fold--icon-none .bl-accordion-title__icon {
+	display: none;
+}
+
+.bl-fold--icon-chevron .bl-accordion-title__icon {
+	background-color: currentcolor;
+	mask: $chevron center / contain no-repeat;
+}
+
+.bl-fold--icon-plus .bl-accordion-title__icon {
+	&::before,
+	&::after {
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		width: 70%;
+		height: 2px;
+		border-radius: 1px;
+		background-color: currentcolor;
+		content: "";
+	}
+
+	&::after {
+		transform: rotate(90deg);
+	}
+}
+
+// Open: the chevron turns, the plus becomes a minus.
+.bl-accordion-item:is([open], [data-bl-open]) > .bl-accordion-title .bl-accordion-title__icon {
+	transform: rotate(180deg);
+}
+
+.bl-fold--icon-plus .bl-accordion-item:is([open], [data-bl-open]) > .bl-accordion-title .bl-accordion-title__icon {
+	transform: none;
+
+	&::after {
+		transform: rotate(90deg) scaleX(0);
+	}
+}
+
+.bl-accordion-panel {
+	padding-block-end: var(--bl-fold-pad);
+
+	// The title's padding is the space above the answer; a theme's paragraph margin would double it.
+	> :first-child {
+		margin-block-start: 0;
+	}
+
+	> :last-child {
+		margin-block-end: 0;
+	}
+}
+
+// With the icon on the left, the panel lines up with the title's words.
+.bl-fold--side-start:not(.bl-fold--icon-none) .bl-accordion-panel {
+	padding-inline-start: calc(var(--bl-fold-icon) + 0.75em);
+}
+
+// The editor draws items as `<div>`s: a closed one shows only its title, unless the panel holds the selection.
+.bl-accordion-item:not([open], [data-bl-open]) > .bl-accordion-panel:not(:has(.is-selected)) {
+	display: none;
+}
+
+.bl-fold__tools {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.bl-fold__all {
+	padding: 0.25rem 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	cursor: pointer;
+}
+
+.bl-fold__all-close,
+[data-bl-all-open] > .bl-fold__tools .bl-fold__all-open {
+	display: none;
+}
+
+[data-bl-all-open] > .bl-fold__tools .bl-fold__all-close {
+	display: inline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.bl-accordion-title__icon,
+	.bl-accordion-title__icon::after {
+		transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+	}
+
+	// Where the browser can animate to `auto`, the panel slides open and shut.
+	@supports (interpolate-size: allow-keywords) {
+		.bl-fold {
+			interpolate-size: allow-keywords;
+		}
+
+		.bl-accordion-item::details-content {
+			block-size: 0;
+			overflow-y: clip;
+			transition: block-size 0.2s cubic-bezier(0.2, 0, 0, 1), content-visibility 0.2s allow-discrete;
+		}
+
+		.bl-accordion-item[open]::details-content {
+			block-size: auto;
+		}
+	}
+}
+
+// The Loop's previews in the editor stand for closed items: only their title shows.
+.bl-loop--accordion > .bl-loop__items > .is-preview .bl-accordion-panel {
+	display: none;
+}

@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blicks/accordion-title",
+	"title": "Accordion title",
+	"category": "blicks",
+	"icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M4.5 8.5H19.5A2 2 0 0 1 21.5 10.5V13.5A2 2 0 0 1 19.5 15.5H4.5A2 2 0 0 1 2.5 13.5V10.5A2 2 0 0 1 4.5 8.5ZM15.434 11.566L18 14.131L20.566 11.566L19.434 10.434L18 11.869L16.566 10.434ZM6 11A1 1 0 0 0 5 12V12A1 1 0 0 0 6 13H12A1 1 0 0 0 13 12V12A1 1 0 0 0 12 11Z\" fill=\"#002bff\"/></svg>",
+	"parent": [
+		"blicks/accordion-item",
+		"blicks/loop"
+	],
+	"description": "The row a visitor clicks to open an item: a heading, and text, an icon, an image or a box beside it.",
+	"textdomain": "blicks",
+	"supports": {
+		"html": false,
+		"className": false,
+		"blicks": {
+			"controls": [
+				"gridChild.*",
+				"typography.*",
+				"colors.text",
+				"colors.background",
+				"spacing.*",
+				"border.*",
+				"effects.*",
+				"animation.*",
+				"layout.width",
+				"layout.minWidth",
+				"layout.maxWidth",
+				"layout.height",
+				"layout.minHeight",
+				"layout.maxHeight",
+				"flexChild.*",
+				"background.*",
+				"layout.*"
+			],
+			"states": [
+				"default",
+				"group",
+				"groupActive",
+				"hover",
+				"focus",
+				"active",
+				"play",
+				"on",
+				"groupOn",
+				"reduced"
+			]
+		}
+	},
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"blicks": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"editorScript": "blicks-editor"
+}

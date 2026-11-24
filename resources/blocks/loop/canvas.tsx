@@ -18,9 +18,10 @@ import { LoopItemContext, useRecordParentItem } from './item-context';
 import { PagerPreview } from './pager-preview';
 import { LoopCardShelf, closeCardShelf, isStarterCard, openCardShelf, toBlocks, useShelfView } from './card-shelf';
 import { matchFields } from './cards';
+import { foldClasses } from '@/blocks/shared/fold';
 
 const GAP: Record< string, string > = { sm: 'var(--blicks-spacing-sm, 0.75rem)', md: 'var(--blicks-spacing-md, 1rem)', lg: 'var(--blicks-spacing-lg, 1.5rem)' };
-const LAYOUTS = [ 'grid', 'bento', 'list' ];
+const LAYOUTS = [ 'grid', 'bento', 'list', 'accordion' ];
 /** Previews drawn; the page shows every item up to the Loop's limit. */
 const PREVIEWS = 11;
 
@@ -54,7 +55,9 @@ export function itemProps( fx: Effects, layout: string ): { className: string; s
 	for ( const kind of [ 'card', 'badge', 'heading' ] as const ) {
 		if ( fx[ kind ] ) classes.push( `is-${ kind }-${ fx[ kind ] }` );
 	}
-	const [ c, r ] = layout === 'list' ? [ 1, 1 ] : fx.span;
+	const [ c, r ] = layout === 'list' || layout === 'accordion' ? [ 1, 1 ] : fx.span;
+	// The editor draws an Accordion card as its item; the page wraps it in `<details>` (LoopRenderer).
+	if ( layout === 'accordion' ) classes.push( 'bl-accordion-item', 'bl-group--card' );
 	return {
 		className: classes.join( ' ' ),
 		style: c === 1 && r === 1 ? undefined : { '--bl-loop-c': String( c ), '--bl-loop-r': String( r ) },
@@ -141,7 +144,7 @@ export function LoopCanvas( { attributes, blockProps, innerBlocksProps, clientId
 	}, [ shelf, view.hover, fieldKeys ] );
 	const cardName: string | undefined = template[ 0 ]?.attributes?.metadata?.name;
 
-	const className = [ blockProps.className, `bl-loop--${ layout }`, layout !== 'bento' && attributes.equalHeights === false ? 'bl-loop--top' : '' ].filter( Boolean ).join( ' ' );
+	const className = [ blockProps.className, `bl-loop--${ layout }`, layout !== 'bento' && attributes.equalHeights === false ? 'bl-loop--top' : '', ...( layout === 'accordion' ? foldClasses( attributes.fold ) : [] ) ].filter( Boolean ).join( ' ' );
 	const style = { ...( blockProps.style ?? {} ), ...loopVars( attributes ) };
 
 	let state: string | null = null;
@@ -188,7 +191,7 @@ export function LoopCanvas( { attributes, blockProps, innerBlocksProps, clientId
 			<ul className="bl-loop__items" role="list" hidden={ !! ghost && ! state }>
 				{ /* Each card hands its item to a Loop inside it: the live card the item it shows. */ }
 				<LoopItemContext.Provider value={ items.length ? current : undefined }>
-					<li { ...innerBlocksProps } { ...itemProps( templateFx, layout ) } className={ `${ itemProps( templateFx, layout ).className } ${ innerBlocksProps?.className ?? '' } is-template` } />
+					<li { ...innerBlocksProps } { ...itemProps( templateFx, layout ) } className={ `${ itemProps( templateFx, layout ).className } ${ innerBlocksProps?.className ?? '' } is-template` } data-bl-open={ layout === 'accordion' ? '' : undefined } />
 				</LoopItemContext.Provider>
 				{ ! state && previews.map( ( item, i ) => {
 					const fx = itemEffects( attributes, item, i + 1 );

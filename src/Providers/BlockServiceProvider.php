@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use Blicks\Core\BlockSupport;
 use Blicks\Core\BoxLink;
+use Blicks\Blocks\Fold;
 use Blicks\DesignSystem\Catalogue;
 use Blicks\DesignSystem\ThemeProjection;
 use Blicks\DesignSystem\Animations;
@@ -107,6 +108,37 @@ final class BlockServiceProvider extends ServiceProvider {
 	#[Filter( 'render_block_blicks/box', priority: 10, args: 1 )]
 	public function nameBoxLink( string $block_content ): string {
 		return BoxLink::withName( $block_content );
+	}
+
+	/**
+	 * Accordions on the page ({@see Fold}): an item gets its group name when the Accordion opens one
+	 * at a time, and gives its words to the FAQ data; the Accordion gets its first item opened and
+	 * its Expand all button. On `render_block`, which runs before `render_block_{name}`, at 20: before
+	 * the page's behaviours are gathered (`BehaviourServiceProvider`, at 100), so the button's
+	 * directives load the `accordion` behaviour. An item's settings come from the Accordion as
+	 * block context.
+	 *
+	 * @param array<string, mixed> $block
+	 */
+	#[Filter( 'render_block', priority: 20, args: 3 )]
+	public function fold( string $block_content, array $block, mixed $instance = null ): string {
+		$name = $block['blockName'] ?? '';
+		if ( 'blicks/accordion-item' === $name ) {
+			$context = $instance instanceof \WP_Block ? $instance->context : [];
+
+			return Fold::item( $block_content, Fold::clean( $context['blicks/fold'] ?? [] ), (string) ( $context['blicks/foldId'] ?? '' ) );
+		}
+		if ( 'blicks/accordion' === $name ) {
+			return Fold::wrapper( $block_content, Fold::clean( $block['attrs']['fold'] ?? [] ) );
+		}
+
+		return $block_content;
+	}
+
+	/** The FAQPage data every Accordion asking for it gathered, once, after the page's content. */
+	#[Action( 'wp_footer', priority: 20 )]
+	public function printFaq(): void {
+		Fold::printFaq();
 	}
 
 	#[Action( 'enqueue_block_editor_assets' )]
