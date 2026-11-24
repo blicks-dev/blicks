@@ -45,7 +45,7 @@ export const STATE_PSEUDO: Record< string, string > = {
 	"focus": ":is(:focus-visible, :where(:has(> .bl-box__link:focus-visible)))",
 	"active": ":active",
 	"play": "[data-bl-play]",
-	"on": "[data-bl-active]",
+	"on": ":is([data-bl-active], [open])",
 	"groupOn": "",
 	"reduced": ""
 };
@@ -61,8 +61,8 @@ export const STATE_ANCESTOR: Record< string, { on: string; off: string } > = {
 		"off": ".bl-group--card:not(:active)"
 	},
 	"groupOn": {
-		"on": ".bl-group--card[data-bl-active]",
-		"off": ".bl-group--card[data-bl-active] .bl-group--card:not([data-bl-active])"
+		"on": ".bl-group--card:is([data-bl-active], [open])",
+		"off": ".bl-group--card:is([data-bl-active], [open]) .bl-group--card:not([data-bl-active], [open])"
 	}
 };
 
@@ -2789,7 +2789,7 @@ export const CONTROL_VALUES: Record< string, { shape: string; tokens?: string; v
 /** How a control's values are stored: per state, then per breakpoint. */
 export const VALUE_TREE: Record< string, unknown > = {
 	"type": "object",
-	"description": "Every control's value is stored per state and breakpoint: `{ <state>: { <breakpoint>: value } }`. States: `default`, `hover`, `focus`, `active`; `group` / `groupActive` (its card hovered / pressed); `play`, `on`, `groupOn` (set by interactions); `reduced` (visitor reduces motion). A part (`before`, `after`) may lead, alone or with a state: `after:play`, `before:hover`. Breakpoints: `base`, `tablet`, `mobile`. Most writes are `{ \"default\": { \"base\": value } }`.",
+	"description": "Every control's value is stored per state and breakpoint: `{ <state>: { <breakpoint>: value } }`. States: `default`, `hover`, `focus`, `active`; `group` / `groupActive` (its card hovered / pressed); `play`; `on`, `groupOn` (set by interactions, and an open Accordion item: `on` is the item, `groupOn` the blocks in it); `reduced` (visitor reduces motion). A part (`before`, `after`) may lead, alone or with a state: `after:play`, `before:hover`. Breakpoints: `base`, `tablet`, `mobile`. Most writes are `{ \"default\": { \"base\": value } }`.",
 	"examples": [
 		{
 			"default": {

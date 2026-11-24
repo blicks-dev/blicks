@@ -437,7 +437,7 @@
 			},
 			"uniqueId": "x1",
 			"scopedCss": [
-				":where(.bl-group--card[data-bl-active]) .bl-x1.bl-x1:not(:where(.bl-group--card[data-bl-active] .bl-group--card:not([data-bl-active])) *)::before{background-color:#f00}",
+				":where(.bl-group--card:is([data-bl-active], [open])) .bl-x1.bl-x1:not(:where(.bl-group--card:is([data-bl-active], [open]) .bl-group--card:not([data-bl-active], [open])) *)::before{background-color:#f00}",
 				".bl-x1::before{content:\"\"}"
 			]
 		},
