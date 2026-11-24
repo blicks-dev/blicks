@@ -118,24 +118,34 @@
 // the saved class list would invalidate existing blocks. Each rule steps aside when the Style tab
 // set the same thing (`.bl-tx`, `.bl-pad` from the engine) and stays at one class, so the engine's
 // own state rules (`.bl-tx--hov:hover`) still win on hover.
-.bl-button--default:where(:not(.bl-tx)) {
+// Each rule has a `[type="submit"]` twin one class stronger: plugins and themes style a bare
+// `[type=submit]` or `button[type=submit]` (WP Travel Engine sets padding, fill, colour and corners on
+// every one), which ties with or beats a single class, so a Blicks form's submit button took their look.
+// Being stronger, a twin also steps aside for a value set only at a breakpoint.
+.bl-button--default:where(:not(.bl-tx)),
+.bl-button--default[type="submit"]:where(:not(.bl-tx, .bl-tx--tab, .bl-tx--mob)) {
 	color: var(--blicks-color-primary-foreground, #fafafa);
 }
 
-.bl-button--secondary:where(:not(.bl-tx)) {
+.bl-button--secondary:where(:not(.bl-tx)),
+.bl-button--secondary[type="submit"]:where(:not(.bl-tx, .bl-tx--tab, .bl-tx--mob)) {
 	color: var(--blicks-color-secondary-foreground, #18181b);
 }
 
-.bl-button--destructive:where(:not(.bl-tx)) {
+.bl-button--destructive:where(:not(.bl-tx)),
+.bl-button--destructive[type="submit"]:where(:not(.bl-tx, .bl-tx--tab, .bl-tx--mob)) {
 	color: var(--blicks-color-destructive-foreground, #fafafa);
 }
 
 .bl-button--outline:where(:not(.bl-tx)),
-.bl-button--ghost:where(:not(.bl-tx)) {
+.bl-button--ghost:where(:not(.bl-tx)),
+.bl-button--outline[type="submit"]:where(:not(.bl-tx, .bl-tx--tab, .bl-tx--mob)),
+.bl-button--ghost[type="submit"]:where(:not(.bl-tx, .bl-tx--tab, .bl-tx--mob)) {
 	color: var(--blicks-color-foreground, #09090b);
 }
 
-.bl-button--link:where(:not(.bl-tx)) {
+.bl-button--link:where(:not(.bl-tx)),
+.bl-button--link[type="submit"]:where(:not(.bl-tx, .bl-tx--tab, .bl-tx--mob)) {
 	color: var(--blicks-color-primary, #18181b);
 }
 
@@ -147,30 +157,36 @@
 // `.bl-bg-layers` shorthand) at the base or at a breakpoint: those markers are one class too, and
 // this sheet may load after the runtime. State rules (`.bl-bg--hov:hover`) outrank it anyway.
 // Borders need no copy: these resets leave a link's border alone.
-.bl-button--default:where(:not(.bl-bg, .bl-bg--tab, .bl-bg--mob, .bl-bg-layers, .bl-bg-layers--tab, .bl-bg-layers--mob)) {
+.bl-button--default:where(:not(.bl-bg, .bl-bg--tab, .bl-bg--mob, .bl-bg-layers, .bl-bg-layers--tab, .bl-bg-layers--mob)),
+.bl-button--default[type="submit"]:where(:not(.bl-bg, .bl-bg--tab, .bl-bg--mob, .bl-bg-layers, .bl-bg-layers--tab, .bl-bg-layers--mob)) {
 	background-color: var(--blicks-color-primary, #18181b);
 }
 
-.bl-button--secondary:where(:not(.bl-bg, .bl-bg--tab, .bl-bg--mob, .bl-bg-layers, .bl-bg-layers--tab, .bl-bg-layers--mob)) {
+.bl-button--secondary:where(:not(.bl-bg, .bl-bg--tab, .bl-bg--mob, .bl-bg-layers, .bl-bg-layers--tab, .bl-bg-layers--mob)),
+.bl-button--secondary[type="submit"]:where(:not(.bl-bg, .bl-bg--tab, .bl-bg--mob, .bl-bg-layers, .bl-bg-layers--tab, .bl-bg-layers--mob)) {
 	background-color: var(--blicks-button-secondary-background, var(--blicks-color-secondary, #f4f4f5));
 }
 
-.bl-button--destructive:where(:not(.bl-bg, .bl-bg--tab, .bl-bg--mob, .bl-bg-layers, .bl-bg-layers--tab, .bl-bg-layers--mob)) {
+.bl-button--destructive:where(:not(.bl-bg, .bl-bg--tab, .bl-bg--mob, .bl-bg-layers, .bl-bg-layers--tab, .bl-bg-layers--mob)),
+.bl-button--destructive[type="submit"]:where(:not(.bl-bg, .bl-bg--tab, .bl-bg--mob, .bl-bg-layers, .bl-bg-layers--tab, .bl-bg-layers--mob)) {
 	background-color: var(--blicks-color-destructive, #dc2626);
 }
 
 // Box-model padding emitted UNLAYERED so a host theme's `* { padding: 0 }` reset can't strip a
 // button's inner spacing (layered @layer rules always lose to an unlayered universal selector).
 // default-size honours the button component token; padding set in Style (`.bl-pad`) wins.
-.bl-button--default-size:where(:not(.bl-pad)) {
+.bl-button--default-size:where(:not(.bl-pad)),
+.bl-button--default-size[type="submit"]:where(:not(.bl-pad, .bl-pad--tab, .bl-pad--mob)) {
 	padding: var(--blicks-button-padding-y, 0) var(--blicks-button-padding-x, 1rem);
 }
 
-.bl-button--sm:where(:not(.bl-pad)) {
+.bl-button--sm:where(:not(.bl-pad)),
+.bl-button--sm[type="submit"]:where(:not(.bl-pad, .bl-pad--tab, .bl-pad--mob)) {
 	padding: 0 0.75rem;
 }
 
-.bl-button--lg:where(:not(.bl-pad)) {
+.bl-button--lg:where(:not(.bl-pad)),
+.bl-button--lg[type="submit"]:where(:not(.bl-pad, .bl-pad--tab, .bl-pad--mob)) {
 	padding: 0 1.5rem;
 }
 
