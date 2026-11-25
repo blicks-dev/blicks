@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use Blicks\Ai\Catalog\BlockCatalog;
 use Blicks\Ai\Catalog\ControlCatalog;
+use Blicks\Data\ItemSource;
 use Blicks\Data\Bindings;
 use Blicks\Data\EndpointRegistry;
 use Blicks\Data\Formatter;
@@ -51,9 +52,10 @@ final class SpecValidator {
 	 * Validate a spec. An empty list means it is safe to build.
 	 *
 	 * @param bool $inLoop The spec sits inside a Loop's card, so its blocks may bind to item fields.
+	 * @param int  $loops  How many Loops it sits inside.
 	 * @return list<array{path: string, message: string, reason?: string}>
 	 */
-	public static function validate( BlockSpec $spec, string $path = 'root', bool $inLoop = false ): array {
+	public static function validate( BlockSpec $spec, string $path = 'root', bool $inLoop = false, int $loops = 0 ): array {
 		if ( $spec->isOpaque() ) {
 			return self::checkOpaque( $spec, $path );
 		}
@@ -82,13 +84,13 @@ final class SpecValidator {
 			self::checkAttributes( $spec, $block, $path, $inLoop ),
 			self::checkStyleTree( $spec, $block, $path ),
 			'blicks/button' === $spec->name ? self::checkButtonContent( $spec, $path ) : [],
-			$isLoop ? self::checkLoop( $spec, $path, $inLoop ) : []
+			$isLoop ? self::checkLoop( $spec, $path, $inLoop, $loops ) : []
 		);
 
 		foreach ( $spec->innerBlocks as $index => $child ) {
 			$errors = array_merge(
 				$errors,
-				self::validate( $child, sprintf( '%s.innerBlocks[%d]', $path, $index ), $inLoop || $isLoop )
+				self::validate( $child, sprintf( '%s.innerBlocks[%d]', $path, $index ), $inLoop || $isLoop, $loops + ( $isLoop ? 1 : 0 ) )
 			);
 		}
 
@@ -387,17 +389,44 @@ final class SpecValidator {
 	 *
 	 * @return list<array{path: string, message: string, reason: string}>
 	 */
-	private static function checkLoop( BlockSpec $spec, string $path, bool $inLoop ): array {
+	private static function checkLoop( BlockSpec $spec, string $path, bool $inLoop, int $loops = 0 ): array {
 		$errors = [];
 		$a = $spec->attributes;
 		$source = is_string( $a['source'] ?? null ) ? $a['source'] : 'json';
 
-		if ( $inLoop ) {
+		// Inside a card, a Loop repeats a list the card's item holds (`"source": "item"`, a trip's days
+		// or its FAQs), as ItemSource renders it; any other source there would repeat the whole list
+		// again in every card.
+		if ( $inLoop && ItemSource::ID !== $source ) {
 			$errors[] = [
 				'path' => $path,
 				'reason' => 'nested-loop',
-				'message' => 'A Loop cannot sit inside another Loop. Put the second Loop next to the first.',
+				'message' => 'A Loop inside another Loop\'s card repeats a list of that card\'s item: use "source": "item" with "path" naming the list field, e.g. "itinerary". Any other Loop goes next to the first.',
 			];
+		}
+
+		if ( ItemSource::ID === $source ) {
+			if ( ! $inLoop ) {
+				$errors[] = [
+					'path' => $path . '.attributes.source',
+					'reason' => 'item-outside-loop',
+					'message' => '"source": "item" repeats a list of the item around it, so this Loop must sit inside another Loop\'s card.',
+				];
+			}
+			if ( '' === trim( is_string( $a['path'] ?? null ) ? $a['path'] : '' ) ) {
+				$errors[] = [
+					'path' => $path . '.attributes.path',
+					'reason' => 'missing-path',
+					'message' => '"path" names the list in the item to repeat over, e.g. "itinerary" or "faq".',
+				];
+			}
+			if ( $loops >= ItemSource::MAX_DEPTH ) {
+				$errors[] = [
+					'path' => $path,
+					'reason' => 'too-deep',
+					'message' => sprintf( 'Loops go %d deep at most: a card\'s list inside a card\'s list stops there.', ItemSource::MAX_DEPTH ),
+				];
+			}
 		}
 
 		if ( [] === $spec->innerBlocks ) {

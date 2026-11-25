@@ -47,6 +47,50 @@ final class LoopSpecTest extends TestCase
         ];
     }
 
+    private static function reasons(array $tree): array
+    {
+        return array_column(SpecValidator::validate(BlockSpec::fromArray($tree)), 'reason');
+    }
+
+    public function test_a_card_may_repeat_a_list_of_its_own_item(): void
+    {
+        $days = self::loop(['source' => 'item', 'path' => 'itinerary', 'layout' => 'accordion'], [
+            ['name' => 'blicks/accordion-title', 'innerBlocks' => [['name' => 'blicks/heading', 'attributes' => ['metadata' => self::bound('title')]]]],
+            ['name' => 'blicks/accordion-panel', 'innerBlocks' => [['name' => 'blicks/text', 'attributes' => ['metadata' => self::bound('content')]]]],
+        ]);
+        $trip = self::loop(['source' => 'json', 'data' => '[{"title":"Annapurna","itinerary":[{"title":"Arrive"}]}]'], [
+            ['name' => 'blicks/heading', 'attributes' => ['metadata' => self::bound('title')]],
+            $days,
+        ]);
+
+        $this->assertSame([], self::reasons($trip));
+    }
+
+    public function test_any_other_loop_in_a_card_is_still_refused(): void
+    {
+        $trip = self::loop(['source' => 'json', 'data' => '[{"title":"A"}]'], [
+            self::loop(['source' => 'json', 'data' => '[{"title":"B"}]']),
+        ]);
+
+        $this->assertSame(['nested-loop'], self::reasons($trip));
+    }
+
+    public function test_an_item_loop_needs_a_card_around_it_and_a_list_to_repeat(): void
+    {
+        $this->assertSame(['item-outside-loop'], self::reasons(self::loop(['source' => 'item', 'path' => 'faq'])));
+        $outer = self::loop(['source' => 'json', 'data' => '[{"title":"A"}]'], [self::loop(['source' => 'item'])]);
+        $this->assertSame(['missing-path'], self::reasons($outer));
+    }
+
+    public function test_item_loops_stop_three_deep(): void
+    {
+        $level = static fn (array $inner): array => self::loop(['source' => 'item', 'path' => 'days'], [$inner]);
+        $deepest = self::loop(['source' => 'item', 'path' => 'stops']);
+        $tree = self::loop(['source' => 'json', 'data' => '[{"title":"A"}]'], [$level($level($deepest))]);
+
+        $this->assertSame(['too-deep'], self::reasons($tree));
+    }
+
     public function test_the_guides_example_is_a_valid_loop(): void
     {
         $guide = CoreAbilities::describe('blicks/loop')['loop'];
@@ -67,7 +111,7 @@ final class LoopSpecTest extends TestCase
     public function test_a_loop_is_a_block_the_server_can_write(): void
     {
         $this->assertTrue(BlockShapes::supports('blicks/loop'));
-        $this->assertSame(['json', 'endpoint', 'query'], CoreAbilities::describe('blicks/loop')['attributes']['source']['enum']);
+        $this->assertSame(['json', 'endpoint', 'query', 'item'], CoreAbilities::describe('blicks/loop')['attributes']['source']['enum'], '`item` only inside a card: the validator says so');
     }
 
     public function test_pasted_data_must_be_a_list_of_objects(): void

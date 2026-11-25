@@ -370,7 +370,11 @@ final class CoreAbilities {
 				. 'blicks/accordion-panel (any blocks), and "fold" takes the same settings as a blicks/accordion: { "kind"?: '
 				. '"lines"|"cards"|"plain", "icon"?: "chevron"|"plus"|"none", "side"?: "end"|"start", "gap"?: ""|"small"|"medium"|"large", '
 				. '"single"?: one open at a time, "first"?: first item open, "all"?: Expand all button, "faq"?: FAQPage data }. '
-				. 'For hand-written items use blicks/accordion > blicks/accordion-item > (accordion-title, accordion-panel) instead.',
+				. 'For hand-written items use blicks/accordion > blicks/accordion-item > (accordion-title, accordion-panel) instead. '
+				. 'A Loop inside a card repeats a list the card\'s item holds: "source": "item" with "path" naming the list '
+				. '(a trip picked by a Kits trips Loop carries "itinerary" with day_label, title, content, altitude_label, and "faq" '
+				. 'with question, answer); its blocks bind to that list\'s fields. Any other Loop goes next to the first, never inside. '
+				. 'Loops nest three deep at most.',
 			'pagination' => [
 				'modes' => Pager::MODES,
 				'show' => Pager::SHOWS,

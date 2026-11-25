@@ -11,6 +11,7 @@ namespace Blicks\Ai\Spec;
 
 use Blicks\Blocks\Fold;
 use Blicks\Data\Bindings;
+use Blicks\Data\ItemSource;
 use Blicks\Data\LoopSources;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -146,7 +147,8 @@ final class BlockShapes {
 		$options = self::OPTIONS[ $name ] ?? [];
 
 		if ( 'blicks/loop' === $name && function_exists( 'apply_filters' ) ) {
-			$options['source'] = array_values( array_unique( array_merge( $options['source'], array_keys( LoopSources::all() ) ) ) );
+			// `item` repeats a list of the card's item around it: valid only inside a Loop's card (SpecValidator).
+			$options['source'] = array_values( array_unique( array_merge( $options['source'], [ ItemSource::ID ], array_keys( LoopSources::all() ) ) ) );
 		}
 
 		return $options;
