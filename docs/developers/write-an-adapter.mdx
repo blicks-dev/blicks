@@ -84,7 +84,7 @@ Everything an adapter returns is in the schema `travel/1`, defined as data in
 |---|---|
 | `term` | `id`, `name`, `slug`, `url`, `image` |
 | `media` | `id` (the attachment id, so blocks print `srcset`; `0` otherwise), `type` (`image`, `video`), `url`, `thumb`, `alt`, `width`, `height`, `provider` (`youtube`, `vimeo`, `file`, `''`) |
-| `day` | `day` (from 1), `title`, `content`, `meals`, `accommodation`, `altitude` (`{ value, unit }` in `m` or `ft`, or `null`), `images` |
+| `day` | `day` (the day the row starts on, from 1), `label` (the trip's own name for the row, e.g. `Days 5–7`, or `''`), `title`, `content`, `meals`, `accommodation`, `altitude` (`{ value, unit }` in `m` or `ft`, or `null`), `images` |
 | `departure` | `date`, `times` (`HH:MM`), `seats_left` (`null` for no limit), `price` (money), `status` (`available`, `few`, `full`) |
 | `place` | `id`, `kind` (`destination`, `activity`, `trip_type`), `name`, `slug`, `url`, `description` (text), `image`, `parent` (the slug of the place it sits in, `''` at the top), `count` (always `0`: Kits counts) |
 | `review` | `author`, `rating`, `title`, `content`, `date` |
