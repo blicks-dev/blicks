@@ -342,7 +342,7 @@ final class McpSecurityTest extends WP_UnitTestCase {
 		wp_set_current_user( $this->editor );
 		$id = $this->page( $this->editor );
 
-		$result = $this->call( 'update-post-layout', [ 'id' => $id, 'blocks' => array_fill( 0, 501, [ 'name' => 'blicks/box' ] ) ] );
+		$result = $this->call( 'update-post-layout', [ 'id' => $id, 'blocks' => array_fill( 0, \Blicks\Ai\Spec\Limits::MAX_BLOCKS + 1, [ 'name' => 'blicks/box' ] ) ] );
 
 		$this->assertSame( 'too-large', $result['errors'][0]['reason'] );
 	}

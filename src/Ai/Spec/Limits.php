@@ -18,21 +18,24 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * The block editor has no such limits because a person cannot type a forty-thousand-block page.
  * An agent can, by mistake or by loop, and every one of those blocks is validated, serialized and
- * run through KSES inside one PHP request. These bounds sit far above any real page — a long
- * landing page is a few hundred blocks — and well below what would exhaust a request.
+ * run through KSES inside one PHP request. These bounds sit above any real page and well below what
+ * would exhaust a request. They were 500 blocks and 512 KB until a full travel landing page built
+ * from an OpenDesign template needed 495 blocks and another had to drop a dialog per card to fit.
+ * Measured 2026-11-25 on that page repeated: 1,485 blocks (≈650 KB of JSON) validate, serialize,
+ * pass KSES and parse in 1.8 s with 101 MB peak; 495 blocks take 0.9 s and 83 MB.
  *
  * Checked before anything else, so an oversized payload costs one count, not a validation pass.
  */
 final class Limits {
 
 	/** Blocks in one tree, children included. */
-	public const MAX_BLOCKS = 500;
+	public const MAX_BLOCKS = 1500;
 
 	/** Nesting depth. Real layouts are rarely deeper than six. */
 	public const MAX_DEPTH = 24;
 
 	/** The tree as JSON, in bytes. */
-	public const MAX_BYTES = 524288;
+	public const MAX_BYTES = 1048576;
 
 	/**
 	 * Every limit the tree breaks, as validator errors. Empty when it is within bounds.

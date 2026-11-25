@@ -123,7 +123,8 @@ final class CoreAbilitiesTest extends TestCase
     {
         $blocks = CoreAbilities::all()['blicks/update-post-layout']['input_schema']['properties']['blocks'];
 
-        $this->assertSame(500, $blocks['maxItems']);
+        $this->assertSame(\Blicks\Ai\Spec\Limits::MAX_BLOCKS, $blocks['maxItems']);
+        $this->assertSame(1500, $blocks['maxItems']);
         $this->assertFalse($blocks['items']['additionalProperties']);
         $this->assertSame(100, $blocks['items']['properties']['name']['maxLength']);
     }
@@ -166,7 +167,7 @@ final class CoreAbilitiesTest extends TestCase
 
     public function test_validate_refuses_an_oversized_tree_before_looking_at_it(): void
     {
-        $result = CoreAbilities::validate(array_fill(0, 501, ['name' => 'blicks/box']));
+        $result = CoreAbilities::validate(array_fill(0, \Blicks\Ai\Spec\Limits::MAX_BLOCKS + 1, ['name' => 'blicks/box']));
 
         $this->assertSame('too-large', $result['errors'][0]['reason']);
         $this->assertCount(1, $result['errors']);
