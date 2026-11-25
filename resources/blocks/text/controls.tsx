@@ -9,7 +9,9 @@ import { DataSec } from '@/blocks/loop/binding';
 
 // Semantic element for the text. `p` for paragraphs (default); `span` for inline labels/badges,
 // `small` for fine print, `div` for a generic block — so tiny UI text isn't forced into a <p>.
-const TAGS: Option[] = [ [ 'p', __( 'Paragraph', 'blicks' ) ], [ 'div', __( 'Group', 'blicks' ) ], [ 'span', __( 'Inline', 'blicks' ) ], [ 'small', __( 'Fine print', 'blicks' ) ] ];
+// The tags a Text saves as. `BlockShapes::OPTIONS['blicks/text']['tag']` lists the same, so a Text an
+// agent writes is one the editor saves the same way (a serializer case holds them to it).
+const TAGS: Option[] = [ [ 'p', __( 'Paragraph', 'blicks' ) ], [ 'div', __( 'Group', 'blicks' ) ], [ 'span', __( 'Inline', 'blicks' ) ], [ 'small', __( 'Fine print', 'blicks' ) ], [ 'blockquote', __( 'Quote', 'blicks' ) ] ];
 
 export function cleanTextTag( tag: unknown ): string {
 	const value = String( tag || 'p' );

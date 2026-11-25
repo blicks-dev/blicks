@@ -65,7 +65,8 @@ final class BlockShapes {
 			'tag' => [ 'div', 'section', 'article', 'aside', 'header', 'footer', 'nav', 'main', 'figure', 'span' ],
 		],
 		'blicks/text' => [
-			'tag' => [ 'p', 'span', 'div', 'blockquote', 'pre' ],
+			// As the editor's Text (`text/controls.tsx` TAGS): a tag it does not know saves as `<p>`.
+			'tag' => [ 'p', 'div', 'span', 'small', 'blockquote' ],
 			'variant' => [ 'default', 'lead' ],
 		],
 		'blicks/button' => [

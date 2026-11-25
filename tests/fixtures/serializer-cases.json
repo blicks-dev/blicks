@@ -1055,6 +1055,32 @@
 		"markup": "<!-- wp:blicks/button {\"uniqueId\":\"c1000010\",\"text\":\"View trip\",\"metadata\":{\"bindings\":{\"url\":{\"source\":\"blicks/item\",\"args\":{\"key\":\"url\"}}}}} -->\n<a class=\"bl-button bl-c1000010 bl-button--default bl-button--default-size\" href=\"#\"><span class=\"bl-button__label\">View trip</span></a>\n<!-- /wp:blicks/button -->"
 	},
 	{
+		"title": "text, saved as a quote",
+		"block": {
+			"name": "blicks/text",
+			"attributes": {
+				"uniqueId": "m1000001",
+				"tag": "blockquote",
+				"content": "Our guide knew every teahouse owner by name. &amp; more"
+			},
+			"innerBlocks": []
+		},
+		"markup": "<!-- wp:blicks/text {\"uniqueId\":\"m1000001\",\"content\":\"Our guide knew every teahouse owner by name. \\u0026amp; more\",\"tag\":\"blockquote\"} -->\n<blockquote class=\"bl-text bl-m1000001\">Our guide knew every teahouse owner by name. &amp; more</blockquote>\n<!-- /wp:blicks/text -->"
+	},
+	{
+		"title": "text, fine print",
+		"block": {
+			"name": "blicks/text",
+			"attributes": {
+				"uniqueId": "m1000002",
+				"tag": "small",
+				"content": "Prices are per person."
+			},
+			"innerBlocks": []
+		},
+		"markup": "<!-- wp:blicks/text {\"uniqueId\":\"m1000002\",\"content\":\"Prices are per person.\",\"tag\":\"small\"} -->\n<small class=\"bl-text bl-m1000002\">Prices are per person.</small>\n<!-- /wp:blicks/text -->"
+	},
+	{
 		"title": "accordion, lines, first item saved open",
 		"block": {
 			"name": "blicks/accordion",

@@ -158,6 +158,8 @@ const CASES: Case[] = [
 		title: 'button, link and label bound to a Loop field',
 		block: block( 'button', 'c1000010', { text: 'View trip', metadata: { bindings: { url: { source: 'blicks/item', args: { key: 'url' } } } } } ),
 	},
+	{ title: 'text, saved as a quote', block: block( 'text', 'm1000001', { tag: 'blockquote', content: 'Our guide knew every teahouse owner by name. &amp; more' } ) },
+	{ title: 'text, fine print', block: block( 'text', 'm1000002', { tag: 'small', content: 'Prices are per person.' } ) },
 	{
 		title: 'accordion, lines, first item saved open',
 		block: block( 'accordion', 'k1000001', {}, [
