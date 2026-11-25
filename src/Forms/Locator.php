@@ -20,9 +20,19 @@ use WP_Post;
  * fields, rules and actions from where it is **saved**, never from the request, looking in order:
  *
  * 1. the given post, and the synced patterns (`core/block`) it references, one level deep;
- * 2. the `_blicks_form` post-meta index, written on every save ({@see self::index()}), for a form
- *    living elsewhere (a synced pattern used in a widget, a reusable section);
- * 3. block templates and template parts (`get_block_templates()`), for a form in a footer.
+ * 2. the active theme's block templates and template parts (`get_block_templates()`), for a form
+ *    in a footer, header or any part of the page's own frame;
+ * 3. the `_blicks_form` post-meta index ({@see self::index()}), **restricted to reusable blocks
+ *    and templates** (a synced pattern used in a widget, a Site-Editor part), for a form that is
+ *    structurally part of pages but not in the viewed post's own content.
+ *
+ * The order is security-sensitive, not cosmetic. A `uniqueId` is not a secret and a visitor cannot
+ * be trusted to name the right source, so the index (step 3) must never let an **arbitrary post**
+ * supply a form's recipients and rules by merely claiming the id. If it searched every published
+ * post, any author could publish a post carrying a footer form's id and, because that form lives
+ * in a template (steps 1 and 3-by-post miss it), have their own `email.to` and `save:false` served
+ * for every send to the real footer form. So the index is limited to the structural sources a page
+ * is actually built from, and the authoritative templates are consulted before it.
  *
  * Only a source the public can read counts: a published post (a private one only for a user who
  * may read it, a password-protected one only once the password is given), a synced pattern, or a
@@ -47,7 +57,7 @@ final class Locator {
 	/** Set while searching when a password-protected source was looked at. */
 	private static bool $volatile = false;
 
-	private const SKIP_TYPES = [ 'revision', 'attachment', 'nav_menu_item', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_global_styles', Entries::POST_TYPE ];
+	private const SKIP_TYPES = [ 'revision', 'attachment', 'nav_menu_item', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_global_styles' ];
 
 	/** Post types that are not viewable themselves but whose content is shown on viewable pages. */
 	private const PART_TYPES = [ 'wp_block', 'wp_template', 'wp_template_part' ];
@@ -161,10 +171,29 @@ final class Locator {
 			}
 		}
 
-		// 2. The index: any other post that says it holds this form.
+		// 2. The active theme's templates and parts (theme files, or edited in the Site Editor).
+		// These are the page's own frame and are authoritative: they are consulted before the
+		// post index so a real footer form always wins over a post that merely claims its id.
+		foreach ( [ 'wp_template_part', 'wp_template' ] as $type ) {
+			foreach ( get_block_templates( [], $type ) as $template ) {
+				if ( 'publish' !== $template->status || ! str_contains( (string) $template->content, $formId ) ) {
+					continue;
+				}
+
+				$block = Schema::find( parse_blocks( (string) $template->content ), $formId );
+
+				if ( null !== $block ) {
+					return self::result( $block, (int) ( $template->wp_id ?? 0 ), (string) $template->title );
+				}
+			}
+		}
+
+		// 3. The index, limited to reusable blocks and templates — never an arbitrary post. This
+		// serves a form in a synced pattern placed in a widget or a template part, which steps 1
+		// and 2 cannot reach, without letting any author post interpose its own definition.
 		$ids = get_posts(
 			[
-				'post_type' => array_values( array_diff( get_post_types(), self::SKIP_TYPES ) ),
+				'post_type' => self::PART_TYPES,
 				'post_status' => [ 'publish', 'private' ],
 				'meta_key' => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- indexed key, one lookup per uncached send.
 				'meta_value' => $formId, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- as above.
@@ -185,21 +214,6 @@ final class Locator {
 
 			if ( null !== $found ) {
 				return $found;
-			}
-		}
-
-		// 3. Templates and template parts, from the theme or edited in the Site Editor.
-		foreach ( [ 'wp_template_part', 'wp_template' ] as $type ) {
-			foreach ( get_block_templates( [], $type ) as $template ) {
-				if ( 'publish' !== $template->status || ! str_contains( (string) $template->content, $formId ) ) {
-					continue;
-				}
-
-				$block = Schema::find( parse_blocks( (string) $template->content ), $formId );
-
-				if ( null !== $block ) {
-					return self::result( $block, (int) ( $template->wp_id ?? 0 ), (string) $template->title );
-				}
 			}
 		}
 

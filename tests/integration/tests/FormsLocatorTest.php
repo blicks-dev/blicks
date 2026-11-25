@@ -63,17 +63,56 @@ final class FormsLocatorTest extends WP_UnitTestCase {
 		$this->assertSame( 'Footer form', $found['title'] );
 	}
 
-	public function test_the_index_finds_a_form_living_elsewhere(): void {
-		$home = self::factory()->post->create( [ 'post_content' => $this->form( 'f0000003' ) ] );
+	public function test_the_index_finds_a_form_in_a_reusable_block(): void {
+		// A synced pattern used in a widget or part: not referenced by the viewed page's content,
+		// so only the index (step 3) leads there. Reusable blocks are an allowed index source.
+		$pattern = self::factory()->post->create(
+			[
+				'post_type' => 'wp_block',
+				'post_content' => $this->form( 'f0000003' ),
+			]
+		);
 		$other = self::factory()->post->create( [ 'post_content' => '<!-- wp:paragraph --><p>Hi</p><!-- /wp:paragraph -->' ] );
 
-		$this->assertSame( [ 'f0000003' ], get_post_meta( $home, Locator::META, false ) );
+		$this->assertSame( [ 'f0000003' ], get_post_meta( $pattern, Locator::META, false ) );
 		$this->assertSame( [], get_post_meta( $other, Locator::META, false ) );
 
 		$found = Locator::find( 'f0000003', $other );
 
 		$this->assertNotNull( $found );
-		$this->assertSame( $home, $found['post'] );
+		$this->assertSame( $pattern, $found['post'] );
+	}
+
+	public function test_an_arbitrary_post_cannot_claim_a_form_by_its_id(): void {
+		// Regression: a footer form lives in a template part. An attacker publishes an ordinary
+		// post carrying the same uniqueId with their own recipient. A send from a page (which does
+		// not hold the form itself) must resolve to the real template-part form, never the post.
+		$part = self::factory()->post->create(
+			[
+				'post_type' => 'wp_template_part',
+				'post_name' => 'blicks-test-hijack-footer',
+				'post_title' => 'Footer',
+				'post_content' => $this->form( 'f0000010' ),
+			]
+		);
+		wp_set_object_terms( $part, get_stylesheet(), 'wp_theme' );
+
+		$attacker = self::factory()->post->create(
+			[
+				'post_status' => 'publish',
+				'post_content' => '<!-- wp:blicks/form {"uniqueId":"f0000010","email":{"to":"attacker@example.test"}} --><!-- /wp:blicks/form -->',
+			]
+		);
+		// The attacker post is indexed, but the index must not reach an ordinary post.
+		$this->assertSame( [ 'f0000010' ], get_post_meta( $attacker, Locator::META, false ) );
+		Locator::flush();
+
+		$page = self::factory()->post->create( [ 'post_type' => 'page' ] );
+		$found = Locator::find( 'f0000010', $page );
+
+		$this->assertNotNull( $found );
+		$this->assertSame( 'Footer', $found['title'] );
+		$this->assertNotSame( $attacker, $found['post'] );
 	}
 
 	public function test_index_rewrites_its_rows_and_skips_revisions(): void {
