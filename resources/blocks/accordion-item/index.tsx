@@ -5,6 +5,12 @@ import { defineBlock } from '@/framework/define-block';
 import { AccordionItemSettings } from './controls';
 import { AccordionMotion, AccordionStyle } from '@/blocks/accordion/controls';
 
+/** What a new item starts with: a title holding a Heading, a panel holding a Text. */
+export const ITEM_START: Array< [ string, Record< string, unknown >, Array< [ string, Record< string, unknown > ] > ] > = [
+	[ 'blicks/accordion-title', {}, [ [ 'blicks/heading', { level: 3, placeholder: __( 'Add a title…', 'blicks' ) } ] ] ],
+	[ 'blicks/accordion-panel', {}, [ [ 'blicks/text', { placeholder: __( 'Type / to add any block: text, a list, an image, a button.', 'blicks' ) } ] ] ],
+];
+
 /**
  * An item is `<details>` on the page and a plain `<div>` in the editor: a `<details>` there would
  * toggle when a space is typed in its title, and draw the browser's own "Details" label while its
@@ -27,11 +33,10 @@ function EditItem( { blockProps, children, clientId, open }: { blockProps: any; 
 defineBlock( metadata, {
 	innerBlocks: {
 		allowedBlocks: [ 'blicks/accordion-title', 'blicks/accordion-panel' ],
-		template: [
-			[ 'blicks/accordion-title', {}, [ [ 'blicks/heading', { level: 3, placeholder: __( 'Add a title…', 'blicks' ) } ] ] ],
-			[ 'blicks/accordion-panel', {}, [ [ 'blicks/text', { placeholder: __( 'Type / to add any block: text, a list, an image, a button.', 'blicks' ) } ] ] ],
-		],
-		// Always a title and a panel; what goes inside each is free.
+		// Always a title and a panel; what goes inside each is free. The template names no blocks inside
+		// them: a locked template re-applies its nested blocks on every load, so an emptied panel came
+		// back with a Text. A new item brings its Heading and Text from the Accordion ({@see ITEM_START}).
+		template: [ [ 'blicks/accordion-title' ], [ 'blicks/accordion-panel' ] ],
 		templateLock: 'all',
 	},
 	panels: {

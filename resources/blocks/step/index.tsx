@@ -9,6 +9,12 @@ import { cleanStepState, stepClasses } from '@/blocks/steps/model';
 import { StepSettings } from './controls';
 import { useStepPlace } from './place';
 
+/** What a new Step starts with: a heading and a line of text; anything else may follow them. */
+export const STEP_START: Array< [ string, Record< string, unknown > ] > = [
+	[ 'blicks/heading', { level: 3, placeholder: __( 'Step title', 'blicks' ) } ],
+	[ 'blicks/text', { placeholder: __( 'What happens in this step', 'blicks' ) } ],
+];
+
 function StepToolbar( { attributes, clientId }: { attributes: any; setAttributes: ( a: any ) => void; clientId?: string } ) {
 	const { makeCurrent } = useStepPlace( clientId );
 	if ( cleanStepState( attributes.state ) === 'cur' ) return null;
@@ -17,8 +23,9 @@ function StepToolbar( { attributes, clientId }: { attributes: any; setAttributes
 
 defineBlock( metadata, {
 	innerBlocks: {
-		// A heading and a line of text to start; anything else may follow them.
-		template: [ [ 'blicks/heading', { level: 3, placeholder: __( 'Step title', 'blicks' ) } ], [ 'blicks/text', { placeholder: __( 'What happens in this step', 'blicks' ) } ] ],
+		// No `template`: an unlocked template fills an empty Step every time the editor loads it, so a
+		// Step saved with only its marker and label came back with a Heading and a Text. A new Step
+		// gets them from the Steps block instead ({@see STEP_START}).
 		templateLock: false,
 		wrapperClassName: 'bl-step__body',
 	},

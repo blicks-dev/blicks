@@ -1,11 +1,10 @@
-import { __ } from '@wordpress/i18n';
 import metadata from './block.json';
 import { defineBlock } from '@/framework/define-block';
 import { AccordionMotion, AccordionStyle } from '@/blocks/accordion/controls';
 
 defineBlock( metadata, {
 	innerBlocks: {
-		template: [ [ 'blicks/text', { placeholder: __( 'Type / to add any block: text, a list, an image, a button.', 'blicks' ) } ] ],
+		// No `template`: it would refill an emptied panel on every load. A new item brings its Text.
 		templateLock: false,
 	},
 	appender: 'ghost',

@@ -1,8 +1,10 @@
 import { __ } from '@wordpress/i18n';
+import { createBlock } from '@wordpress/blocks';
 import metadata from './block.json';
 import { defineBlock } from '@/framework/define-block';
 import { cleanFold, foldClasses } from '@/blocks/shared/fold';
 import { AccordionMotion, AccordionSettings, AccordionStyle, AccordionToolbar } from './controls';
+import { ITEM_START } from '@/blocks/accordion-item';
 
 const ITEM = 'blicks/accordion-item';
 
@@ -10,10 +12,14 @@ defineBlock( metadata, {
 	innerBlocks: {
 		allowedBlocks: [ ITEM ],
 		// Three items, the first open so there is somewhere to type.
-		template: [ [ ITEM, { open: true } ], [ ITEM ], [ ITEM ] ],
+		template: [ [ ITEM, { open: true }, ITEM_START ], [ ITEM, {}, ITEM_START ], [ ITEM, {}, ITEM_START ] ],
 		templateLock: false,
 	},
-	repeater: { childBlock: ITEM, addLabel: __( 'Add item', 'blicks' ) },
+	repeater: {
+		childBlock: ITEM,
+		addLabel: __( 'Add item', 'blicks' ),
+		create: () => [ createBlock( ITEM, {}, ITEM_START.map( ( [ name, attributes, inner ] ) => createBlock( name, attributes, inner.map( ( [ n, a ] ) => createBlock( n, a ) ) ) ) ) ],
+	},
 	panels: {
 		Settings: AccordionSettings,
 		Style: AccordionStyle,

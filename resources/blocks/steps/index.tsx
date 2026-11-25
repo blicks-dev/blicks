@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelect } from '@wordpress/data';
+import { createBlock } from '@wordpress/blocks';
 import { __, sprintf } from '@wordpress/i18n';
 import metadata from './block.json';
 import { defineBlock } from '@/framework/define-block';
@@ -7,6 +8,7 @@ import { getIcon } from '@/framework/icons';
 import { iconMaskUrl } from '@/blocks/list/model';
 import { StepsMotion, StepsSettings, StepsStyle, StepsToolbar } from './controls';
 import { cleanCurrent, cleanLayout, cleanMarker, stepState, stepsClasses, stepsVars } from './model';
+import { STEP_START } from '@/blocks/step';
 
 const STEP = 'blicks/step';
 
@@ -49,11 +51,11 @@ function useStepStates( { attributes, clientId }: { attributes: any; setAttribut
 defineBlock( metadata, {
 	innerBlocks: {
 		allowedBlocks: [ STEP ],
-		template: [ [ STEP ], [ STEP ], [ STEP ] ],
+		template: [ [ STEP, {}, STEP_START ], [ STEP, {}, STEP_START ], [ STEP, {}, STEP_START ] ],
 		templateLock: false,
 		orientation: ( attributes ) => ( cleanLayout( attributes.layout ) === 'across' ? 'horizontal' : 'vertical' ),
 	},
-	repeater: { childBlock: STEP, addLabel: __( 'Add step', 'blicks' ) },
+	repeater: { childBlock: STEP, addLabel: __( 'Add step', 'blicks' ), create: () => [ createBlock( STEP, {}, STEP_START.map( ( [ name, attributes ] ) => createBlock( name, attributes ) ) ) ] },
 	panels: {
 		Settings: StepsSettings,
 		Style: StepsStyle,
