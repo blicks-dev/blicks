@@ -23,6 +23,7 @@ use Blicks\Http\Controllers\McpAccessController;
 use Blicks\Http\RestArgs;
 use Blicks\Mcp\Access;
 use Blicks\Mcp\AdapterBoot;
+use Blicks\Mcp\DraftPreview;
 use Blicks\Mcp\Posts;
 
 /**
@@ -320,5 +321,32 @@ final class McpServiceProvider extends ServiceProvider {
 		Rest::delete( 'blicks/v1', 'mcp-access/agents/(?P<uuid>[a-f0-9-]{36})', [ McpAccessController::class, 'revokeAgent' ] )
 			->permission( $admin )
 			->schema( [ 'uuid' => RestArgs::identifier( true ) ] );
+
+		if ( ! Access::enabled() ) {
+			return;
+		}
+
+		// A client that shows the author the draft an agent is writing. Off with the switch, like
+		// the server itself, and only for an account that could open the post in the editor.
+		Rest::get( 'blicks/v1', 'preview-link/(?P<id>\d+)', [ McpAccessController::class, 'previewLink' ] )
+			->permission( static fn ( \WP_REST_Request $request ): bool => current_user_can( 'edit_post', absint( $request->get_param( 'id' ) ) ) )
+			->schema(
+				[
+					'id' => [
+						'type' => 'integer',
+						'minimum' => 1,
+						'required' => true,
+						'sanitize_callback' => 'absint',
+					],
+				]
+			);
+	}
+
+	/** Let a signed draft-preview link render its one post. See {@see DraftPreview}. */
+	#[Action( 'pre_get_posts' )]
+	public function openDraftPreview( mixed $query ): void {
+		if ( $query instanceof \WP_Query && Access::enabled() ) {
+			DraftPreview::open( $query );
+		}
 	}
 }
