@@ -24,6 +24,7 @@ use Blicks\Http\RestArgs;
 use Blicks\Mcp\Access;
 use Blicks\Mcp\AdapterBoot;
 use Blicks\Mcp\DraftPreview;
+use Blicks\Mcp\EditorLink;
 use Blicks\Mcp\Posts;
 
 /**
@@ -340,6 +341,31 @@ final class McpServiceProvider extends ServiceProvider {
 					],
 				]
 			);
+
+		if ( ! EditorLink::allowed() ) {
+			return;
+		}
+
+		// For a client's own headless browser, to see whether the editor accepts the blocks.
+		// `limitAgentRoutes()` already keeps Blicks' MCP-only agent passwords away from it.
+		Rest::get( 'blicks/v1', 'editor-link/(?P<id>\d+)', [ McpAccessController::class, 'editorLink' ] )
+			->permission( static fn ( \WP_REST_Request $request ): bool => current_user_can( 'edit_post', absint( $request->get_param( 'id' ) ) ) )
+			->schema(
+				[
+					'id' => [
+						'type' => 'integer',
+						'minimum' => 1,
+						'required' => true,
+						'sanitize_callback' => 'absint',
+					],
+				]
+			);
+	}
+
+	/** Sign a browser in from a one-use editor link. See {@see EditorLink}, which checks the switch. */
+	#[Action( 'init', 1 )]
+	public function openEditorLink(): void {
+		EditorLink::open();
 	}
 
 	/** Let a signed draft-preview link render its one post. See {@see DraftPreview}. */

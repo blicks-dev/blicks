@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use Blicks\Mcp\Access;
 use Blicks\Mcp\DraftPreview;
+use Blicks\Mcp\EditorLink;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -58,6 +59,20 @@ final class McpAccessController {
 		}
 
 		$response = new WP_REST_Response( DraftPreview::link( $post ), 200 );
+		$response->header( 'Cache-Control', 'no-store' );
+
+		return $response;
+	}
+
+	/** A one-use link that signs a browser in as this account, on one post's edit screen. */
+	public static function editorLink( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$post = get_post( absint( $request->get_param( 'id' ) ) );
+
+		if ( ! $post instanceof \WP_Post || 'trash' === $post->post_status ) {
+			return new WP_Error( 'blicks_preview_no_post', __( 'There is no such post to preview.', 'blicks' ), [ 'status' => 404 ] );
+		}
+
+		$response = new WP_REST_Response( EditorLink::link( get_current_user_id(), $post ), 200 );
 		$response->header( 'Cache-Control', 'no-store' );
 
 		return $response;
