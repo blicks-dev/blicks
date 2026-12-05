@@ -135,6 +135,9 @@ async function recordEvents( page: Page ): Promise< void > {
 	} );
 }
 const events = ( page: Page ) => page.evaluate( () => ( window as any ).__dialogEvents as Array< Record< string, string > > );
+// The `bl:dialog-*` event is sent from the dialog's `close` handler, which the browser runs as a
+// task after `dialog.open` turns false (and after it has already put focus back), so read it with
+// `expect.poll`, never once right after the dialog shuts.
 const lastEvent = async ( page: Page ) => ( await events( page ) ).at( -1 );
 
 /** Wait for the page and its modules: in WebKit, opening relies on the dialog behaviour. */
@@ -195,7 +198,7 @@ test.describe( 'opening and closing', () => {
 		await page.keyboard.press( 'Escape' );
 		await expect.poll( () => isOpen( page, 'dialog-promo' ) ).toBe( false );
 		await expect( opener ).toBeFocused();
-		expect( await lastEvent( page ) ).toMatchObject( { type: 'bl:dialog-close', id: 'dialog-promo', reason: 'esc', source: 'click' } );
+		await expect.poll( () => lastEvent( page ) ).toMatchObject( { type: 'bl:dialog-close', id: 'dialog-promo', reason: 'esc', source: 'click' } );
 		expect( watcher.errors ).toEqual( [] );
 	} );
 
@@ -209,7 +212,7 @@ test.describe( 'opening and closing', () => {
 		await page.getByRole( 'button', { name: 'Close' } ).click();
 		await expect.poll( () => isOpen( page, 'dialog-promo' ) ).toBe( false );
 		await expect( link ).toBeFocused();
-		expect( await lastEvent( page ) ).toMatchObject( { type: 'bl:dialog-close', reason: 'button' } );
+		await expect.poll( () => lastEvent( page ) ).toMatchObject( { type: 'bl:dialog-close', reason: 'button' } );
 	} );
 
 	test( 'a page loaded at the address opens it, and closing drops the address', async ( { page } ) => {
@@ -229,7 +232,7 @@ test.describe( 'opening and closing', () => {
 		await expect.poll( () => isOpen( page, 'dialog-promo' ) ).toBe( true );
 		await page.mouse.click( 8, 8 );
 		await expect.poll( () => isOpen( page, 'dialog-promo' ) ).toBe( false );
-		expect( await lastEvent( page ) ).toMatchObject( { reason: 'outside' } );
+		await expect.poll( () => lastEvent( page ) ).toMatchObject( { reason: 'outside' } );
 
 		await page.getByRole( 'button', { name: 'Open the strict one' } ).click();
 		await expect.poll( () => isOpen( page, 'dialog-strict' ) ).toBe( true );
@@ -254,7 +257,7 @@ test.describe( 'opening and closing', () => {
 		await page.getByRole( 'button', { name: 'No thanks' } ).click();
 		await expect.poll( () => isOpen( page, 'dialog-promo' ) ).toBe( false );
 		await expect( opener ).toBeFocused();
-		expect( await lastEvent( page ) ).toMatchObject( { reason: 'button' } );
+		await expect.poll( () => lastEvent( page ) ).toMatchObject( { reason: 'button' } );
 	} );
 
 	test( 'a dialog that does not block the page leaves it usable', async ( { page } ) => {
@@ -456,7 +459,7 @@ test.describe( 'a Loop card', () => {
 		const shown = page.getByRole( 'dialog', { name: ITEMS[ 1 ].title } );
 		await expect( shown ).toBeVisible();
 		await expect( shown ).toContainText( ITEMS[ 1 ].price );
-		expect( await lastEvent( page ) ).toMatchObject( { type: 'bl:dialog-open', source: 'loop' } );
+		await expect.poll( () => lastEvent( page ) ).toMatchObject( { type: 'bl:dialog-open', source: 'loop' } );
 		// Not in the address unless the Loop asks.
 		expect( new URL( page.url() ).searchParams.has( 'item' ) ).toBe( false );
 
@@ -491,7 +494,7 @@ test.describe( 'a Loop card', () => {
 		await page.evaluate( () => history.back() );
 		await expect.poll( () => isOpen( page, 'dialog-item-preview' ) ).toBe( false );
 		expect( page.url() ).toBe( start );
-		expect( await lastEvent( page ) ).toMatchObject( { type: 'bl:dialog-close', reason: 'back' } );
+		await expect.poll( () => lastEvent( page ) ).toMatchObject( { type: 'bl:dialog-close', reason: 'back' } );
 
 		// Closing it any other way takes its entry back off the history.
 		await page.locator( '.bl-loop__item' ).nth( 0 ).getByRole( 'link', { name: 'View' } ).click();

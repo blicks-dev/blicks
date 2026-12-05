@@ -78,7 +78,9 @@ export default defineConfig( {
 		// Real WordPress on PHP-WASM — no Docker, no MySQL. The mount points WordPress at the
 		// working tree, so the suite tests the plugin as it is right now, not a built artifact.
 		command: [
-			'npx --yes @wp-playground/cli@latest server',
+			// The lockfile's CLI, not `@latest`: 3.1.67 requires Node 24 while CI runs Node 22, and a
+			// floating version fails the job the day a release raises its engine floor.
+			'npx --no-install wp-playground-cli server',
 			`--port ${ PORT }`,
 			'--blueprint ./blueprint.json',
 			`--mount ${ REPO_ROOT }:/wordpress/wp-content/plugins/blicks`,
