@@ -36,6 +36,31 @@ export function slugify( value: unknown ): string {
 		.slice( 0, 48 );
 }
 
+/**
+ * Who holds an address in this editing session: `mine` (this dialog claimed it first), `theirs`
+ * (another dialog still in the post claimed it first) or `none` (nobody has yet).
+ */
+export type AnchorClaim = 'mine' | 'theirs' | 'none';
+
+/**
+ * The anchor a dialog should have, given the anchors of the dialogs before it and after it in the
+ * post. The dialog that claimed an address first in the session keeps it, so a copy pasted above
+ * the original yields and the Buttons that open the original still do. With no claim yet (a post
+ * just opened with two dialogs sharing an address), the earlier one in the post keeps it. Either
+ * way exactly one holder keeps an address, so copies cannot keep renaming each other. A yielding
+ * or new dialog counts up from its name without an old `-N`: a copy of `size-guide` becomes
+ * `size-guide-2`, not `size-guide-2-2`.
+ */
+export function uniqueAnchor( current: unknown, title: unknown, fallback: string, before: string[], after: string[], claim: AnchorClaim = 'none' ): string {
+	const own = slugify( current );
+	if ( own && ( claim === 'mine' || ( claim === 'none' && ! before.includes( own ) ) ) ) return own;
+	const base = ( own ? own.replace( /-\d+$/, '' ) : '' ) || slugify( title ) || slugify( fallback );
+	const others = [ ...before, ...after ];
+	let anchor = base;
+	for ( let n = 2; others.includes( anchor ); n++ ) anchor = `${ base }-${ n }`;
+	return anchor;
+}
+
 /** The `<dialog>`'s id: what a Button's `commandfor` and a `#dialog-…` link name. */
 export function dialogId( attributes: { anchor?: unknown; uniqueId?: unknown } ): string {
 	const slug = slugify( attributes.anchor ) || slugify( attributes.uniqueId ) || 'dialog';

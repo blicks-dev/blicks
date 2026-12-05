@@ -4,8 +4,9 @@ import { addFilter } from '@wordpress/hooks';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import metadata from './block.json';
 import { defineBlock, type RenderCtx } from '@/framework/define-block';
+import { blockSelect } from '@/framework/block-store';
 import { DialogMotion, DialogSettings, DialogStyle, DialogToolbar, KIND_OPTS, named } from './controls';
-import { cleanFocus, cleanKind, dialogClasses, dialogId, slugify } from './model';
+import { cleanFocus, cleanKind, dialogClasses, dialogId, uniqueAnchor, type AnchorClaim } from './model';
 import { useOpenerCount, useTakenAnchors } from './editor';
 
 /** What a dialog may not hold: page bands, Loops (their item dialog lives in the Loop) and dialogs. */
@@ -23,14 +24,24 @@ addFilter(
 );
 
 /** Gives a new dialog an address, from its name, unique among the post's dialogs. */
+/** Which dialog claimed each address first in this editing session: anchor → clientId. */
+const holders = new Map< string, string >();
+
+/** Whether the dialog that claimed `anchor` is still in the post and still holds it. */
+const holds = ( id: string | undefined, anchor: string ): boolean =>
+	!! id && blockSelect().getBlock( id )?.attributes?.anchor === anchor;
+
 function useAnchor( { attributes, setAttributes, clientId }: { attributes: any; setAttributes: ( a: any ) => void; clientId: string } ) {
 	const taken = useTakenAnchors( clientId );
 	const { anchor: current, title } = attributes;
 	useEffect( () => {
-		const base = slugify( current ) || slugify( title ) || slugify( clientId.slice( 0, 8 ) );
-		let anchor = base;
-		const others = taken.split( ' ' );
-		for ( let n = 2; others.includes( anchor ); n++ ) anchor = `${ base }-${ n }`;
+		const [ before, after ] = taken.split( '|' ).map( ( list ) => list.split( ' ' ).filter( Boolean ) );
+		const holder = current ? holders.get( current ) : undefined;
+		let claim: AnchorClaim = 'none';
+		if ( holder === clientId ) claim = 'mine';
+		else if ( holds( holder, current ) ) claim = 'theirs';
+		const anchor = uniqueAnchor( current, title, clientId.slice( 0, 8 ), before, after, claim );
+		if ( ! holds( holders.get( anchor ), anchor ) || holders.get( anchor ) === clientId ) holders.set( anchor, clientId );
 		if ( anchor !== current ) setAttributes( { anchor } );
 		// The title only names a dialog that has no address yet; renaming it later keeps the address.
 		// eslint-disable-next-line react-hooks/exhaustive-deps

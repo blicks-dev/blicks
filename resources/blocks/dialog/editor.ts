@@ -50,15 +50,18 @@ export function useOpenerCount( id: string ): number {
 }
 
 /**
- * The anchors already taken by other Dialog blocks in the post, space-separated: a string, so the
- * selector returns an equal value while nothing changes.
+ * The anchors of the other Dialog blocks in the post, as `before|after` this one in document order,
+ * each side space-separated: a string, so the selector returns an equal value while nothing changes.
  */
 export function useTakenAnchors( clientId: string ): string {
 	return useSelect( ( select: any ) => {
-		const taken: string[] = [];
+		const before: string[] = [];
+		const after: string[] = [];
+		let seen = false;
 		walk( select( 'core/block-editor' ).getBlocks(), ( block ) => {
-			if ( block.name === 'blicks/dialog' && block.clientId !== clientId && block.attributes.anchor ) taken.push( block.attributes.anchor );
+			if ( block.clientId === clientId ) seen = true;
+			else if ( block.name === 'blicks/dialog' && block.attributes.anchor ) ( seen ? after : before ).push( block.attributes.anchor );
 		} );
-		return taken.join( ' ' );
+		return `${ before.join( ' ' ) }|${ after.join( ' ' ) }`;
 	}, [ clientId ] );
 }
