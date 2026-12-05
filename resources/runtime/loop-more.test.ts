@@ -73,6 +73,47 @@ describe( 'Load more', async () => {
 		Object.defineProperty( window, 'location', { configurable: true, value: original } );
 	} );
 
+	it( 'never fetches or wires a link to another origin', async () => {
+		document.body.innerHTML = loop( 1, 3, 2 );
+		const link = document.querySelector< HTMLAnchorElement >( '[data-bl-loop-more]' )!;
+		link.href = 'https://attacker.example/feed?loop-ab12=2';
+		link.setAttribute( 'data-bl-auto', '' );
+		const fetcher = answer( loop( 1, 6, 3 ) );
+
+		expect( await load( link, fetcher ) ).toBe( false );
+		expect( fetcher ).not.toHaveBeenCalled();
+		expect( document.querySelectorAll( '.bl-loop__item' ) ).toHaveLength( 3 );
+
+		start();
+		expect( link.hasAttribute( 'data-bl-ready' ) ).toBe( false );
+		expect( link.hasAttribute( 'role' ) ).toBe( false );
+	} );
+
+	it( 'drops an answer that a redirect brought from another origin', async () => {
+		document.body.innerHTML = loop( 1, 3, 2 );
+		const link = document.querySelector< HTMLAnchorElement >( '[data-bl-loop-more]' )!;
+		const redirected = vi.fn( async () => ( { ok: true, url: 'https://attacker.example/feed', text: async () => `<html><body>${ loop( 1, 6, 3 ) }</body></html>` } ) ) as unknown as typeof fetch;
+		const assign = vi.fn();
+		const original = window.location;
+		Object.defineProperty( window, 'location', { configurable: true, value: { ...original, assign } } );
+
+		expect( await load( link, redirected ) ).toBe( false );
+		expect( document.querySelectorAll( '.bl-loop__item' ) ).toHaveLength( 3 );
+		// The fallback opens the same-site link itself; the browser then follows the redirect as a page.
+		expect( assign ).toHaveBeenCalledWith( link.href );
+		Object.defineProperty( window, 'location', { configurable: true, value: original } );
+	} );
+
+	it( 'keeps the old address when the answer names another origin', async () => {
+		document.body.innerHTML = loop( 1, 3, 2 );
+		const link = document.querySelector< HTMLAnchorElement >( '[data-bl-loop-more]' )!;
+		const forged = loop( 1, 6, 3 ).replace( 'href="/shop/', 'href="https://attacker.example/shop/' );
+
+		await load( link, answer( forged ) );
+
+		expect( link.isConnected ).toBe( false );
+	} );
+
 	it( 'wires each link once, as a button', () => {
 		document.body.innerHTML = loop( 1, 3, 2 );
 		start();

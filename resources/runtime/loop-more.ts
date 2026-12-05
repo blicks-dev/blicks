@@ -21,10 +21,22 @@ const AUTO_LOADS = 3;
 /** The item number in an item's id: `bl-loop-3fa2c1d8-7` → 7. */
 const itemNumber = ( el: Element ): number => Number( /-(\d+)$/.exec( el.id )?.[ 1 ] ?? 0 );
 
+/**
+ * Only this site's own pages are fetched. The link sits in post content, where an author can
+ * write one by hand, so its address is never trusted to name another origin.
+ */
+const sameOrigin = ( link: HTMLAnchorElement | string ): boolean => {
+	try {
+		return new URL( typeof link === 'string' ? link : link.href, location.href ).origin === location.origin;
+	} catch {
+		return false;
+	}
+};
+
 export async function load( link: HTMLAnchorElement, fetcher: typeof fetch = fetch ): Promise< boolean > {
 	const loop = link.closest< HTMLElement >( '[data-bl-loop]' );
 	const list = loop?.querySelector< HTMLElement >( ':scope > .bl-loop__items' );
-	if ( ! loop || ! list || link.getAttribute( 'aria-disabled' ) === 'true' ) return false;
+	if ( ! loop || ! list || ! sameOrigin( link ) || link.getAttribute( 'aria-disabled' ) === 'true' ) return false;
 
 	link.setAttribute( 'aria-disabled', 'true' );
 	const status = loop.querySelector< HTMLElement >( ':scope > .bl-loop__more .bl-loop__status' );
@@ -32,6 +44,8 @@ export async function load( link: HTMLAnchorElement, fetcher: typeof fetch = fet
 	try {
 		const response = await fetcher( link.href, { credentials: 'same-origin', headers: { Accept: 'text/html' } } );
 		if ( ! response.ok ) throw new Error( String( response.status ) );
+		// A same-site address can redirect elsewhere: what was read must still be this site's page.
+		if ( response.url && ! sameOrigin( response.url ) ) throw new Error( 'origin' );
 		const page = new DOMParser().parseFromString( await response.text(), 'text/html' );
 		// The id is letters and digits only (Pager::arg()); anything else could not have come from it.
 		const next = page.querySelector< HTMLElement >( `[data-bl-loop="${ ( loop.dataset.blLoop ?? '' ).replace( /[^A-Za-z0-9]/g, '' ) }"]` );
@@ -47,7 +61,7 @@ export async function load( link: HTMLAnchorElement, fetcher: typeof fetch = fet
 		const following = answer?.querySelector< HTMLAnchorElement >( '[data-bl-loop-more]' );
 
 		history.replaceState( history.state, '', link.href.replace( /#.*$/, '' ) );
-		if ( following ) {
+		if ( following && sameOrigin( following ) ) {
 			link.href = following.href;
 			link.removeAttribute( 'aria-disabled' );
 		} else {
@@ -65,6 +79,8 @@ export async function load( link: HTMLAnchorElement, fetcher: typeof fetch = fet
 }
 
 function wire( link: HTMLAnchorElement ): void {
+	// Another origin's link stays a plain link: never fetched, never pressed by scrolling.
+	if ( ! sameOrigin( link ) ) return;
 	link.setAttribute( 'data-bl-ready', '' );
 	link.setAttribute( 'role', 'button' );
 	link.addEventListener( 'click', ( e ) => {
