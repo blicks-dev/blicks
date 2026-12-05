@@ -27,6 +27,7 @@ use Blicks\Providers\DataServiceProvider;
 use Blicks\Providers\BehaviourServiceProvider;
 use Blicks\Providers\DialogServiceProvider;
 use Blicks\Providers\FormServiceProvider;
+use Blicks\Providers\KsesServiceProvider;
 use Blicks\Models\KitModel;
 use Blicks\Models\SettingModel;
 use Blicks\Settings\AdminSettings;
@@ -95,6 +96,7 @@ final class Plugin {
 		( new BehaviourServiceProvider() )->register();
 		( new DialogServiceProvider() )->register();
 		( new FormServiceProvider() )->register();
+		( new KsesServiceProvider() )->register();
 
 		// Pro modules under development, on an install that names them. Never in a release.
 		DevModules::load();
