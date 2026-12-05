@@ -96,15 +96,29 @@ $tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 		height: var(--bl-st-size);
 		border-radius: 50%;
 		background: var(--bl-st-mc);
-		color: var(--blicks-color-background, #fff);
+
+		// The marker keeps the text colour it inherits: --bl-st-mc defaults to `currentcolor`, which
+		// resolves here, so setting the marker's own colour would also recolour its fill. What sits
+		// on the fill (number, icon, tick) takes --bl-st-on instead.
+		--bl-st-on: var(--blicks-color-background, #fff);
 	}
 
 	.bl-step__marker::before {
+		color: var(--bl-st-on);
 		content: counter(bl-step);
 		font-size: calc(0.95em * var(--bl-st-ms));
 		font-weight: 600;
 		font-variant-numeric: tabular-nums;
 		line-height: 1;
+	}
+
+	// No marker colour set: the fill is the text colour, whatever the section around it, so the
+	// global background token is no answer for what sits on it (white on a light fill inside a dark
+	// section). The colour that always reads on the fill is its inverse. A set colour writes
+	// --bl-st-mc inline and keeps the background-token number.
+	.bl-steps:not(.bl-steps--plain, [style*="--bl-st-mc"]) .bl-step:not(.bl-step--cur, .bl-step--next) > .bl-step__marker::before {
+		color: currentcolor;
+		filter: invert(1);
 	}
 
 	.bl-steps--n-01 .bl-step__marker::before { content: counter(bl-step, decimal-leading-zero); }
@@ -120,6 +134,16 @@ $tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 
 	.bl-steps--tick .bl-step--done .bl-step__marker::before {
 		mask-image: #{$tick};
+	}
+
+	// With no shape the marker sizes to its content, so a percentage icon or tick has nothing to
+	// take its size from and collapses to a line. The `::before` sets its own font-size to 3em (the
+	// large numeral), so 0.7em of it is the circle marker's 2.1em: icons and ticks match the size
+	// of a circle marker instead of tripling it.
+	.bl-steps--plain.bl-steps--icons .bl-step__marker::before,
+	.bl-steps--plain.bl-steps--tick .bl-step--done .bl-step__marker::before {
+		width: 0.7em;
+		height: 0.7em;
 	}
 
 	.bl-steps--dots {
@@ -138,6 +162,8 @@ $tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 		border-radius: 0;
 		background: none;
 		color: var(--bl-st-mc);
+
+		--bl-st-on: currentcolor;
 	}
 
 	.bl-steps--plain .bl-step__marker::before {
@@ -146,26 +172,30 @@ $tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 		letter-spacing: -0.02em;
 	}
 
-	// The stroke is the marker colour: `currentcolor` here would be the transparent fill.
+	// Only the fill goes transparent, so `currentcolor` stays the marker colour for the stroke.
 	.bl-steps--outline .bl-step__marker::before {
-		color: transparent;
-		-webkit-text-stroke: 1.5px var(--bl-st-mc);
-	}
-
-	.bl-steps--outline .bl-step--next .bl-step__marker::before {
-		-webkit-text-stroke-color: color-mix(in srgb, currentcolor 30%, transparent);
+		-webkit-text-fill-color: transparent;
+		-webkit-text-stroke: 1.5px currentcolor;
 	}
 
 	/* ---------- Where each step stands ---------- */
+	// The ring markers are see-through: a disc in the page's background token showed white in a
+	// dark section. Nothing runs under them (the line sits beside or below the marker).
 	.bl-step--cur .bl-step__marker {
-		background: var(--blicks-color-background, #fff);
+		background: transparent;
 		color: var(--bl-st-mc);
+
+		--bl-st-on: currentcolor;
+
 		box-shadow: inset 0 0 0 2px var(--bl-st-mc), 0 0 0 4px color-mix(in srgb, var(--bl-st-mc) 16%, transparent);
 	}
 
 	.bl-step--next .bl-step__marker {
-		background: var(--blicks-color-background, #fff);
+		background: transparent;
 		color: color-mix(in srgb, currentcolor 45%, transparent);
+
+		--bl-st-on: currentcolor;
+
 		box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentcolor 18%, transparent);
 	}
 
@@ -175,7 +205,7 @@ $tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 	}
 
 	.bl-steps--outline .bl-step--cur .bl-step__marker::before {
-		color: var(--bl-st-mc);
+		-webkit-text-fill-color: currentcolor;
 		-webkit-text-stroke: 0;
 	}
 
