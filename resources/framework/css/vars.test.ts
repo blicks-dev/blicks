@@ -75,7 +75,8 @@ describe( 'buildElementStyle', () => {
 		const { classes, vars } = buildElementStyle( {
 			'spacing.margin': { hover: { tablet: { top: '2px', right: '2px', bottom: '2px', left: '2px' } } },
 		} );
-		expect( new Set( classes ) ).toEqual( new Set( [ 'bl-mar', 'bl-mar--hov-tab' ] ) );
+		// No base value, so no base marker: `.bl-mar` would apply its fallback at rest.
+		expect( new Set( classes ) ).toEqual( new Set( [ 'bl-mar--hov-tab' ] ) );
 		expect( vars[ '--bl-mt-hov-tab' ] ).toBe( '2px' );
 	} );
 
@@ -333,6 +334,22 @@ describe( 'buildElementStyle', () => {
 		expect( vars[ '--bl-op' ] ).toBe( '0.5' );
 	} );
 
+	it( 'writes the base marker only with a base value, unless asked for the RC markup', () => {
+		const tree = {
+			'typography.textAlign': { default: { tablet: 'center' } },
+			'colors.background': { hover: { base: 'muted' } },
+			'spacing.padding': { hover: { base: { top: '4px', right: '4px', bottom: '4px', left: '4px' } } },
+			'colors.text': { default: { base: 'foreground' }, hover: { base: 'primary' } },
+		};
+		const now = buildElementStyle( tree ).classes;
+		expect( now ).toEqual( expect.arrayContaining( [ 'bl-ta--tab', 'bl-bg--hov', 'bl-pad--hov', 'bl-tx', 'bl-tx--hov' ] ) );
+		expect( now ).not.toEqual( expect.arrayContaining( [ 'bl-ta' ] ) );
+		expect( now ).not.toContain( 'bl-bg' );
+		expect( now ).not.toContain( 'bl-pad' );
+		// The deprecation's view of the same tree: every touched control kept its base marker.
+		expect( buildElementStyle( tree, { legacyBaseMarker: true } ).classes ).toEqual( expect.arrayContaining( [ 'bl-ta', 'bl-bg', 'bl-pad', 'bl-tx' ] ) );
+	} );
+
 	it( 'emits grid child placement classes and vars', () => {
 		const { classes, vars } = buildElementStyle( {
 			'gridChild.columnSpan': { default: { base: '2', tablet: '1' } },
@@ -343,7 +360,8 @@ describe( 'buildElementStyle', () => {
 		} );
 
 		expect( new Set( classes ) ).toEqual(
-			new Set( [ 'bl-gcs', 'bl-gcs--tab', 'bl-grs', 'bl-gas', 'bl-gjs--mob', 'bl-gjs', 'bl-go' ] )
+			// justifySelf is set on phones only: `bl-gjs--mob`, no base `bl-gjs` overriding desktop.
+			new Set( [ 'bl-gcs', 'bl-gcs--tab', 'bl-grs', 'bl-gas', 'bl-gjs--mob', 'bl-go' ] )
 		);
 		expect( vars[ '--bl-gcs' ] ).toBe( '2' );
 		expect( vars[ '--bl-gcs-tab' ] ).toBe( '1' );

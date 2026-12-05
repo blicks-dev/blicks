@@ -471,6 +471,12 @@ export interface ElementStyle {
 export interface BuildOptions {
 	/** Block instance id, required to scope tier-3 rules. */
 	uniqueId?: string;
+	/**
+	 * Write the base marker class (`bl-ta`, `bl-pad`…) whenever ANY slot has a value, as 2.0
+	 * release candidates did. Only used to recognise the stray classes in markup saved then; see
+	 * `withoutLegacyMarkers` in define-block.
+	 */
+	legacyBaseMarker?: boolean;
 }
 
 /** The four sides / corners var keys for an expanded `kind`. */
@@ -705,6 +711,7 @@ export function buildElementStyle( blicks: any, opts: BuildOptions = {} ): Eleme
 
 		if ( rule.kind === 'single' ) {
 			let hasValue = false;
+			let hasBase = false;
 			for ( const [ slot, byBp ] of Object.entries< any >( tree ) ) {
 				const stateKey = STATE_KEY[ slot ] ?? '';
 				for ( const [ bp, value ] of Object.entries< any >( byBp ) ) {
@@ -717,19 +724,27 @@ export function buildElementStyle( blicks: any, opts: BuildOptions = {} ): Eleme
 					if ( css === '' ) continue;
 					hasValue = true;
 					const key = slotKey( stateKey, BP_KEY[ bp ] ?? '' );
+					if ( ! key ) hasBase = true;
 					if ( key ) classes.push( `bl-${ rule.cls }--${ key }` );
 					const suf = key ? `-${ key }` : '';
 					vars[ `${ rule.v }${ suf }` ] = css;
 				}
 			}
-			if ( hasValue ) classes.push( `bl-${ rule.cls }` );
+			// The base marker only with a base value: `.bl-ta` with no `--bl-ta` behind it applies its
+			// fallback (`left`, `normal`, `inherit`) at rest and undoes the theme, so a value set
+			// only on hover or at a breakpoint restyled the block everywhere else. Those slots have
+			// their own markers (`bl-ta--hov`, `bl-ta--tab`).
+			if ( opts.legacyBaseMarker ? hasValue : hasBase ) classes.push( `bl-${ rule.cls }` );
 			continue;
 		}
 
-		// Expanded box: sides / inset / corners. The class is present whenever the control has an
-		// element slot — NOT when every slot is a part. `.bl-pad` with no `--bl-pt` behind it is
-		// invalid at computed-value time, which would drop the host's padding to 0.
-		if ( Object.keys( tree ).some( isElementSlot ) ) classes.push( `bl-${ rule.cls }` );
+		// Expanded box: sides / inset / corners. The class is present when the element slot has a
+		// base value — NOT when every slot is a part, nor when only a state or breakpoint is set.
+		// `.bl-pad` with no `--bl-pt` behind it is invalid at computed-value time, which would drop
+		// the host's padding to 0.
+		const hasBaseBox = Object.entries< any >( tree ).some( ( [ slot, byBp ] ) =>
+			isElementSlot( slot ) && Object.entries< any >( byBp ?? {} ).some( ( [ bp, v ] ) => !! v && ! slotKey( STATE_KEY[ slot ] ?? '', BP_KEY[ bp ] ?? '' ) ) );
+		if ( opts.legacyBaseMarker ? Object.keys( tree ).some( isElementSlot ) : hasBaseBox ) classes.push( `bl-${ rule.cls }` );
 		const keys = expandKeys( rule.kind );
 		const dash = rule.kind === 'inset' ? '-' : '';
 		for ( const [ slot, byBp ] of Object.entries< any >( tree ) ) {

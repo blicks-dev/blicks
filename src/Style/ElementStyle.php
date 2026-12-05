@@ -406,7 +406,7 @@ final class ElementStyle {
 			}
 
 			if ( 'single' === $rule['kind'] ) {
-				$hasValue = false;
+				$hasBase = false;
 				foreach ( $tree as $slot => $byBp ) {
 					if ( ! is_array( $byBp ) ) {
 						continue;
@@ -425,8 +425,10 @@ final class ElementStyle {
 						if ( '' === $css ) {
 							continue;
 						}
-						$hasValue = true;
 						$key = self::slot( $sk, self::BP_KEY[ $bp ] ?? '' );
+						if ( '' === $key ) {
+							$hasBase = true;
+						}
 						if ( '' !== $key ) {
 							$classSet[ 'bl-' . $rule['cls'] . '--' . $key ] = true;
 						}
@@ -434,19 +436,29 @@ final class ElementStyle {
 						$vars[ $rule['v'] . $suf ] = $css;
 					}
 				}
-				if ( $hasValue ) {
+				// The base marker only with a base value — mirror of vars.ts: `.bl-ta` with no var behind
+				// it applies its fallback at rest and undoes the theme when only a state or breakpoint
+				// is set; those slots carry their own markers.
+				if ( $hasBase ) {
 					$classSet[ 'bl-' . $rule['cls'] ] = true;
 				}
 				continue;
 			}
 
-			// Expanded box: sides / inset / corners. The class is present whenever the control has an
-			// element slot — NOT when every slot is a part (`.bl-pad` with no `--bl-pt` behind it would
-			// drop the host's padding to 0). Mirror of vars.ts.
-			foreach ( array_keys( $tree ) as $slot ) {
-				if ( Parts::isElementSlot( (string) $slot ) ) {
-					$classSet[ 'bl-' . $rule['cls'] ] = true;
-					break;
+			// Expanded box: sides / inset / corners. The class is present when the element slot has a
+			// base value — NOT when every slot is a part, nor when only a state or breakpoint is set
+			// (`.bl-pad` with no `--bl-pt` behind it would drop the host's padding to 0). Mirror of
+			// vars.ts.
+			foreach ( $tree as $slot => $byBp ) {
+				if ( ! Parts::isElementSlot( (string) $slot ) || ! is_array( $byBp ) ) {
+					continue;
+				}
+				foreach ( $byBp as $bp => $value ) {
+					// Truthy as in vars.ts (`!! v`): a bare `'0'` side value still counts.
+					if ( null !== $value && false !== $value && '' !== $value && [] !== $value && '' === self::slot( self::STATE_KEY[ $slot ] ?? '', self::BP_KEY[ $bp ] ?? '' ) ) {
+						$classSet[ 'bl-' . $rule['cls'] ] = true;
+						break 2;
+					}
 				}
 			}
 			$keys = 'corners' === $rule['kind'] ? self::CORNERS : self::SIDES;

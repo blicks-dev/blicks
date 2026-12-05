@@ -12,6 +12,27 @@ import { buildElementStyle } from '@/framework/css/vars';
 import { applyBlockIdentity } from '@/framework/identity';
 import { cleanAttributes } from '@/framework/sanitize';
 
+/**
+ * Markup saved by the 2.0 release candidates carries the engine's base marker (`bl-tx`, `bl-pad`…)
+ * for a value set only on hover or at a breakpoint; today's save leaves it out. WordPress does not
+ * reject that markup: its validation fix moves a class the save does not produce into `className`,
+ * before any deprecation is tried, so the stray class would be kept on every resave and keep
+ * restyling the block at rest. This returns the `className` without exactly those classes — the
+ * ones the legacy engine writes for these values and today's does not — or `null` when there is
+ * nothing to take out. Anything an author typed stays.
+ */
+export function withoutLegacyMarkers( attributes: any ): string | undefined | null {
+	if ( ! attributes?.className || ! attributes.blicks ) return null;
+	const opts = { uniqueId: attributes.uniqueId };
+	const now = new Set( buildElementStyle( attributes.blicks, opts ).classes );
+	const stale = new Set( buildElementStyle( attributes.blicks, { ...opts, legacyBaseMarker: true } ).classes.filter( ( cls ) => ! now.has( cls ) ) );
+	const all = String( attributes.className ).split( /\s+/ ).filter( Boolean );
+	const kept = all.filter( ( cls ) => ! stale.has( cls ) );
+	if ( kept.length === all.length ) return null;
+	return kept.length ? kept.join( ' ' ) : undefined;
+}
+
+
 /** Options for an editable `RichText` field, supplied by a block's `render`. */
 export interface RichTextOpts {
 	/** The attribute key that stores the HTML string. */
@@ -609,6 +630,8 @@ export function defineBlock( metadata: any, config: BlockConfig ): void {
 
 		edit( { attributes, setAttributes, clientId, context }: any ) {
 			useEffect( () => {
+				const className = withoutLegacyMarkers( attributes );
+				if ( className !== null ) setAttributes( { className } );
 				if ( ! attributes.uniqueId ) {
 					setAttributes( {
 						uniqueId: String( clientId ).replace( /-/g, '' ).slice( 0, 8 ),

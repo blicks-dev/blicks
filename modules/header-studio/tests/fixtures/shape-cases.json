@@ -80,7 +80,7 @@
 			},
 			"innerBlocks": []
 		},
-		"markup": "<!-- wp:blicks/header-area {\"uniqueId\":\"h0000006\",\"blicks\":{\"flexChild.order\":{\"default\":{\"mobile\":\"99\"}}},\"slot\":\"centre\"} -->\n<div class=\"bl-header-area bl-h0000006 bl-fco--mob bl-fco bl-header-area--centre\" style=\"--bl-fco-mob:99\"></div>\n<!-- /wp:blicks/header-area -->"
+		"markup": "<!-- wp:blicks/header-area {\"uniqueId\":\"h0000006\",\"blicks\":{\"flexChild.order\":{\"default\":{\"mobile\":\"99\"}}},\"slot\":\"centre\"} -->\n<div class=\"bl-header-area bl-h0000006 bl-fco--mob bl-header-area--centre\" style=\"--bl-fco-mob:99\"></div>\n<!-- /wp:blicks/header-area -->"
 	},
 	{
 		"title": "nav, named",

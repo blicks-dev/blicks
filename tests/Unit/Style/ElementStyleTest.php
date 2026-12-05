@@ -97,7 +97,8 @@ final class ElementStyleTest extends TestCase
         $r = $this->build([
             'spacing.padding' => ['hover' => ['base' => ['top' => '30px', 'right' => '0', 'bottom' => '30px', 'left' => '0']]],
         ]);
-        $this->assertContains('bl-pad', $r['classes']);
+        // No base value, so no base marker: `.bl-pad` would drop the padding to 0 at rest.
+        $this->assertNotContains('bl-pad', $r['classes']);
         $this->assertContains('bl-pad--hov', $r['classes']);
         $this->assertSame('30px', $r['vars']['--bl-pt-hov']);
     }
@@ -327,9 +328,11 @@ final class ElementStyleTest extends TestCase
             'gridChild.order' => ['default' => ['base' => '-1']],
         ]);
 
-        foreach (['bl-gcs', 'bl-gcs--tab', 'bl-grs', 'bl-gas', 'bl-gjs', 'bl-gjs--mob', 'bl-go'] as $class) {
+        foreach (['bl-gcs', 'bl-gcs--tab', 'bl-grs', 'bl-gas', 'bl-gjs--mob', 'bl-go'] as $class) {
             $this->assertContains($class, $r['classes']);
         }
+        // justifySelf is set on phones only: no base `bl-gjs` overriding desktop.
+        $this->assertNotContains('bl-gjs', $r['classes']);
         $this->assertSame('2', $r['vars']['--bl-gcs']);
         $this->assertSame('1', $r['vars']['--bl-gcs-tab']);
         $this->assertSame('3', $r['vars']['--bl-grs']);

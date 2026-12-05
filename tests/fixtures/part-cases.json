@@ -452,8 +452,7 @@
 			},
 			"uniqueId": "x1",
 			"classes": [
-				"bl-bg--gra",
-				"bl-bg"
+				"bl-bg--gra"
 			],
 			"vars": {
 				"--bl-bg-gra": "#f00"
@@ -470,8 +469,7 @@
 			},
 			"uniqueId": "x1",
 			"classes": [
-				"bl-op--rdm",
-				"bl-op"
+				"bl-op--rdm"
 			],
 			"vars": {
 				"--bl-op-rdm": "0"
