@@ -45,7 +45,10 @@
 				display: block;
 			}
 
-			img {
+			// Only a picture wrapped in a link or frame fills its wrapper. A bare `img` would match
+			// the width rule above at equal specificity and, coming later, undo it.
+			> a img,
+			> .bl-image__frame img {
 				width: 100%;
 			}
 		}
