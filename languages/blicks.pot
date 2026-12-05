@@ -9,16 +9,16 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-10T03:22:25+00:00\n"
+"POT-Creation-Date: 2026-12-05T05:03:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: blicks\n"
 
 #. Plugin Name of the plugin
 #. Author of the plugin
 #: blicks.php
-#: src/Providers/AdminServiceProvider.php:263
-#: src/Providers/AdminServiceProvider.php:264
+#: src/Providers/AdminServiceProvider.php:377
+#: src/Providers/AdminServiceProvider.php:378
 #: build/block-library.js:8
 #: build/editor.js:8
 msgid "Blicks"
@@ -64,33 +64,44 @@ msgid "Remove the user name and password from the address. Keys in addresses end
 msgstr ""
 
 #: src/Data/EndpointRegistry.php:201
-#: src/Data/EndpointSource.php:267
+#: src/Data/EndpointSource.php:318
 msgid "Private and local addresses are blocked, so the site can’t be used to reach its own network."
 msgstr ""
 
-#: src/Data/EndpointSource.php:58
+#: src/Data/EndpointSource.php:60
 msgid "Choose an endpoint in the Loop’s Data settings."
 msgstr ""
 
-#: src/Data/EndpointSource.php:63
-#: src/Data/EndpointSource.php:112
+#: src/Data/EndpointSource.php:65
+#: src/Data/EndpointSource.php:114
 msgid "This Loop’s endpoint was removed. Choose another in the Loop’s Data settings."
 msgstr ""
 
-#: src/Data/EndpointSource.php:228
+#: src/Data/EndpointSource.php:218
+msgid "The endpoint redirected too many times."
+msgstr ""
+
+#. translators: %s: why the address was refused.
+#: src/Data/EndpointSource.php:229
+#, php-format
+msgid "The endpoint redirected to an address that is not allowed. %s"
+msgstr ""
+
+#: src/Data/EndpointSource.php:243
 msgid "The endpoint could not be reached, or took longer than 8 seconds."
 msgstr ""
 
 #. translators: %d: HTTP status code, e.g. 404.
-#: src/Data/EndpointSource.php:236
+#: src/Data/EndpointSource.php:251
+#, php-format
 msgid "The endpoint answered with status %d."
 msgstr ""
 
-#: src/Data/EndpointSource.php:243
+#: src/Data/EndpointSource.php:258
 msgid "The endpoint’s answer is over 1 MB."
 msgstr ""
 
-#: src/Data/EndpointSource.php:248
+#: src/Data/EndpointSource.php:263
 msgid "The endpoint did not answer with valid JSON."
 msgstr ""
 
@@ -135,6 +146,7 @@ msgstr ""
 #: build/admin.js:7
 #: build/block-library.js:8
 #: build/editor.js:8
+#, php-format,js-format
 msgid "Page %1$d of %2$d"
 msgstr ""
 
@@ -142,6 +154,7 @@ msgstr ""
 #: src/Data/Pager.php:264
 #: build/block-library.js:8
 #: build/editor.js:8
+#, php-format,js-format
 msgid "Page %d"
 msgstr ""
 
@@ -469,6 +482,7 @@ msgstr ""
 
 #. translators: %s: palette name.
 #: src/DesignSystem/Store.php:129
+#, php-format
 msgid "%s, your values"
 msgstr ""
 
@@ -491,7 +505,8 @@ msgid "Spam"
 msgstr ""
 
 #: src/Forms/Entries.php:83
-#: src/Providers/AdminServiceProvider.php:67
+#: src/Providers/AdminServiceProvider.php:94
+#: build/admin.js:1
 #: build/admin.js:7
 msgid "Entries"
 msgstr ""
@@ -574,6 +589,7 @@ msgstr ""
 
 #. translators: %d: number of fields with an error (2 or more)
 #: src/Forms/FormRenderer.php:147
+#, php-format
 msgid "%d fields need a fix"
 msgstr ""
 
@@ -599,6 +615,7 @@ msgstr ""
 
 #. translators: 1: "Privacy Policy" link, 2: "Terms of Service" link
 #: src/Forms/FormRenderer.php:222
+#, php-format
 msgid "This site is protected by reCAPTCHA. Google’s %1$s and %2$s apply."
 msgstr ""
 
@@ -608,6 +625,7 @@ msgstr ""
 
 #. translators: %s: comma-separated email addresses
 #: src/Forms/Mailer.php:68
+#, php-format
 msgid "Emailed to %s"
 msgstr ""
 
@@ -617,6 +635,7 @@ msgstr ""
 
 #. translators: %s: where the form lives, e.g. "Contact"
 #: src/Forms/Mailer.php:111
+#, php-format
 msgid "New entry: %s"
 msgstr ""
 
@@ -626,6 +645,7 @@ msgstr ""
 
 #. translators: %s: link to the page the form was sent from
 #: src/Forms/Mailer.php:177
+#, php-format
 msgid "Sent from %s"
 msgstr ""
 
@@ -722,6 +742,7 @@ msgstr ""
 #: src/Forms/Schema.php:268
 #: build/block-library.js:8
 #: build/editor.js:8
+#, php-format,js-format
 msgid "Fill in %s."
 msgstr ""
 
@@ -802,6 +823,7 @@ msgstr ""
 
 #. translators: %s: comma-separated list of missing build paths.
 #: src/Http/Controllers/DiagnosticsController.php:72
+#, php-format
 msgid "Missing: %s. Run the plugin build."
 msgstr ""
 
@@ -816,6 +838,7 @@ msgstr ""
 
 #. translators: 1: registered block count, 2: built block count.
 #: src/Http/Controllers/DiagnosticsController.php:98
+#, php-format
 msgid "%1$d of %2$d built blocks are registered."
 msgstr ""
 
@@ -856,6 +879,7 @@ msgstr ""
 #. translators: 1: running WordPress version, 2: minimum required version.
 #: src/Http/Controllers/DiagnosticsController.php:163
 #: src/Http/Controllers/DiagnosticsController.php:181
+#, php-format
 msgid "Running %1$s (minimum %2$s)."
 msgstr ""
 
@@ -906,43 +930,47 @@ msgstr ""
 
 #. translators: %s: an AI client's name, e.g. "Claude Code".
 #: src/Mcp/Access.php:149
+#, php-format
 msgid "Blicks MCP · %s"
 msgstr ""
 
-#: src/Mcp/Access.php:177
+#: src/Mcp/Access.php:181
 msgid "Give it a name of up to 100 characters."
 msgstr ""
 
-#: src/Mcp/Access.php:212
+#: src/Mcp/Access.php:222
 msgid "No such agent."
 msgstr ""
 
 #. translators: 1: minimum required PHP version, 2: PHP version currently running.
-#: src/Plugin.php:184
+#: src/Plugin.php:186
+#, php-format
 msgid "Blicks requires PHP %1$s or higher. You are running PHP %2$s."
 msgstr ""
 
 #. translators: 1: minimum required WordPress version, 2: WordPress version currently running.
-#: src/Plugin.php:198
+#: src/Plugin.php:200
+#, php-format
 msgid "Blicks requires WordPress %1$s or higher. You are running WordPress %2$s."
 msgstr ""
 
 #. translators: %s: name of the required plugin.
-#: src/Plugin.php:216
+#: src/Plugin.php:218
+#, php-format
 msgid "Blicks requires %s to be installed and active."
 msgstr ""
 
-#: src/Providers/AdminServiceProvider.php:47
+#: src/Providers/AdminServiceProvider.php:66
 #: build/admin.js:1
 msgid "Overview"
 msgstr ""
 
-#: src/Providers/AdminServiceProvider.php:52
+#: src/Providers/AdminServiceProvider.php:73
 msgid "Design System"
 msgstr ""
 
-#: src/Providers/AdminServiceProvider.php:57
-#: src/Providers/AdminServiceProvider.php:302
+#: src/Providers/AdminServiceProvider.php:80
+#: src/Providers/AdminServiceProvider.php:533
 #: build/admin.js:1
 #: build/admin.js:4
 #: build/block-library.js:8
@@ -950,26 +978,27 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: src/Providers/AdminServiceProvider.php:62
+#: src/Providers/AdminServiceProvider.php:87
 #: build/admin.js:1
 #: build/admin.js:6
 msgid "MCP"
 msgstr ""
 
-#: src/Providers/AdminServiceProvider.php:216
+#: src/Providers/AdminServiceProvider.php:281
 msgid "Documentation"
 msgstr ""
 
-#: src/Providers/AdminServiceProvider.php:223
+#: src/Providers/AdminServiceProvider.php:288
 msgid "Report a bug"
 msgstr ""
 
-#: src/Providers/AdminServiceProvider.php:227
+#: src/Providers/AdminServiceProvider.php:292
 msgid "Request a feature"
 msgstr ""
 
 #. translators: %s: admin view name, e.g. "Design System".
-#: src/Providers/AdminServiceProvider.php:279
+#: src/Providers/AdminServiceProvider.php:404
+#, php-format
 msgid "Blicks — %s"
 msgstr ""
 
@@ -1120,6 +1149,7 @@ msgid "Jump to any page, section or token"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Jump to anything (%s)"
 msgstr ""
 
@@ -1133,24 +1163,28 @@ msgid "just now"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%d month ago"
 msgid_plural "%d months ago"
 msgstr[0] ""
@@ -1724,6 +1758,7 @@ msgid "Design system section"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%s token"
 msgstr ""
 
@@ -1764,6 +1799,7 @@ msgid "Theme tokens found"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%1$d colors and %2$d text styles read from your theme."
 msgstr ""
 
@@ -1776,6 +1812,7 @@ msgid "Design system made yours"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%d value changed from the theme."
 msgid_plural "%d values changed from the theme."
 msgstr[0] ""
@@ -1794,6 +1831,7 @@ msgid "Use a Blicks block"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%d page uses Blicks."
 msgid_plural "%d pages use Blicks."
 msgstr[0] ""
@@ -1812,6 +1850,7 @@ msgid "Setup complete. Blicks is ready to build with."
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Setup %1$d of %2$d done."
 msgstr ""
 
@@ -1824,6 +1863,7 @@ msgid "Getting started"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%1$d of %2$d done"
 msgstr ""
 
@@ -1889,12 +1929,14 @@ msgid "Body text reads like this. Headings and paragraphs in every Blicks block 
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%d level"
 msgid_plural "%d levels"
 msgstr[0] ""
 msgstr[1] ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%d step"
 msgid_plural "%d steps"
 msgstr[0] ""
@@ -1905,12 +1947,14 @@ msgid "Palette"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%d value changed from it"
 msgid_plural "%d values changed from it"
 msgstr[0] ""
 msgstr[1] ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%d unsaved in Design system"
 msgid_plural "%d unsaved in Design system"
 msgstr[0] ""
@@ -1937,6 +1981,7 @@ msgid "Health"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%1$d of %2$d checks passed"
 msgstr ""
 
@@ -1983,6 +2028,7 @@ msgid "Check again"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Last checked %s"
 msgstr ""
 
@@ -2023,6 +2069,7 @@ msgid "Everything is set up."
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "You’re %1$d of %2$d steps from building with Blicks."
 msgstr ""
 
@@ -2063,6 +2110,7 @@ msgid "Snappy"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "There’s already an animation called “%s”."
 msgstr ""
 
@@ -2075,6 +2123,7 @@ msgid "Each step needs a place between 0 and 100%."
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Blocks offer it as “%s” in their Motion settings."
 msgstr ""
 
@@ -2088,6 +2137,7 @@ msgid "Give it a name. Blocks offer it by that name."
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "“%s” saved"
 msgstr ""
 
@@ -2135,18 +2185,22 @@ msgid "At"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Step %d place, in percent"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Step %1$d property %2$d"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Step %1$d %2$s value"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Remove %1$s from step %2$d"
 msgstr ""
 
@@ -2155,6 +2209,7 @@ msgid "Add a property"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Remove step %d"
 msgstr ""
 
@@ -2208,6 +2263,7 @@ msgstr ""
 #: build/admin.js:1
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Play %s"
 msgstr ""
 
@@ -2216,10 +2272,12 @@ msgid "yours"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Delete %s"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Delete “%s”? Blocks that use it stop animating."
 msgstr ""
 
@@ -2232,6 +2290,7 @@ msgid "Keep"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "“%s” deleted"
 msgstr ""
 
@@ -2329,12 +2388,14 @@ msgid "Point at a token to see where it’s used"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%1$s is used in %2$d place here."
 msgid_plural "%1$s is used in %2$d places here."
 msgstr[0] ""
 msgstr[1] ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%s isn’t on this sample page."
 msgstr ""
 
@@ -2347,6 +2408,7 @@ msgid "Readable at any size (WCAG AAA)"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%s · Very clear"
 msgstr ""
 
@@ -2355,6 +2417,7 @@ msgid "Readable as body text (WCAG AA)"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%s · Clear"
 msgstr ""
 
@@ -2363,6 +2426,7 @@ msgid "Fine for large headings only (WCAG AA large)"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%s · Large text only"
 msgstr ""
 
@@ -2371,6 +2435,7 @@ msgid "Too faint to read reliably"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%s · Hard to read"
 msgstr ""
 
@@ -2379,6 +2444,7 @@ msgid "Buy"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Try %s"
 msgstr ""
 
@@ -2387,6 +2453,7 @@ msgid "Try"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Pick %s"
 msgstr ""
 
@@ -2407,20 +2474,24 @@ msgid "Blocks ask for this one by name, so its value can’t change"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%s · fixed"
 msgstr ""
 
 #: build/admin.js:1
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%s value"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Follows %s"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Edit the parts of %s"
 msgstr ""
 
@@ -2440,10 +2511,12 @@ msgstr ""
 #: build/block-library.js:8
 #: build/editor.js:8
 #: build/studio.js:3
+#, js-format
 msgid "Remove %s"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Reset %s to the theme value"
 msgstr ""
 
@@ -2535,18 +2608,22 @@ msgid "Color stops"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Pick stop %d color"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Stop %d color"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Stop %d position"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Remove stop %d"
 msgstr ""
 
@@ -2555,6 +2632,7 @@ msgid "Add a color stop"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%s added. Save to keep it."
 msgstr ""
 
@@ -2640,6 +2718,7 @@ msgid "Fonts"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%s family"
 msgstr ""
 
@@ -2725,10 +2804,13 @@ msgid "lowercase"
 msgstr ""
 
 #: build/admin.js:1
+#: build/block-library.js:8
+#: build/editor.js:8
 msgid "Title Case"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Reset %s to the theme"
 msgstr ""
 
@@ -2759,14 +2841,17 @@ msgid "Phone"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "up to %dpx"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%dpx and up"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "This window is %1$dpx wide, so you’re on %2$s."
 msgstr ""
 
@@ -2783,6 +2868,7 @@ msgid "Phone layout starts at or below this width"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%s width in pixels"
 msgstr ""
 
@@ -2791,6 +2877,7 @@ msgid "Back to default"
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "Reset %s to the default"
 msgstr ""
 
@@ -2811,6 +2898,7 @@ msgid "Listed top to bottom, the way they stack."
 msgstr ""
 
 #: build/admin.js:1
+#, js-format
 msgid "%s shares a number with another layer, so which one wins depends on page order."
 msgstr ""
 
@@ -2835,6 +2923,7 @@ msgid "Changed in"
 msgstr ""
 
 #: build/admin.js:2
+#, js-format
 msgid "Blicks · %d unsaved"
 msgstr ""
 
@@ -2864,6 +2953,7 @@ msgid "Open Settings"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Results for “%s”"
 msgstr ""
 
@@ -2872,6 +2962,7 @@ msgid "Edit right here, or open the section for context."
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "No token matches “%s”. Try what it’s for, like “button” or “card”."
 msgstr ""
 
@@ -2920,10 +3011,12 @@ msgid "Palette:"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Showing %s. Choose it to keep it."
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "There’s already a %1$s token called “%2$s”."
 msgstr ""
 
@@ -2948,10 +3041,12 @@ msgid "Name, like brand 2"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "New %s token name"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "New %s token value"
 msgstr ""
 
@@ -2964,10 +3059,12 @@ msgid "Add"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Add a %s token"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "%s is your design language. Every page uses it now."
 msgstr ""
 
@@ -2996,6 +3093,7 @@ msgid "Oak chair"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "%s in use."
 msgstr ""
 
@@ -3025,6 +3123,7 @@ msgid "Palette in use"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "%d value of your own"
 msgid_plural "%d values of your own"
 msgstr[0] ""
@@ -3041,6 +3140,7 @@ msgid "Rename"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "“%s” saved as a kit."
 msgstr ""
 
@@ -3053,6 +3153,7 @@ msgid "Save kit"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "A kit keeps saved values. Save your %d change first to include it."
 msgid_plural "A kit keeps saved values. Save your %d changes first to include them."
 msgstr[0] ""
@@ -3067,6 +3168,7 @@ msgid "Save what you have now as a kit"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Use %1$s? Your %2$d unsaved change will be replaced."
 msgid_plural "Use %1$s? Your %2$d unsaved changes will be replaced."
 msgstr[0] ""
@@ -3077,6 +3179,7 @@ msgid "Keep editing"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Delete %s? What your site looks like now stays as it is."
 msgstr ""
 
@@ -3086,6 +3189,7 @@ msgid "Keep it"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "%s deleted"
 msgstr ""
 
@@ -3102,6 +3206,7 @@ msgid "edited"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "More for %s"
 msgstr ""
 
@@ -3122,6 +3227,7 @@ msgid "Palette name"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "A palette keeps saved colors. Save your %d change first to include it."
 msgid_plural "A palette keeps saved colors. Save your %d changes first to include them."
 msgstr[0] ""
@@ -3132,6 +3238,7 @@ msgid "Keeps every color you’ve saved."
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "“%s” saved. Find it with your palettes."
 msgstr ""
 
@@ -3144,6 +3251,7 @@ msgid "Keeps every color you’ve saved"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Use %1$s? Your %2$d unsaved change to colors will be replaced."
 msgid_plural "Use %1$s? Your %2$d unsaved changes to colors will be replaced."
 msgstr[0] ""
@@ -3154,6 +3262,7 @@ msgid "Use palette"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Delete %s?"
 msgstr ""
 
@@ -3166,6 +3275,7 @@ msgid "Delete palette"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Reset %s to how Blicks ships it? The values you saved into it are removed."
 msgstr ""
 
@@ -3178,6 +3288,7 @@ msgid "Reset palette"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "%d unsaved"
 msgid_plural "%d unsaved"
 msgstr[0] ""
@@ -3185,6 +3296,7 @@ msgstr[1] ""
 
 #: build/admin.js:4
 #: build/admin.js:7
+#, js-format
 msgid "%d change discarded"
 msgid_plural "%d changes discarded"
 msgstr[0] ""
@@ -3219,18 +3331,22 @@ msgid "Once a day"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Fetched %s"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Stale · last fetched %s; a fresh copy is fetched on the next visit"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Failed %1$s: %2$s"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Failed %s"
 msgstr ""
 
@@ -3239,16 +3355,19 @@ msgid "Not fetched yet"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Remove “%s”? No posts use it."
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Remove “%1$s”? Used on %2$d page. Its Loops go empty until an author picks another."
 msgid_plural "Remove “%1$s”? Used on %2$d pages. Their Loops go empty until an author picks another."
 msgstr[0] ""
 msgstr[1] ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Remove “%s”? Loops that use it go empty until an author picks another."
 msgstr ""
 
@@ -3261,14 +3380,17 @@ msgid "The endpoint did not answer."
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "%d bytes"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "%s KB"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Answered in %1$d ms with %2$s of JSON. Loops using it now show this answer."
 msgstr ""
 
@@ -3277,14 +3399,17 @@ msgid "Could not load the data sources."
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "%s saved"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "%s added. Test it to fetch its first answer."
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "%s removed"
 msgstr ""
 
@@ -3423,6 +3548,7 @@ msgid "Optional spam checks a Form can use. Off until a Form picks one; the prov
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Clear the %s keys"
 msgstr ""
 
@@ -3478,6 +3604,7 @@ msgid "Back to saved"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Undo %s"
 msgstr ""
 
@@ -3591,12 +3718,14 @@ msgid "Your design tokens and type styles"
 msgstr ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Saved themes (%d of your own)"
 msgid_plural "Saved themes (%d of your own)"
 msgstr[0] ""
 msgstr[1] ""
 
 #: build/admin.js:4
+#, js-format
 msgid "Custom animations (%d)"
 msgid_plural "Custom animations (%d)"
 msgstr[0] ""
@@ -3699,10 +3828,12 @@ msgid "Most clients read an mcpServers block like this one. Check your client’
 msgstr ""
 
 #: build/admin.js:6
+#, js-format
 msgid "Connect to my WordPress site’s Blicks MCP server. Add an MCP server named \"%1$s\" to your configuration. It runs: npx -y %2$s, with these environment variables: WP_API_URL=%3$s, WP_API_USERNAME=%4$s, WP_API_PASSWORD=%5$s. Leave %5$s exactly as written — I will replace it with the password myself. Do not ask me for the password in this chat. When you have added it, tell me which file and line to edit."
 msgstr ""
 
 #: build/admin.js:6
+#, js-format
 msgid "Use the %s MCP server to read the Blicks design system, then tell me how many color tokens it has."
 msgstr ""
 
@@ -3711,6 +3842,7 @@ msgid "Copy was blocked here. Select the text and copy it."
 msgstr ""
 
 #: build/admin.js:6
+#, js-format
 msgid "%s copied"
 msgstr ""
 
@@ -3731,6 +3863,7 @@ msgid "Name saved"
 msgstr ""
 
 #: build/admin.js:6
+#, js-format
 msgid "%s can no longer connect"
 msgstr ""
 
@@ -3759,6 +3892,7 @@ msgid "Acts as you"
 msgstr ""
 
 #: build/admin.js:6
+#, js-format
 msgid "Agents sign in with your account, %s, so they can do what you can do and nothing more."
 msgstr ""
 
@@ -3787,6 +3921,7 @@ msgid "Nothing outside WordPress can reach Blicks through MCP."
 msgstr ""
 
 #: build/admin.js:6
+#, js-format
 msgid "%d agent connected"
 msgid_plural "%d agents connected"
 msgstr[0] ""
@@ -3849,6 +3984,7 @@ msgid "Set it up by hand"
 msgstr ""
 
 #: build/admin.js:6
+#, js-format
 msgid "Creates an application password named “Blicks MCP · %s” for your account."
 msgstr ""
 
@@ -3873,6 +4009,7 @@ msgid "Copy password"
 msgstr ""
 
 #: build/admin.js:6
+#, js-format
 msgid "Paste this into %1$s. It adds the server with %2$s where the password goes and tells you which file to open; replace it there with the password above."
 msgstr ""
 
@@ -3905,6 +4042,7 @@ msgid "Check the connection"
 msgstr ""
 
 #: build/admin.js:6
+#, js-format
 msgid "Run this prompt in %s, then check. WordPress notes the first time the new password signs in."
 msgstr ""
 
@@ -3921,6 +4059,7 @@ msgid "Check connection"
 msgstr ""
 
 #: build/admin.js:6
+#, js-format
 msgid "Connected. %s can reach the Blicks MCP server."
 msgstr ""
 
@@ -3945,6 +4084,7 @@ msgid "Each has its own password"
 msgstr ""
 
 #: build/admin.js:6
+#, js-format
 msgid "%1$s · created %2$s · last used %3$s"
 msgstr ""
 
@@ -3957,10 +4097,12 @@ msgid "Revoke"
 msgstr ""
 
 #: build/admin.js:6
+#, js-format
 msgid "New name for %s"
 msgstr ""
 
 #: build/admin.js:6
+#, js-format
 msgid "Revoke “%s”? It loses access right away. Connect it again to give it a new password."
 msgstr ""
 
@@ -3969,10 +4111,12 @@ msgid "No agents yet. Connect one above."
 msgstr ""
 
 #: build/admin.js:7
+#, js-format
 msgid "Re: %s"
 msgstr ""
 
 #: build/admin.js:7
+#, js-format
 msgid "Mark %s"
 msgstr ""
 
@@ -4001,6 +4145,7 @@ msgid "Reply by email"
 msgstr ""
 
 #: build/admin.js:7
+#, js-format
 msgid "Not %s"
 msgstr ""
 
@@ -4019,12 +4164,14 @@ msgid "That entry is no longer here."
 msgstr ""
 
 #: build/admin.js:7
+#, js-format
 msgid "%d entry deleted"
 msgid_plural "%d entries deleted"
 msgstr[0] ""
 msgstr[1] ""
 
 #: build/admin.js:7
+#, js-format
 msgid "%d new"
 msgid_plural "%d new"
 msgstr[0] ""
@@ -4035,6 +4182,7 @@ msgid "Export CSV"
 msgstr ""
 
 #: build/admin.js:7
+#, js-format
 msgid "All forms · %d"
 msgstr ""
 
@@ -4054,12 +4202,14 @@ msgstr ""
 
 #: build/admin.js:7
 #: build/studio.js:1
+#, js-format
 msgid "%d selected"
 msgid_plural "%d selected"
 msgstr[0] ""
 msgstr[1] ""
 
 #: build/admin.js:7
+#, js-format
 msgid "Delete %d entry for good?"
 msgid_plural "Delete %d entries for good?"
 msgstr[0] ""
@@ -4098,6 +4248,7 @@ msgid "Says"
 msgstr ""
 
 #: build/admin.js:7
+#, js-format
 msgid "Select the entry from %s"
 msgstr ""
 
@@ -4106,6 +4257,7 @@ msgid "Entry pages"
 msgstr ""
 
 #: build/admin.js:7
+#, js-format
 msgid "The plugin that provides “%s” did not finish loading this screen. Reload the page, and if it keeps happening check that plugin is up to date."
 msgstr ""
 
@@ -4118,6 +4270,7 @@ msgid "Could not load saved palettes."
 msgstr ""
 
 #: build/admin.js:7
+#, js-format
 msgid "Saved, except values that are not valid CSS and were not kept: %s"
 msgstr ""
 
@@ -4233,6 +4386,7 @@ msgstr ""
 #: build/block-library.js:8
 #: build/editor.js:1
 #: build/editor.js:8
+#, js-format
 msgid "No properties match “%s”."
 msgstr ""
 
@@ -4912,7 +5066,7 @@ msgstr ""
 msgid ""
 "Loop repeats the blocks inside it, the card, once for every item in a list: pasted JSON, a data endpoint an administrator added, or a WordPress query. Design the card once; the Loop draws one per item, in a grid, a bento or a list.\n"
 "\n"
-"In the editor the first card is the live one you edit, and the others preview the next items. A Heading, Text, Image, Button or Box badge inside the card can show a field of each item: choose it under **Data › comes from**, and format it under **Format**.\n"
+"In the editor the first card is the live one you edit, and the others preview the next items. A Heading, Text, Image, Button or Box badge inside the card can show a field of each item: choose it under **Data › comes from**, format it under **Format** (case, shorten, number, currency, date, join a list), and wrap it in **Text before** and **Text after**.\n"
 "\n"
 "Values from JSON and endpoints are always shown as text, never as markup, and links must be `http`, `https` or a path on your site."
 msgstr ""
@@ -5785,11 +5939,13 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Uninstall \"%s\"? Pages still using it will fall back to the system font."
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Removed \"%s\"."
 msgstr ""
 
@@ -5800,6 +5956,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Installed \"%s\"."
 msgstr ""
 
@@ -5845,6 +6002,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%d face(s)"
 msgstr ""
 
@@ -5875,6 +6033,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%d styles"
 msgstr ""
 
@@ -6078,6 +6237,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Style: %s"
 msgstr ""
 
@@ -6433,6 +6593,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%1$d×%2$d"
 msgstr ""
 
@@ -6443,6 +6604,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%1$d by %2$d"
 msgstr ""
 
@@ -6485,6 +6647,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Columns do not apply to a %s container — its children lay themselves out."
 msgstr ""
 
@@ -6627,6 +6790,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%s renders once anything is set on it; leave content empty for a shape."
 msgstr ""
 
@@ -6677,11 +6841,13 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Editing %s — only changed properties override the base."
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Nothing overridden for %s yet. Change any property in another facet while this state is active and it lands here."
 msgstr ""
 
@@ -6941,6 +7107,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Editing %s — cascades down"
 msgstr ""
 
@@ -6976,6 +7143,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "+%d more"
 msgstr ""
 
@@ -7139,6 +7307,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%d style value is not used"
 msgid_plural "%d style values are not used"
 msgstr[0] ""
@@ -7722,6 +7891,7 @@ msgstr ""
 #: build/block-library.js:10
 #: build/editor.js:8
 #: build/editor.js:10
+#, js-format
 msgid "%1$d of %2$d"
 msgstr ""
 
@@ -7825,6 +7995,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%1$d more: %2$s"
 msgid_plural "%1$d more: %2$s"
 msgstr[0] ""
@@ -7832,11 +8003,13 @@ msgstr[1] ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%1$d settings in %2$d sections"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%1$s takes %2$d"
 msgstr ""
 
@@ -7907,16 +8080,19 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "From Quick, %s"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Does nothing until %s is set"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%s overrides this"
 msgstr ""
 
@@ -8101,6 +8277,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Add a setting (%d more)"
 msgstr ""
 
@@ -8111,696 +8288,191 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Short text"
+msgid "Interactions"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "One line"
+msgid "Follows the pointer"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Long text"
+msgid "Leans"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "A message"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/block-library.js:10
-#: build/editor.js:8
-#: build/editor.js:10
-msgid "Email"
+msgid "Move the block"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Checked as an address"
+msgid "Off: only its decorations and inner blocks can use the pointer position"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Any country format"
+msgid "Replays an animation when pressed"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Number"
+msgid "Turns on and off when clicked"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Min, max, step"
+msgid "What turns"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Date"
+msgid "Itself"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "The browser’s picker"
+msgid "Its card"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Time"
+msgid "A click"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Hours and minutes"
+msgid "One of a pair: give the other option the opposite."
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Slider"
+msgid "Opens its card, e.g. to show a menu. Escape or a click outside closes it."
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "A value on a scale"
+msgid "Its On look is the On state, styled like hover."
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Dropdown"
+msgid "Switches"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "One from a list"
+msgid "Turns on"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Choices"
+msgid "Turns off"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "One or several"
+msgid "Stays on"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Consent"
+msgid "A mode, like Night or Yearly: Escape and clicks elsewhere leave it on"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "A box to tick"
+msgid "Zoom"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/block-library.js:10
 #: build/editor.js:8
 #: build/editor.js:10
-msgid "Hidden"
+msgid "Entrance"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Page, source, campaign"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/block-library.js:10
-#: build/editor.js:8
-#: build/editor.js:10
-msgid "Fields"
+msgid "Effect"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "More fields in Blicks Pro"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/block-library.js:10
-#: build/editor.js:8
-#: build/editor.js:10
-msgid "Full"
+msgid "Plays as it scrolls into view."
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "2/3"
+msgid "Hover and click"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "1/3"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/block-library.js:10
-#: build/editor.js:8
-#: build/editor.js:10
-msgid "Box"
+msgid "Nothing changes on hover or click yet — pick a look under Style › States."
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "A generic styled wrapper for cards, panels, and manual layouts."
+msgid "Speed"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "box"
+msgid "Instant"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "card"
+msgid "Slow"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "panel"
+msgid "Feel"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-#: build/studio.js:2
-#: build/studio.js:3
-msgid "Section"
+msgid "Gentle"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "A full-bleed page band with section and content sizing controls."
+msgid "Springy"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "section"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "band"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "wrapper"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Loop"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Repeat a card for every item in a list: pasted JSON, a data endpoint or a WordPress query."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "query"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "repeater"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "json"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "api"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "bento"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Heading"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "A theme-native h1-h6 heading with quick level and alignment controls."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "title"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "headline"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "typography"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "A clean paragraph block for editable body copy that inherits your theme."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "paragraph"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "copy"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "body"
+msgid "Still"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/block-library.js:10
 #: build/editor.js:8
 #: build/editor.js:10
-msgid "List"
+msgid "Then"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "A bulleted, numbered or icon list you type into: Enter adds an item, Tab indents it."
+msgid "When motion is reduced"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "bullets"
+msgid "It stops and keeps its normal look."
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "numbered"
+msgid "It is hidden for people who reduce motion."
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "checklist"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "ul"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "ol"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "List item"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "One item of a List. It can hold an inner list."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-#: build/studio.js:2
-msgid "Steps"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Numbered steps across or down: a stepper, a how-it-works row or a timeline, with a current step."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "stepper"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "process"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "timeline"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "how it works"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/block-library.js:10
-#: build/editor.js:8
-#: build/editor.js:10
-msgid "Step"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "One step of a Steps block. It holds a heading, text and any other blocks."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "A row or column of Button blocks with shared alignment, spacing, and wrapping."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "cta"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "actions"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "group"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/block-library.js:10
-#: build/editor.js:8
-#: build/editor.js:10
-msgid "Button"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "A polished action block with variants, sizes, links, and optional inline icons."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "link"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "action"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "A responsive figure block with aspect ratio, object fit, caption, and link controls."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "media"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "photo"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "figure"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/block-library.js:10
-#: build/editor.js:8
-#: build/editor.js:10
-msgid "Icon"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "A curated inline SVG icon with size, stroke, label, color, and spacing controls."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "svg"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "symbol"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "visual"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/block-library.js:10
-#: build/editor.js:8
-#: build/editor.js:10
-msgid "Dialog"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "A native dialog — modal, drawer, bottom sheet or full screen — opened by a Button or a link to it."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "modal"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "popup"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "drawer"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "lightbox"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "A contact or sign-up form built from Field blocks, with entries, email and spam protection."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "contact"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "newsletter"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "subscribe"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "enquiry"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/block-library.js:10
-#: build/editor.js:8
-#: build/editor.js:10
-msgid "Field"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "One question in a Form — its label, control and help as blocks: short or long text, email, phone, number, date, dropdown, choices, consent or hidden."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "input"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "email"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "checkbox"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "dropdown"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/block-library.js:10
-#: build/editor.js:8
-#: build/editor.js:10
-msgid "Input"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "The control of a Field: the box, list or choices a visitor fills in, styled on its own."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "control"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "text box"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "field"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Menu link"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "A link for menus and link columns: a label with an optional line of description, an icon and a badge."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "menu"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "navigation"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "mega menu"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/block-library.js:10
-#: build/editor.js:8
-#: build/editor.js:10
-#: build/studio.js:3
-msgid "Blank"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Add item"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Add block"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Selection style"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Text fill"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Clear selection style"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Select words in the text to fill them with a color, gradient, or image — and to highlight them."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Color & gradient"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Inline code"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Clear icon"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Search icons…"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "No icons match"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Edit link"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/block-library.js:10
-#: build/editor.js:8
-#: build/editor.js:10
-msgid "Link"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Link to"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/block-library.js:10
-#: build/editor.js:8
-#: build/editor.js:10
-msgid "Open in a new tab"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Remove link"
+msgid "It stops and rests at this size and fade."
 msgstr ""
 
 #: build/block-library.js:8
@@ -8816,6 +8488,14 @@ msgstr ""
 #: build/block-library.js:8
 #: build/editor.js:8
 msgid "Shine"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/block-library.js:10
+#: build/editor.js:8
+#: build/editor.js:10
+#: build/studio.js:3
+msgid "Blank"
 msgstr ""
 
 #: build/block-library.js:8
@@ -9027,11 +8707,6 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Effect"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
 msgid "Exact value"
 msgstr ""
 
@@ -9092,11 +8767,13 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Uses the theme shadow “%s”. Add a layer to draw your own."
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Layer %d"
 msgstr ""
 
@@ -9119,16 +8796,19 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%d values"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%d not shown above"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%d value the choices above can’t show"
 msgid_plural "%d values the choices above can’t show"
 msgstr[0] ""
@@ -9141,6 +8821,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "All settings · %d"
 msgstr ""
 
@@ -9216,6 +8897,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Remove (%s)"
 msgstr ""
 
@@ -9963,186 +9645,912 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Interactions"
+msgid "Short text"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Follows the pointer"
+msgid "One line"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Leans"
+msgid "Long text"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Move the block"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Off: only its decorations and inner blocks can use the pointer position"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Replays an animation when pressed"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Turns on and off when clicked"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "What turns"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Itself"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Its card"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "A click"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "One of a pair: give the other option the opposite."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Opens its card, e.g. to show a menu. Escape or a click outside closes it."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Its On look is the On state, styled like hover."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Switches"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Turns on"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Turns off"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Stays on"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "A mode, like Night or Yearly: Escape and clicks elsewhere leave it on"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Zoom"
+msgid "A message"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/block-library.js:10
 #: build/editor.js:8
 #: build/editor.js:10
-msgid "Entrance"
+msgid "Email"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Plays as it scrolls into view."
+msgid "Checked as an address"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Hover and click"
+msgid "Any country format"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Nothing changes on hover or click yet — pick a look under Style › States."
+msgid "Number"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Speed"
+msgid "Min, max, step"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Instant"
+msgid "Date"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Slow"
+msgid "The browser’s picker"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Feel"
+msgid "Time"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Gentle"
+msgid "Hours and minutes"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Springy"
+msgid "Slider"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "Still"
+msgid "A value on a scale"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Dropdown"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "One from a list"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Choices"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "One or several"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Consent"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "A box to tick"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/block-library.js:10
 #: build/editor.js:8
 #: build/editor.js:10
-msgid "Then"
+msgid "Hidden"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "When motion is reduced"
+msgid "Page, source, campaign"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/block-library.js:10
+#: build/editor.js:8
+#: build/editor.js:10
+msgid "Fields"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "It stops and keeps its normal look."
+msgid "More fields in Blicks Pro"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/block-library.js:10
+#: build/editor.js:8
+#: build/editor.js:10
+msgid "Full"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "It is hidden for people who reduce motion."
+msgid "2/3"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "It stops and rests at this size and fade."
+msgid "1/3"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/block-library.js:10
+#: build/editor.js:8
+#: build/editor.js:10
+msgid "Box"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "A generic styled wrapper for cards, panels, and manual layouts."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "box"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "card"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "panel"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+#: build/studio.js:2
+#: build/studio.js:3
+msgid "Section"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "A full-bleed page band with section and content sizing controls."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "section"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "band"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "wrapper"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Loop"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Repeat a card for every item in a list: pasted JSON, a data endpoint or a WordPress query."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "query"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "repeater"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "json"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "api"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "bento"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Heading"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "A theme-native h1-h6 heading with quick level and alignment controls."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "title"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "headline"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "typography"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "A clean paragraph block for editable body copy that inherits your theme."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "paragraph"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "copy"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "body"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/block-library.js:10
+#: build/editor.js:8
+#: build/editor.js:10
+msgid "List"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "A bulleted, numbered or icon list you type into: Enter adds an item, Tab indents it."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "bullets"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "numbered"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "checklist"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "ul"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "ol"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "List item"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "One item of a List. It can hold an inner list."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+#: build/studio.js:2
+msgid "Steps"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Numbered steps across or down: a stepper, a how-it-works row or a timeline, with a current step."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "stepper"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "process"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "timeline"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "how it works"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/block-library.js:10
+#: build/editor.js:8
+#: build/editor.js:10
+msgid "Step"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "One step of a Steps block. It holds a heading, text and any other blocks."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "A row or column of Button blocks with shared alignment, spacing, and wrapping."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "cta"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "actions"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "group"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/block-library.js:10
+#: build/editor.js:8
+#: build/editor.js:10
+msgid "Button"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "A polished action block with variants, sizes, links, and optional inline icons."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "link"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "action"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "A responsive figure block with aspect ratio, object fit, caption, and link controls."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "media"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "photo"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "figure"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/block-library.js:10
+#: build/editor.js:8
+#: build/editor.js:10
+msgid "Icon"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "A curated inline SVG icon with size, stroke, label, color, and spacing controls."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "svg"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "symbol"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "visual"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/block-library.js:10
+#: build/editor.js:8
+#: build/editor.js:10
+msgid "Dialog"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "A native dialog — modal, drawer, bottom sheet or full screen — opened by a Button or a link to it."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "modal"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "popup"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "drawer"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "lightbox"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "A contact or sign-up form built from Field blocks, with entries, email and spam protection."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "contact"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "newsletter"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "subscribe"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "enquiry"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/block-library.js:10
+#: build/editor.js:8
+#: build/editor.js:10
+msgid "Field"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "One question in a Form — its label, control and help as blocks: short or long text, email, phone, number, date, dropdown, choices, consent or hidden."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "input"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "email"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "checkbox"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "dropdown"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/block-library.js:10
+#: build/editor.js:8
+#: build/editor.js:10
+msgid "Input"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "The control of a Field: the box, list or choices a visitor fills in, styled on its own."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "control"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "text box"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "field"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Menu link"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "A link for menus and link columns: a label with an optional line of description, an icon and a badge."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "menu"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "navigation"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "mega menu"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Add item"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Add block"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Selection style"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Text fill"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Clear selection style"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Select words in the text to fill them with a color, gradient, or image — and to highlight them."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Color & gradient"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Inline code"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Clear icon"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Search icons…"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "No icons match"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Edit link"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/block-library.js:10
+#: build/editor.js:8
+#: build/editor.js:10
+msgid "Link"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Link to"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/block-library.js:10
+#: build/editor.js:8
+#: build/editor.js:10
+msgid "Open in a new tab"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Remove link"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "As it is"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Shorten"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Currency"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Join a list"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Typed text"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+#, js-format
+msgid "%s (not in this data)"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Thousands"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Decimal mark"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/block-library.js:10
+#: build/editor.js:8
+#: build/editor.js:10
+msgid "Data"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+#, js-format
+msgid "From %s"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+#: build/studio.js:2
+msgid "Typed"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+#, js-format
+msgid "%s comes from"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Format"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "UPPER"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "lower"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Characters"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Cut"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "At a word"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Exactly"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Decimals"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Short (1.2K, 3.4M)"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Currency from"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Typed below"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "If none"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "A symbol ($) or a three-letter code (USD)."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Show as"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Date style"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+#, js-format
+msgid "Site's format (%s)"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Custom…"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Pattern"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "d j: day · D l: weekday · S: 1st · m n M F: month · y Y: year · \\x: a letter as is"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Between items"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Text before"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "From "
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Text after"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid " / person"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "If empty"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "If the field is empty"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "Show…"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+#, js-format
+msgid "Item %1$d has no value here, so it shows: %2$s"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "nothing"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+#, js-format
+msgid "Item %1$d of %2$d shows: %3$s"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
+msgid "This block is inside a Loop: it can show a field from each item instead of typed text."
 msgstr ""
 
 #: build/block-library.js:8
@@ -10701,6 +11109,11 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+msgid "Badge text"
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
 msgid "Arrange what’s inside"
 msgstr ""
 
@@ -10743,6 +11156,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "At least %s"
 msgstr ""
 
@@ -10758,6 +11172,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Saved as %s. Helps search engines and screen readers; doesn’t change the look."
 msgstr ""
 
@@ -10773,6 +11188,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%s band"
 msgstr ""
 
@@ -11049,144 +11465,12 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
-msgid "As it is"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Shorten"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Currency"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Add text before"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Add text after"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Join a list"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Characters"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Decimals"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Symbol"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Text before"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Text after"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Between items"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Typed text"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "%s (not in this data)"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/block-library.js:10
-#: build/editor.js:8
-#: build/editor.js:10
-msgid "Data"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "From %s"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-#: build/studio.js:2
-msgid "Typed"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "%s comes from"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Format"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Date style"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "If the field is empty"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "If the field is empty, show…"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Item %1$d has no value here, so it shows: %2$s"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "nothing"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "Item %1$d of %2$d shows: %3$s"
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
-msgid "This block is inside a Loop: it can show a field from each item instead of typed text."
-msgstr ""
-
-#: build/block-library.js:8
-#: build/editor.js:8
 msgid "The page already has an H1. Use H2 for a section."
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Jumps from H%1$d to H%2$d. Screen readers expect H%3$d here."
 msgstr ""
 
@@ -11219,6 +11503,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Level %d"
 msgstr ""
 
@@ -11229,6 +11514,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Read out as level %1$d, drawn like %2$s."
 msgstr ""
 
@@ -11256,6 +11542,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Link to it with #%s."
 msgstr ""
 
@@ -11281,6 +11568,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Saved as %s. Screen readers use the levels to outline the page."
 msgstr ""
 
@@ -11406,6 +11694,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Set to %s"
 msgstr ""
 
@@ -11528,6 +11817,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Saved as %s."
 msgstr ""
 
@@ -11583,6 +11873,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Saved as %s. Screen readers say how many items it holds; the name comes first."
 msgstr ""
 
@@ -11716,6 +12007,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Step %1$d of %2$d"
 msgstr ""
 
@@ -11741,6 +12033,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Done · Step %1$d of %2$d · Upcoming"
 msgstr ""
 
@@ -11776,6 +12069,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Saved as <ol>. Screen readers count the steps and hear step %d as the current one."
 msgstr ""
 
@@ -11811,6 +12105,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Current: step %d"
 msgstr ""
 
@@ -11826,6 +12121,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "On step %d"
 msgstr ""
 
@@ -11986,6 +12282,7 @@ msgstr ""
 #: build/block-library.js:10
 #: build/editor.js:8
 #: build/editor.js:10
+#, js-format
 msgid "%s (not on this page)"
 msgstr ""
 
@@ -12217,6 +12514,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%d across"
 msgstr ""
 
@@ -12252,6 +12550,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%s across"
 msgstr ""
 
@@ -12624,6 +12923,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%1$s, %2$s"
 msgstr ""
 
@@ -12736,6 +13036,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Card changed. %d block shows an item field."
 msgid_plural "Card changed. %d blocks show item fields."
 msgstr[0] ""
@@ -12791,6 +13092,11 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+msgid "This Loop repeats over a list of the item above. Put it inside another Loop’s card."
+msgstr ""
+
+#: build/block-library.js:8
+#: build/editor.js:8
 msgid "Loading the items…"
 msgstr ""
 
@@ -12801,6 +13107,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Showing the last good answer. The latest refresh failed: %s"
 msgstr ""
 
@@ -12811,6 +13118,7 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Card: %s"
 msgstr ""
 
@@ -12821,11 +13129,13 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%s alt text"
 msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "%s link"
 msgstr ""
 
@@ -13084,7 +13394,24 @@ msgstr ""
 
 #: build/block-library.js:8
 #: build/editor.js:8
+#, js-format
 msgid "Not valid JSON near line %1$d, column %2$d."
+msgstr ""
+
+#: build/block-library.js:10
+#: build/editor.js:10
+msgid "Repeats over one of the card item’s lists: a trip’s itinerary, a product’s variants. Its blocks show that list’s fields."
+msgstr ""
+
+#: build/block-library.js:10
+#: build/editor.js:10
+msgid "This Loop is not inside another Loop’s card, so it has no list to repeat over."
+msgstr ""
+
+#: build/block-library.js:10
+#: build/editor.js:10
+#, js-format
+msgid "This Loop reads from %s, which a plugin adds. That plugin is not active, so the Loop shows nothing."
 msgstr ""
 
 #: build/block-library.js:10
@@ -13099,6 +13426,12 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+msgid "A list of the item above"
+msgstr ""
+
+#: build/block-library.js:10
+#: build/editor.js:10
+#, js-format
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] ""
@@ -13171,6 +13504,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Fetched %s."
 msgstr ""
 
@@ -13251,6 +13585,11 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+msgid "a list of the card’s item"
+msgstr ""
+
+#: build/block-library.js:10
+#: build/editor.js:10
 msgid "path in the JSON"
 msgstr ""
 
@@ -13266,6 +13605,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "%1$d of %2$d items match."
 msgstr ""
 
@@ -13296,6 +13636,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "%d per page"
 msgstr ""
 
@@ -13312,6 +13653,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Previewing item %1$d of %2$d"
 msgstr ""
 
@@ -13357,11 +13699,13 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "%1$s · %2$s"
 msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "%d page"
 msgid_plural "%d pages"
 msgstr[0] ""
@@ -13369,6 +13713,7 @@ msgstr[1] ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Pages follow the archive: %d per page, from Settings → Reading, at its own /page/2/ addresses."
 msgstr ""
 
@@ -13389,6 +13734,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "%1$d pages of %2$d items. Each page has its own address, so it can be shared and Back works."
 msgstr ""
 
@@ -13439,6 +13785,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Tile %1$d, %2$s by %3$s"
 msgstr ""
 
@@ -13449,11 +13796,13 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Remove tile %d"
 msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Tile %d wide"
 msgstr ""
 
@@ -13464,6 +13813,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Tile %d tall"
 msgstr ""
 
@@ -13479,11 +13829,13 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Off: items after tile %d are 1 × 1"
 msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "%d tile in the pattern"
 msgid_plural "%d tiles in the pattern"
 msgstr[0] ""
@@ -13491,11 +13843,13 @@ msgstr[1] ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Columns on %s"
 msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "%1$d on desktop, %2$d on tablet, %3$d on phone. Switch the preview device to set each."
 msgstr ""
 
@@ -13516,6 +13870,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "%d rule"
 msgid_plural "%d rules"
 msgstr[0] ""
@@ -13523,11 +13878,13 @@ msgstr[1] ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Rule %d"
 msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "%1$d of %2$d items"
 msgstr ""
 
@@ -13643,6 +14000,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "%s column"
 msgid_plural "%s columns"
 msgstr[0] ""
@@ -13650,6 +14008,12 @@ msgstr[1] ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+msgid "List above"
+msgstr ""
+
+#: build/block-library.js:10
+#: build/editor.js:10
+#, js-format
 msgid "%1$s · %2$s · %3$d item"
 msgid_plural "%1$s · %2$s · %3$d items"
 msgstr[0] ""
@@ -13717,6 +14081,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "A Button set to Open dialog opens it, and so does any link to %s."
 msgstr ""
 
@@ -13832,6 +14197,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "opened by %d button here"
 msgid_plural "opened by %d buttons here"
 msgstr[0] ""
@@ -13999,6 +14365,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "%s (not active)"
 msgstr ""
 
@@ -14109,6 +14476,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Option %d"
 msgstr ""
 
@@ -14125,6 +14493,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Note for option %d"
 msgstr ""
 
@@ -14155,6 +14524,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "This field’s type, %s, comes from a plugin that is not active. It is not shown on the page."
 msgstr ""
 
@@ -14440,6 +14810,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Two fields share the name %s. Entries keep only the first."
 msgid_plural "Fields share the names %s. Entries keep only the first of each."
 msgstr[0] ""
@@ -14447,6 +14818,7 @@ msgstr[1] ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "%d field has no name, so its answer is not saved."
 msgid_plural "%d fields have no name, so their answers are not saved."
 msgstr[0] ""
@@ -14464,11 +14836,13 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Page #%d"
 msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Page #%d (not published)"
 msgstr ""
 
@@ -14689,6 +15063,7 @@ msgstr ""
 
 #: build/block-library.js:10
 #: build/editor.js:10
+#, js-format
 msgid "Form · %s"
 msgstr ""
 
@@ -14753,14 +15128,17 @@ msgid "Add a description…"
 msgstr ""
 
 #: build/editor.js:10
+#, js-format
 msgid "%d blocks"
 msgstr ""
 
 #: build/editor.js:10
+#, js-format
 msgid "%d%% CSS has controls"
 msgstr ""
 
 #: build/editor.js:10
+#, js-format
 msgid "%d auto-applied"
 msgstr ""
 
@@ -14785,6 +15163,7 @@ msgid "Analyze"
 msgstr ""
 
 #: build/editor.js:10
+#, js-format
 msgid "Insert %d blocks"
 msgstr ""
 
@@ -14809,6 +15188,7 @@ msgid "Expand all"
 msgstr ""
 
 #: build/studio.js:1
+#, js-format
 msgid "%1$d values on %2$d blocks"
 msgstr ""
 
@@ -14869,6 +15249,7 @@ msgid "Paste styles"
 msgstr ""
 
 #: build/studio.js:1
+#, js-format
 msgid "%d more"
 msgstr ""
 
@@ -14881,6 +15262,7 @@ msgid "Click to select · drag empty space or scroll to move around · ⌘ or Ct
 msgstr ""
 
 #: build/studio.js:2
+#, js-format
 msgid "Saved “%s” to this site."
 msgstr ""
 
@@ -14917,6 +15299,7 @@ msgid "Leave the Studio"
 msgstr ""
 
 #: build/studio.js:2
+#, js-format
 msgid "%1$d edit to %2$s. Closing discards it — nothing has been written yet."
 msgid_plural "%1$d edits to %2$s. Closing discards them — nothing has been written yet."
 msgstr[0] ""
@@ -15065,6 +15448,7 @@ msgid "View in"
 msgstr ""
 
 #: build/studio.js:2
+#, js-format
 msgid "%s (site)"
 msgstr ""
 
@@ -15135,10 +15519,12 @@ msgid "All tokens"
 msgstr ""
 
 #: build/studio.js:2
+#, js-format
 msgid "%d fixed"
 msgstr ""
 
 #: build/studio.js:2
+#, js-format
 msgid "%s could not be shown."
 msgstr ""
 
@@ -15209,6 +15595,7 @@ msgid "Not connected yet."
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "“%1$s” could not be opened: %2$s"
 msgstr ""
 
@@ -15217,6 +15604,7 @@ msgid "There is nothing in that pattern."
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "“%1$s” could not be mounted: %2$s"
 msgstr ""
 
@@ -15257,10 +15645,12 @@ msgid "View patterns in a design language"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "Viewing in %1$s. Your site uses %2$s, so a pattern you add takes that look."
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "Back to %s"
 msgstr ""
 
@@ -15269,10 +15659,12 @@ msgid "Every page changes. Switch?"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "Use %s"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "Use %s on the site…"
 msgstr ""
 
@@ -15281,6 +15673,7 @@ msgid "Search patterns"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "%d patterns"
 msgstr ""
 
@@ -15289,6 +15682,7 @@ msgid "Paste JSON"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "%1$d · %2$s"
 msgstr ""
 
@@ -15309,6 +15703,7 @@ msgid "Start a blank canvas"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "Nothing matches “%s”"
 msgstr ""
 
@@ -15365,6 +15760,7 @@ msgid "on its own"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "%d block inside"
 msgid_plural "%d blocks inside"
 msgstr[0] ""
@@ -15395,6 +15791,7 @@ msgid "After the selection"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "Lands under %s."
 msgstr ""
 
@@ -15411,6 +15808,7 @@ msgid "Replace the selection"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "%s and its children are removed."
 msgstr ""
 
@@ -15423,6 +15821,7 @@ msgid "The post is empty."
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "This needs a %s. Insert will wrap it in one."
 msgstr ""
 
@@ -15435,6 +15834,7 @@ msgid "Part of Blicks Pro"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "Can’t reach the marketplace. Showing what was fetched on %s."
 msgstr ""
 
@@ -15563,6 +15963,7 @@ msgid "Edit keyframes"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "Used on %d block here"
 msgid_plural "Used on %d blocks here"
 msgstr[0] ""
@@ -15581,6 +15982,7 @@ msgid "New to this site"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "Yours moves differently — theirs is kept as %s"
 msgstr ""
 
@@ -15589,6 +15991,7 @@ msgid "Use mine"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "%d animation is not saved yet. It joins the site’s library when you Insert or Save as pattern."
 msgid_plural "%d animations are not saved yet. They join the site’s library when you Insert or Save as pattern."
 msgstr[0] ""
@@ -15623,6 +16026,7 @@ msgid "In this site’s library"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "used on %d block here"
 msgid_plural "used on %d blocks here"
 msgstr[0] ""
@@ -15641,6 +16045,7 @@ msgid "Remove this keyframe"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "Keyframe at %d%%"
 msgstr ""
 
@@ -15661,6 +16066,7 @@ msgid "Discard changes"
 msgstr ""
 
 #: build/studio.js:3
+#, js-format
 msgid "Used on %d page"
 msgid_plural "Used on %d pages"
 msgstr[0] ""
