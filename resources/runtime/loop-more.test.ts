@@ -114,6 +114,21 @@ describe( 'Load more', async () => {
 		expect( link.isConnected ).toBe( false );
 	} );
 
+	it( 'refuses a javascript: link: no fetch, no navigation', async () => {
+		document.body.innerHTML = loop( 1, 3, 2 );
+		const link = document.querySelector< HTMLAnchorElement >( '[data-bl-loop-more]' )!;
+		link.href = 'javascript:globalThis.__pwned = true';
+		const fetcher = vi.fn() as unknown as typeof fetch;
+		const assign = vi.fn();
+		const original = window.location;
+		Object.defineProperty( window, 'location', { configurable: true, value: { ...original, assign } } );
+
+		expect( await load( link, fetcher ) ).toBe( false );
+		expect( fetcher ).not.toHaveBeenCalled();
+		expect( assign ).not.toHaveBeenCalled();
+		Object.defineProperty( window, 'location', { configurable: true, value: original } );
+	} );
+
 	it( 'wires each link once, as a button', () => {
 		document.body.innerHTML = loop( 1, 3, 2 );
 		start();
