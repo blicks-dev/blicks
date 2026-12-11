@@ -3,6 +3,7 @@
  * Which blocks the Blicks engine works on.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -25,6 +26,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * So the question is now what a block DECLARES. `supports.blicks` is already the manifest the
  * editor filters its inspector from, which makes it the honest gate on the PHP side too.
+ *
+ * @since 2.0.0
  */
 final class BlockSupport {
 
@@ -40,6 +43,8 @@ final class BlockSupport {
 
 	/**
 	 * Does this block use the Blicks engine?
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param string              $name Block name, e.g. `blicks/box` or `acme/hero`.
 	 * @param \WP_Block_Type|null $type Already in hand? Pass it and skip the registry lookup.
@@ -76,6 +81,8 @@ final class BlockSupport {
 	 * Truthy rather than strictly `true`: a block declares it as an object of controls and states,
 	 * `{ "blicks": { "controls": [ … ] } }`, which is what the editor reads. `false` is the way to
 	 * opt out explicitly.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function declares( \WP_Block_Type $type ): bool {
 		$supports = $type->supports;
@@ -87,7 +94,11 @@ final class BlockSupport {
 		return false !== $supports['blicks'] && null !== $supports['blicks'];
 	}
 
-	/** Test seam. Block types can be registered and unregistered within one test run. */
+	/**
+	 * Test seam. Block types can be registered and unregistered within one test run.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function flush(): void {
 		self::$cache = [];
 	}

@@ -18,6 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Booted once from `blicks.php`, then read from anywhere. One plugin, three statics: there is no
  * registry and no backtrace walking, because this class ships inside the only plugin that uses it.
+ *
+ * @since 1.0.0
  */
 final class Plugin {
 
@@ -44,7 +46,11 @@ final class Plugin {
 		register_uninstall_hook( self::$file, $callback );
 	}
 
-	/** Absolute filesystem path to a file inside the plugin. */
+	/**
+	 * Absolute filesystem path to a file inside the plugin.
+	 *
+	 * @since 1.0.0
+	 */
 	public static function path( string $relative = '' ): string {
 		return self::$path . ltrim( $relative, '/' );
 	}

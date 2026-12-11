@@ -74,6 +74,10 @@ final class Plugin {
 		add_action( 'plugins_loaded', [ self::class, 'init' ] );
 	}
 
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Registers the MCP, Studio, Data, Behaviour, Dialog, Form and Kses providers.
+	 */
 	public static function init(): void {
 		// WordPress.org auto-loads translations for hosted plugins since 4.6 — a manual
 		// load_plugin_textdomain() call is unnecessary and actively discouraged there.
@@ -102,6 +106,10 @@ final class Plugin {
 		DevModules::load();
 	}
 
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 No longer purges the legacy design-system override option.
+	 */
 	public static function activate(): void {
 		SettingModel::install();
 		flush_rewrite_rules();
@@ -135,6 +143,9 @@ final class Plugin {
 	 * Destructive, so it is opt-in: nothing is removed unless the site has explicitly enabled
 	 * "Remove all data on uninstall" in Blicks → Settings. A user who deletes the plugin to
 	 * troubleshoot, or who reinstalls later, keeps their design tokens by default.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Also drops the `KitModel` table and deletes all form entries.
 	 */
 	public static function uninstall(): void {
 		if ( ! AdminSettings::deleteDataOnUninstallEnabled() ) {

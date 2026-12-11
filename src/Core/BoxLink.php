@@ -3,6 +3,7 @@
  * The accessible name of a linked Box's overlay link.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -19,6 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * names it at render time from what the card says: its first heading, or failing that its text.
  * The saved markup is untouched, so posts already saved need no migration, and a label the
  * author set always wins.
+ *
+ * @since 2.0.0
  */
 final class BoxLink {
 
@@ -28,7 +31,11 @@ final class BoxLink {
 	/** The overlay is the wrapper's first child, so a nested card's own overlay is never this one. */
 	private const OVERLAY = '/^(\s*<[a-z][a-z0-9]*\b[^>]*>\s*)<a class="bl-box__link"([^>]*)>(\s*<\/a>)/i';
 
-	/** The Box's rendered HTML, with its overlay link named when the author left the label empty. */
+	/**
+	 * The Box's rendered HTML, with its overlay link named when the author left the label empty.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function withName( string $html ): string {
 		if ( ! preg_match( self::OVERLAY, $html, $m, PREG_OFFSET_CAPTURE ) ) {
 			return $html;
@@ -52,7 +59,11 @@ final class BoxLink {
 		return $m[1][0] . $link . $m[3][0] . substr( $html, strlen( $m[0][0] ) );
 	}
 
-	/** The card's first heading, else all its text, as plain words. */
+	/**
+	 * The card's first heading, else all its text, as plain words.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function nameFrom( string $content ): string {
 		$source = preg_match( '/<h[1-6]\b[^>]*>(.*?)<\/h[1-6]>/is', $content, $h ) ? $h[1] : $content;
 		// Tags become spaces first, so words in neighbouring elements do not run together.

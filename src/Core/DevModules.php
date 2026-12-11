@@ -3,6 +3,7 @@
  * Loads the Pro modules a development install names.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -28,11 +29,15 @@ use Blicks\Core\Plugin as BasePlugin;
  * to find: `scripts/bundle.js` refuses to package one and checks the zip it wrote. A module's own
  * `module.php` registers its autoloader and its provider, exactly as Pro's plugin file will after
  * the move.
+ *
+ * @since 2.0.0
  */
 final class DevModules {
 
 	/**
 	 * The module names in a `BLICKS_DEV_MODULES` value, invalid ones dropped.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<string>
 	 */
@@ -49,7 +54,11 @@ final class DevModules {
 		return array_values( array_unique( $names ) );
 	}
 
-	/** Load each named module that is present. */
+	/**
+	 * Load each named module that is present.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function load(): void {
 		if ( ! defined( 'BLICKS_DEV_MODULES' ) ) {
 			return;
