@@ -3,6 +3,7 @@
  * Card rules: what changes for the items that match.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -24,6 +25,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * the page, so each list below is also the list of classes the runtime stylesheet defines.
  *
  * Mirrored by the editor and held to `tests/fixtures/loop-cases.json`.
+ *
+ * @since 2.0.0
  */
 final class Rules {
 
@@ -43,10 +46,15 @@ final class Rules {
 	public const MAX_RULES = 12;
 	public const MAX_ACTIONS = 6;
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
 	/**
 	 * Everything the rules change for one item.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<array<string, mixed>> $rules
 	 * @param array<string, mixed>       $item
@@ -100,6 +108,8 @@ final class Rules {
 	/**
 	 * Whether a rule's condition holds.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $rule
 	 * @param array<string, mixed> $item
 	 */
@@ -128,6 +138,8 @@ final class Rules {
 	/**
 	 * The bento pattern's tile for a slot: the pattern in order, repeating, or 1 × 1 past its end
 	 * when it does not repeat.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<string> $tiles `"2x2"`-style sizes.
 	 * @return array{0: int, 1: int}

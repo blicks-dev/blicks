@@ -3,6 +3,7 @@
  * The front-end behaviour registry.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -29,6 +30,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *     add_filter( 'blicks_behaviours', fn ( $b ) => $b + [
  *         'countdown' => [ 'src' => plugins_url( 'build/countdown.js', __FILE__ ), 'version' => '1.0.0' ],
  *     ] );
+ *
+ * @since 2.0.0
  */
 final class Behaviours {
 
@@ -40,6 +43,8 @@ final class Behaviours {
 
 	/**
 	 * Every behaviour, by name: the plugin's own from `build/behaviours`, then the filter's.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, array{src: string, version: string, deps: list<string>}>
 	 */
@@ -66,6 +71,8 @@ final class Behaviours {
 		 * The front-end behaviours, by name. Each is a script module built on the Interactivity
 		 * API, whose store is the `blicks/<name>` namespace.
 		 *
+		 * @since 2.0.0
+		 *
 		 * @param array<string, array{src: string, version?: string, deps?: list<string>}> $behaviours
 		 */
 		$filtered = apply_filters( 'blicks_behaviours', $builtins );
@@ -90,24 +97,40 @@ final class Behaviours {
 		return $clean;
 	}
 
-	/** Forget what was read: for tests, and after the filter changes. */
+	/**
+	 * Forget what was read: for tests, and after the filter changes.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function reset(): void {
 		self::$all = null;
 	}
 
-	/** `@blicks/dialog` for `dialog`. */
+	/**
+	 * `@blicks/dialog` for `dialog`.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function moduleId( string $name ): string {
 		return '@blicks/' . $name;
 	}
 
-	/** Register every behaviour as a script module. */
+	/**
+	 * Register every behaviour as a script module.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function register(): void {
 		foreach ( self::all() as $name => $spec ) {
 			wp_register_script_module( self::moduleId( $name ), $spec['src'], $spec['deps'], '' !== $spec['version'] ? $spec['version'] : false );
 		}
 	}
 
-	/** Load one behaviour on this page. False when there is no such behaviour. */
+	/**
+	 * Load one behaviour on this page. False when there is no such behaviour.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function enqueue( string $name ): bool {
 		if ( ! isset( self::all()[ $name ] ) ) {
 			return false;
@@ -123,6 +146,8 @@ final class Behaviours {
 	 * `data-wp-interactive="blicks/<name>"`, and every directive that calls one from inside another
 	 * region by namespace, `data-wp-on--pointerenter="blicks/<name>::actions.enter"`.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<string>
 	 */
 	public static function used( string $html ): array {
@@ -136,7 +161,11 @@ final class Behaviours {
 		return array_values( array_intersect( array_unique( [ ...$regions[2], ...$calls[2] ] ), array_keys( self::all() ) ) );
 	}
 
-	/** Enqueue the behaviours a rendered block uses. */
+	/**
+	 * Enqueue the behaviours a rendered block uses.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function collect( string $html ): void {
 		foreach ( self::used( $html ) as $name ) {
 			self::enqueue( $name );

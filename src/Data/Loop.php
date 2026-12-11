@@ -3,6 +3,7 @@
  * A Loop's items, from whichever source it reads.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -18,12 +19,17 @@ use WP_Error;
 /**
  * The one way to get a Loop's items: the block's render and the editor's preview both come here,
  * so the editor shows exactly what the page will.
+ *
+ * @since 2.0.0
  */
 final class Loop {
 
 	/** The built-in sources. `item` is a list of the item above, for a Loop inside another Loop's card. */
 	public const SOURCES = [ 'json', 'endpoint', 'query', ItemSource::ID ];
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
 	/**
@@ -34,6 +40,8 @@ final class Loop {
 	 * for, `pages` how many there are, `found` how many items there are on every page together
 	 * (the "of M" a visitor reads) and `from` how many come before the first one returned. An
 	 * unpaged Loop returns page 1 of 1, with `found` the items that match.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $attrs   The Loop block's attributes.
 	 * @param int                  $current The post the Loop is on, for "leave out the current page".

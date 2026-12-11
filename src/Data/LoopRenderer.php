@@ -3,6 +3,7 @@
  * Renders a Loop block on the page.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -31,6 +32,8 @@ use WP_Block_Type_Registry;
  *
  * Every layout value is narrowed here to a fixed set or a clamped number before it reaches a style
  * attribute; nothing from the data is ever part of the wrapper or the list markup.
+ *
+ * @since 2.0.0
  */
 final class LoopRenderer {
 
@@ -54,9 +57,14 @@ final class LoopRenderer {
 	/** Block context: how many Loops this one sits inside. */
 	public const DEPTH_CONTEXT = 'blicks/loopDepth';
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $attributes
 	 */
 	public static function render( array $attributes, WP_Block $block ): string {
@@ -120,6 +128,8 @@ final class LoopRenderer {
 
 	/**
 	 * The list of items.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed>       $attributes
 	 * @param list<array<string, mixed>> $items
@@ -188,6 +198,8 @@ final class LoopRenderer {
 	/**
 	 * The Loop's dialog, once, without its blocks: a card fills it with its own item's on open.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $dialog  The parsed `blicks/dialog` child.
 	 * @param array<string, mixed> $context
 	 * @return array{0: string, 1: string} The rendered dialog and its id ('' when it has none).
@@ -205,6 +217,8 @@ final class LoopRenderer {
 
 	/**
 	 * One item's dialog blocks, with that item's values written in as a card's are.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $dialog
 	 * @param array<string, mixed> $item
@@ -225,6 +239,8 @@ final class LoopRenderer {
 	/**
 	 * What `?item=` and `data-bl-key` name an item by: its `slug`, else its `id`, else its place in the Loop.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $item
 	 */
 	private static function itemKey( array $item, int $position ): string {
@@ -241,6 +257,8 @@ final class LoopRenderer {
 
 	/**
 	 * The attribute → `bindable` spec map for a block type, from its block.json.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */
@@ -267,6 +285,8 @@ final class LoopRenderer {
 	 * The rule classes an item's dialog takes from its card: badge and heading, not the card's own
 	 * style. The dialog behaviour puts them on the blocks it copies in.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array{badge: string, heading: string} $fx
 	 */
 	private static function dialogRules( array $fx ): string {
@@ -280,7 +300,11 @@ final class LoopRenderer {
 		return [] === $classes ? '' : ' data-rules="' . esc_attr( implode( ' ', $classes ) ) . '"';
 	}
 
-	/** @param array{span: array{0: int, 1: int}, card: string, badge: string, heading: string} $fx */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array{span: array{0: int, 1: int}, card: string, badge: string, heading: string} $fx
+	 */
 	private static function itemAttributes( array $fx ): string {
 		$classes = [ 'bl-loop__item' ];
 		foreach ( [ 'card', 'badge', 'heading' ] as $kind ) {
@@ -297,6 +321,8 @@ final class LoopRenderer {
 
 	/**
 	 * What shows when there are no items: the Empty area's blocks, the message, or nothing.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed>       $attributes
 	 * @param list<array<string, mixed>> $empty
@@ -321,6 +347,8 @@ final class LoopRenderer {
 	 * One card of the Accordion layout as an item: `<details>`, sharing the Loop's group name when
 	 * one at a time, the very first opened when asked, its words noted for the FAQ data.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $attributes
 	 */
 	private static function fold( string $card, array $attributes, bool $first ): string {
@@ -331,6 +359,8 @@ final class LoopRenderer {
 	}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed>  $attributes
 	 * @param array<string, string> $extra Attributes a paged Loop adds: its id and `data-bl-loop`.
 	 */
@@ -373,16 +403,27 @@ final class LoopRenderer {
 		return get_block_wrapper_attributes( $extra + $args );
 	}
 
-	/** @param array<string, mixed> $attributes */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array<string, mixed> $attributes
+	 */
 	private static function anchor( array $attributes ): string {
 		return trim( is_string( $attributes['anchor'] ?? null ) ? $attributes['anchor'] : '' );
 	}
 
-	/** @param array<string, mixed> $attributes */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array<string, mixed> $attributes
+	 */
 	private static function layout( array $attributes ): string {
 		return is_string( $attributes['layout'] ?? null ) && in_array( $attributes['layout'], self::LAYOUTS, true ) ? $attributes['layout'] : 'grid';
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function cols( mixed $value, int $default ): int {
 		$n = (int) $value;
 
@@ -393,13 +434,19 @@ final class LoopRenderer {
 	 * The context the card's blocks render with: what the Loop received (postId, postType), so a
 	 * core block inside a card behaves as it would outside.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, mixed>
 	 */
 	private static function context( WP_Block $block ): array {
 		return is_array( $block->context ) ? $block->context : [];
 	}
 
-	/** How many Loops this one sits inside: 0 for a Loop on the page itself. */
+	/**
+	 * How many Loops this one sits inside: 0 for a Loop on the page itself.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function depth( WP_Block $block ): int {
 		return max( 0, (int) ( $block->context[ self::DEPTH_CONTEXT ] ?? 0 ) );
 	}

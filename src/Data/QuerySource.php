@@ -3,6 +3,7 @@
  * Reads a Loop's items from a WordPress query.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -24,6 +25,8 @@ use WP_Query;
  * mapped from an allow-list: a key the block did not offer is dropped, never passed through, so
  * post content cannot smuggle arbitrary `WP_Query` arguments (`post_status => any`, `meta_query`
  * over private fields) into a page.
+ *
+ * @since 2.0.0
  */
 final class QuerySource {
 
@@ -43,10 +46,15 @@ final class QuerySource {
 
 	private const DEFAULT_LIMIT = 12;
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
 	/**
 	 * The items for a Loop's query.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $query  The Loop's `query` attribute.
 	 * @param int                  $current The post being shown, left out when `excludeCurrent`.
@@ -64,6 +72,8 @@ final class QuerySource {
 	 * The items and, when `$count` is set, how many posts match in all (for page links). A paged
 	 * Loop asks for one page (or pages 1 to N for Load more) through `$limit` and `$offset`, and
 	 * may take up to {@see Pager::MAX_STACK} posts at once.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $query
 	 * @return array{items: list<array<string, mixed>>, found: int}
@@ -94,6 +104,8 @@ final class QuerySource {
 	 * A Loop that uses the page's own query, paged as the archive is: WordPress has already run
 	 * page `$first`. For Load more's pages 1 to N the same query runs again from the first post,
 	 * N pages long; everything else about it (type, terms, search, filters) is the archive's.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{items: list<array<string, mixed>>, found: int, perPage: int, pages: int}
 	 */
@@ -128,11 +140,16 @@ final class QuerySource {
 		];
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function main(): ?WP_Query {
 		return isset( $GLOBALS['wp_query'] ) && $GLOBALS['wp_query'] instanceof WP_Query ? $GLOBALS['wp_query'] : null;
 	}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param mixed $posts A query's `posts`: null when that query never ran (the main query in a
 	 *                     REST request that renders content), so an inheriting Loop has no items.
 	 * @return list<array<string, mixed>>
@@ -151,6 +168,8 @@ final class QuerySource {
 	/**
 	 * The `WP_Query` arguments for a Loop's query, or null when the post type is not one a visitor
 	 * can see.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $query
 	 * @param int                  $cap   The most posts asked for: {@see ItemPipeline::MAX_ITEMS}, or more for Load more's pages 1 to N.
@@ -218,6 +237,8 @@ final class QuerySource {
 	 * Term filters on taxonomies that belong to the post type and are public. Each value is a term
 	 * slug, or a list of them.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $taxonomy
 	 * @return list<array<string, mixed>>
 	 */
@@ -247,6 +268,8 @@ final class QuerySource {
 
 	/**
 	 * One custom-field filter, on a key a visitor may see ({@see PostFields::publicMeta()}).
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $meta
 	 * @return array<string, mixed>|null
@@ -279,6 +302,8 @@ final class QuerySource {
 	 * `orderBy` → WordPress `orderby` and, for `meta:<key>`, the meta key. A key registered as a
 	 * number sorts as one, so 900 comes before 1200; any other key sorts as text.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array{0: string, 1: string}
 	 */
 	private static function orderBy( string $orderBy, string $type ): array {
@@ -295,7 +320,11 @@ final class QuerySource {
 		return [ in_array( $orderBy, self::ORDER_BY, true ) ? $orderBy : 'date', '' ];
 	}
 
-	/** A post a visitor may see: published, no password, readable by the current visitor. */
+	/**
+	 * A post a visitor may see: published, no password, readable by the current visitor.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function visible( WP_Post $post ): bool {
 		return 'publish' === $post->post_status && '' === $post->post_password && is_post_publicly_viewable( $post );
 	}

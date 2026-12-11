@@ -4,6 +4,7 @@
  * markup on the page.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -28,6 +29,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *    and printed inline at the end of the Accordion or Loop that holds them, so whatever removes
  *    that block (or an ancestor: block visibility, a membership filter) removes its data too
  *    ({@see self::collect()}, {@see self::faqData()}).
+ *
+ * @since 2.0.0
  */
 final class Fold {
 
@@ -62,6 +65,8 @@ final class Fold {
 	/**
 	 * A stored fold, every key checked and defaulted.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array{kind: string, icon: string, side: string, gap: string, single: bool, first: bool, all: bool, faq: bool}
 	 */
 	public static function clean( mixed $value ): array {
@@ -82,6 +87,8 @@ final class Fold {
 	/**
 	 * The wrapper's classes, as `foldClasses()` saves them.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $fold A cleaned fold.
 	 * @return list<string>
 	 */
@@ -94,7 +101,11 @@ final class Fold {
 		return $classes;
 	}
 
-	/** The `<details name>` a group's items share: from the Accordion's or the Loop's unique id. */
+	/**
+	 * The `<details name>` a group's items share: from the Accordion's or the Loop's unique id.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function group( string $id ): string {
 		return 'bl-fold-' . sanitize_key( $id );
 	}
@@ -102,6 +113,8 @@ final class Fold {
 	/**
 	 * One rendered item (`<details class="bl-accordion-item">…`): its group name, when one at a
 	 * time, and its title and panel noted for the FAQ data.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $fold A cleaned fold.
 	 */
@@ -124,6 +137,8 @@ final class Fold {
 	/**
 	 * The rendered wrapper: its own group name when this id rendered before, the first item opened,
 	 * the Expand all button at its top, and its FAQ data at its end.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $fold A cleaned fold.
 	 */
@@ -175,6 +190,8 @@ final class Fold {
 	/**
 	 * The Expand all button. Hidden until the behaviour starts, since it does nothing without it.
 	 * Its words are the site's language, so they are written here rather than saved.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function button(): string {
 		return sprintf(
@@ -187,6 +204,8 @@ final class Fold {
 
 	/**
 	 * Notes an item's question (its `<summary>`'s words) and answer (the words after it).
+	 *
+	 * @since 2.0.0
 	 */
 	public static function collect( string $item, string $id = '' ): void {
 		$start = stripos( $item, '<summary' );
@@ -207,6 +226,8 @@ final class Fold {
 
 	/**
 	 * The FAQPage data a group gathered and has not printed yet, or null when it has none.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, mixed>|null
 	 */
@@ -233,7 +254,11 @@ final class Fold {
 		];
 	}
 
-	/** A group's FAQPage data as a script, once, then forgotten; empty when it has none. */
+	/**
+	 * A group's FAQPage data as a script, once, then forgotten; empty when it has none.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function faqScript( string $id ): string {
 		$data = self::faqData( $id );
 		unset( self::$faq[ $id ] );
@@ -241,13 +266,21 @@ final class Fold {
 		return null === $data ? '' : '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . '</script>';
 	}
 
-	/** Forgets the page's questions and render counts: for tests. */
+	/**
+	 * Forgets the page's questions and render counts: for tests.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function reset(): void {
 		self::$faq = [];
 		self::$renders = [];
 	}
 
-	/** The visible words of some markup, on one line. */
+	/**
+	 * The visible words of some markup, on one line.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function words( string $html ): string {
 		$text = html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 

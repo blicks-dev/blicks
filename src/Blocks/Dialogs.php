@@ -3,6 +3,7 @@
  * What a Dialog needs from the page it is rendered on.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -30,6 +31,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *  - on a dialog that does not block the page, `popover="manual"`, so the behaviour can show it in
  *    the top layer clear of any transformed ancestor, and `closedby="closerequest"`, so a click on
  *    the page it leaves usable does not close it.
+ *
+ * @since 2.0.0
  */
 final class Dialogs {
 
@@ -53,7 +56,11 @@ final class Dialogs {
 	/** @var array<string, true> Dialog ids a Button or link on this page opens. */
 	private static array $named = [];
 
-	/** Forget the page: for tests, and for anything that renders more than one page per request. */
+	/**
+	 * Forget the page: for tests, and for anything that renders more than one page per request.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function reset(): void {
 		self::$rendered = [];
 		self::$named = [];
@@ -61,6 +68,8 @@ final class Dialogs {
 
 	/**
 	 * A rendered Dialog block: name it, aim its Close buttons at it, and note that it is here.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function dialog( string $html ): string {
 		$p = new WP_HTML_Tag_Processor( $html );
@@ -127,6 +136,8 @@ final class Dialogs {
 	/**
 	 * Any rendered block: note the dialogs it opens. True when it opens one, so the caller knows
 	 * the page needs the dialog script.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function openers( string $html ): bool {
 		if ( ! str_contains( $html, 'commandfor' ) && ! str_contains( $html, '#dialog-' ) ) {
@@ -155,7 +166,11 @@ final class Dialogs {
 		return $found;
 	}
 
-	/** @return list<string> Dialogs the page opens but does not render. */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return list<string> Dialogs the page opens but does not render.
+	 */
 	public static function missing(): array {
 		return array_values( array_diff( array_keys( self::$named ), array_keys( self::$rendered ) ) );
 	}

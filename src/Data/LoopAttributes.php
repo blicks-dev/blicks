@@ -3,6 +3,7 @@
  * The Loop settings that decide which items show, narrowed to their allowed shapes.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -24,15 +25,22 @@ if ( ! defined( 'ABSPATH' ) ) {
  * string, which would rewrite pasted JSON (a value with `<b>` in it, or meaningful spaces) and
  * make the preview disagree with the page. `data` is kept byte for byte and only ever decoded
  * as JSON — it is never printed — and every other key is narrowed to its allow-list.
+ *
+ * @since 2.0.0
  */
 final class LoopAttributes {
 
 	private const MAX_OFFSET = 1000;
 	private const MAX_FIELD = 64;
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param mixed $attrs
 	 * @return array<string, mixed>
 	 */
@@ -70,17 +78,29 @@ final class LoopAttributes {
 		return $out;
 	}
 
-	/** A dot path of plain keys ("data.items"). */
+	/**
+	 * A dot path of plain keys ("data.items").
+	 *
+	 * @since 2.0.0
+	 */
 	private static function path( mixed $path ): string {
 		return is_string( $path ) && 1 === preg_match( '/^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*$/', $path ) && strlen( $path ) <= 200 ? $path : '';
 	}
 
-	/** A field name as it appears in the data: any printable text, no control characters. */
+	/**
+	 * A field name as it appears in the data: any printable text, no control characters.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function field( mixed $field ): string {
 		return is_string( $field ) ? mb_substr( (string) preg_replace( '/[\x00-\x1F\x7F]/', '', $field ), 0, self::MAX_FIELD ) : '';
 	}
 
-	/** @return array{field: string, op: string, value: string}|null */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array{field: string, op: string, value: string}|null
+	 */
 	private static function condition( mixed $filter ): ?array {
 		if ( ! is_array( $filter ) ) {
 			return null;
@@ -98,7 +118,11 @@ final class LoopAttributes {
 		];
 	}
 
-	/** @return array{field: string, dir: string}|null */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array{field: string, dir: string}|null
+	 */
 	private static function sort( mixed $sort ): ?array {
 		if ( ! is_array( $sort ) ) {
 			return null;
@@ -115,6 +139,8 @@ final class LoopAttributes {
 	/**
 	 * The query settings. Values are only narrowed here; {@see QuerySource::args()} decides which
 	 * post types, taxonomies and meta keys are allowed at all.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, mixed>
 	 */

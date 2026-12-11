@@ -3,6 +3,7 @@
  * Turns a field value into the text a bound block shows.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -23,6 +24,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Mirrored by the editor (`resources/blocks/loop/data.ts`) and held to the same cases in
  * `tests/fixtures/loop-cases.json`.
+ *
+ * @since 2.0.0
  */
 final class Formatter {
 
@@ -105,10 +108,15 @@ final class Formatter {
 	/** The attribute kinds a binding can fill. `url` and `image` must be a safe address. */
 	public const KINDS = [ 'text', 'url', 'image' ];
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
 	/**
 	 * What a binding shows for one item.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $item
 	 * @param array<string, mixed> $args The binding's `args`: key, fallback, format, formatArg, opts,
@@ -152,6 +160,8 @@ final class Formatter {
 	 * One value through one format. `$arg` is the single setting saved before options (`formatArg`);
 	 * `$opts` are the format's options; `$item` is the whole item, for a currency read from a field.
 	 * A format that cannot read the value leaves it as it was.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $opts
 	 * @param array<string, mixed> $item
@@ -219,6 +229,8 @@ final class Formatter {
 	/**
 	 * One of an option's allowed values, or its default (the first, or `$fallback` when allowed).
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $opts
 	 */
 	private static function opt( array $opts, string $key, ?string $fallback = null ): string {
@@ -231,12 +243,20 @@ final class Formatter {
 		return null !== $fallback && in_array( $fallback, $allowed, true ) ? $fallback : $allowed[0];
 	}
 
-	/** `auto` decimals: none for a whole number, two otherwise. */
+	/**
+	 * `auto` decimals: none for a whole number, two otherwise.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function places( float $number, string $decimals ): int {
 		return 'auto' === $decimals ? ( fmod( $number, 1.0 ) === 0.0 ? 0 : 2 ) : (int) $decimals;
 	}
 
-	/** 1.2K, 3.4M, 5B: one decimal, dropped when it is 0. Null below a thousand. */
+	/**
+	 * 1.2K, 3.4M, 5B: one decimal, dropped when it is 0. Null below a thousand.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function compact( float $number, string $point ): ?string {
 		foreach ( [ [ 1e9, 'B' ], [ 1e6, 'M' ], [ 1e3, 'K' ] ] as [ $size, $unit ] ) {
 			if ( $number >= $size ) {
@@ -250,6 +270,8 @@ final class Formatter {
 	/**
 	 * A price: the currency from an item field, else typed, else the symbol saved before options,
 	 * else US dollars; a three-letter code shows as its symbol, its code, or both.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $opts
 	 * @param array<string, mixed> $item
@@ -280,11 +302,18 @@ final class Formatter {
 		return ( $number < 0 ? '-' : '' ) . $out;
 	}
 
-	/** A symbol that ends in a letter (`Rs`, `CHF`) is kept apart from the number. */
+	/**
+	 * A symbol that ends in a letter (`Rs`, `CHF`) is kept apart from the number.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function glue( string $symbol ): string {
 		return 1 === preg_match( '/\p{L}$/u', $symbol ) ? $symbol . ' ' : $symbol;
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function cased( string $text, string $how ): string {
 		if ( 'lower' === $how ) {
 			return mb_strtolower( $text );
@@ -296,7 +325,11 @@ final class Formatter {
 		return mb_strtoupper( $text );
 	}
 
-	/** An http(s), site-relative or `#fragment` address, or "" for anything else (`javascript:`, `data:`, `//host`). */
+	/**
+	 * An http(s), site-relative or `#fragment` address, or "" for anything else (`javascript:`, `data:`, `//host`).
+	 *
+	 * @since 2.0.0
+	 */
 	public static function safeUrl( string $url ): string {
 		$url = trim( $url );
 
@@ -307,6 +340,8 @@ final class Formatter {
 	 * The binding's fallback. It comes from post content like the field does, so an address is held
 	 * to the same http(s)-or-relative rule: a `javascript:` fallback must not reach an `href`.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array{text: string, from: 'fallback'}
 	 */
 	private static function fallback( string $text, string $kind ): array {
@@ -316,6 +351,9 @@ final class Formatter {
 		];
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function text( mixed $value ): string {
 		return is_array( $value ) ? implode( ', ', array_map( [ ItemPipeline::class, 'scalar' ], $value ) ) : ItemPipeline::scalar( $value );
 	}
@@ -324,6 +362,8 @@ final class Formatter {
 	 * A date through a date pattern, in the site's language when WordPress is loaded, else in
 	 * English. Only the day, month and year letters are read (`\x` is a literal x); any other letter
 	 * is shown as itself, as the editor shows it. A value that is not a date is shown as it came.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function date( string $value, string $pattern ): string {
 		$time = strtotime( $value );

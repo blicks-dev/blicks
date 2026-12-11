@@ -3,6 +3,7 @@
  * Counts the posts whose Loops read an endpoint.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -24,13 +25,21 @@ use WP_Query;
  * parsing every post. The counts are kept in one transient for an hour and dropped whenever a post
  * is saved or deleted ({@see \Blicks\Providers\DataServiceProvider}), so the number on the Settings
  * screen is never older than the last edit.
+ *
+ * @since 2.0.0
  */
 final class EndpointUsage {
 
 	private const CACHE = 'blicks_ep_usage';
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function count( string $id ): int {
 		$id = (string) preg_replace( '/[^a-z0-9-]/', '', $id );
 		if ( '' === $id ) {
@@ -64,7 +73,11 @@ final class EndpointUsage {
 		return $cache[ $id ];
 	}
 
-	/** After any post changes: the next count asks the database again. */
+	/**
+	 * After any post changes: the next count asks the database again.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function forget(): void {
 		delete_transient( self::CACHE );
 	}
@@ -72,6 +85,8 @@ final class EndpointUsage {
 	/**
 	 * Every type an author can put a Loop in: anything with an editor screen, plus synced patterns
 	 * and block templates.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<string>
 	 */
