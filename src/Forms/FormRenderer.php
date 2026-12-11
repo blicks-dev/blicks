@@ -56,7 +56,7 @@ final class FormRenderer {
 		}
 
 		$sent = self::returned( $uid );
-		$post = self::postId( $block );
+		$post = self::postId( $block, $uid );
 		$challenge = self::challenge( $settings['spam']['challenge'] );
 		$id = 'blform-' . $uid;
 
@@ -159,14 +159,24 @@ final class FormRenderer {
 		return '' !== $flag && $flag === $uid;
 	}
 
-	/** The post the form is in: the block's context, else the current post, else 0. */
-	private static function postId( mixed $block ): int {
+	/**
+	 * The post the form is in: the block's context, else the current post, else 0. Inside a Loop
+	 * card the context names the looped item, not the page that holds the card; when the item does
+	 * not hold the form but the page being viewed does, the page is the one the send must name.
+	 */
+	private static function postId( mixed $block, string $uid ): int {
 		$context = $block instanceof \WP_Block ? $block->context : ( is_object( $block ) && isset( $block->context ) && is_array( $block->context ) ? $block->context : [] );
 		$id = is_numeric( $context['postId'] ?? null ) ? (int) $context['postId'] : 0;
 
 		if ( $id <= 0 ) {
 			$current = get_the_ID();
 			$id = false === $current ? 0 : (int) $current;
+		}
+
+		$page = is_singular() ? get_queried_object_id() : 0;
+
+		if ( $page > 0 && $page !== $id && ! str_contains( (string) get_post_field( 'post_content', $id ), $uid ) && str_contains( (string) get_post_field( 'post_content', $page ), $uid ) ) {
+			return $page;
 		}
 
 		return max( 0, $id );

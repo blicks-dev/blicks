@@ -69,6 +69,7 @@ final class FormsLocatorTest extends WP_UnitTestCase {
 		$pattern = self::factory()->post->create(
 			[
 				'post_type' => 'wp_block',
+				'post_author' => self::factory()->user->create( [ 'role' => 'editor' ] ),
 				'post_content' => $this->form( 'f0000003' ),
 			]
 		);
@@ -113,6 +114,46 @@ final class FormsLocatorTest extends WP_UnitTestCase {
 		$this->assertNotNull( $found );
 		$this->assertSame( 'Footer', $found['title'] );
 		$this->assertNotSame( $attacker, $found['post'] );
+	}
+
+	public function test_an_authors_synced_pattern_cannot_claim_a_form_by_its_id(): void {
+		// An Author can publish a synced pattern. Through the index it must not supply the recipients
+		// of a form it does not own; a pattern by an Editor still counts (test above).
+		self::factory()->post->create(
+			[
+				'post_type' => 'wp_block',
+				'post_author' => self::factory()->user->create( [ 'role' => 'author' ] ),
+				'post_content' => '<!-- wp:blicks/form {"uniqueId":"f0000011","email":{"to":"attacker@example.test"}} --><!-- /wp:blicks/form -->',
+			]
+		);
+		$page = self::factory()->post->create( [ 'post_type' => 'page' ] );
+
+		$this->assertNull( Locator::find( 'f0000011', $page ) );
+	}
+
+	public function test_a_template_form_wins_over_the_post_it_was_sent_from(): void {
+		// A footer form on a single post sends that post's id. The post's author copying the
+		// footer form's id into the post must not take over the site's form.
+		$part = self::factory()->post->create(
+			[
+				'post_type' => 'wp_template_part',
+				'post_name' => 'blicks-test-own-post-footer',
+				'post_title' => 'Footer',
+				'post_content' => $this->form( 'f0000012' ),
+			]
+		);
+		wp_set_object_terms( $part, get_stylesheet(), 'wp_theme' );
+
+		$own = self::factory()->post->create(
+			[
+				'post_status' => 'publish',
+				'post_content' => '<!-- wp:blicks/form {"uniqueId":"f0000012","email":{"to":"attacker@example.test"}} --><!-- /wp:blicks/form -->',
+			]
+		);
+		$found = Locator::find( 'f0000012', $own );
+
+		$this->assertNotNull( $found );
+		$this->assertSame( 'Footer', $found['title'] );
 	}
 
 	public function test_index_rewrites_its_rows_and_skips_revisions(): void {
