@@ -23,6 +23,8 @@ use Blicks\Style\Sanitize;
 
 /**
  * Enqueues the front-end and admin scripts and stylesheets.
+ *
+ * @since 1.0.0
  */
 final class AssetServiceProvider extends ServiceProvider {
 
@@ -49,6 +51,10 @@ final class AssetServiceProvider extends ServiceProvider {
 		}
 	}
 
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Passes the `menu` list to `blicksAdminSettings` and enqueues the registered admin style.
+	 */
 	#[Action( 'admin_enqueue_scripts' )]
 	public function enqueueAdmin(): void {
 		// Matched against the allowlist of our own menu slugs — built-in and registered alike,
@@ -127,6 +133,8 @@ final class AssetServiceProvider extends ServiceProvider {
 	 * Part of the extension API: a companion plugin with an admin page of its own (Blicks Kits)
 	 * calls this on that page and lists the handle as a dependency of its stylesheet, then draws
 	 * inside a `.blicks-admin` element to look like the rest of Blicks. Safe to call more than once.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function adminStyle(): string {
 		if ( wp_style_is( self::ADMIN_STYLE, 'registered' ) ) {

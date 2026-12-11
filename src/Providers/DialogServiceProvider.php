@@ -3,6 +3,7 @@
  * Wires the Dialog block's page-side work.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -27,10 +28,14 @@ use Blicks\Core\Attributes\Filter;
  *    (`blicks_dialog_missing`), so it can print dialogs saved elsewhere;
  *  - keeps the attributes the dialog markup uses through kses, for accounts that cannot post
  *    unfiltered HTML on a WordPress whose list does not have them yet.
+ *
+ * @since 2.0.0
  */
 final class DialogServiceProvider extends ServiceProvider {
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $block
 	 */
 	#[Filter( 'render_block', priority: 20, args: 2 )]
@@ -48,6 +53,8 @@ final class DialogServiceProvider extends ServiceProvider {
 	 * A rendered dialog, passed through `blicks_dialog_markup`. Whatever the filter returns that is
 	 * not a string is ignored, so a broken callback leaves the dialog as it was.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $block
 	 */
 	public static function markup( string $html, array $block ): string {
@@ -57,6 +64,8 @@ final class DialogServiceProvider extends ServiceProvider {
 		 * Filters a rendered Dialog block's HTML, after its page-side attributes are written. For a
 		 * companion to add its own attributes to the `<dialog>`, such as the triggers of a dialog
 		 * it opens by itself.
+		 *
+		 * @since 2.0.0
 		 *
 		 * @param string               $html  The `<dialog>` and its contents.
 		 * @param string               $id    Its id, e.g. `dialog-newsletter`, or '' when it has none.
@@ -71,6 +80,8 @@ final class DialogServiceProvider extends ServiceProvider {
 	 * Before the footer scripts print, so a companion's dialogs can still enqueue what they need;
 	 * and before the page's scoped CSS is gathered (`StyleServiceProvider::printInlineCss()`, at 5),
 	 * so the styles of the dialogs a companion prints here are in it.
+	 *
+	 * @since 2.0.0
 	 */
 	#[Action( 'wp_footer', priority: 4 )]
 	public function missing(): void {
@@ -81,6 +92,8 @@ final class DialogServiceProvider extends ServiceProvider {
 			 * Fires when the page opens dialogs it does not render: a Button or a link names
 			 * `dialog-<address>` and no Dialog block on the page has that id.
 			 *
+			 * @since 2.0.0
+			 *
 			 * @param list<string> $missing The dialog ids, e.g. `dialog-newsletter`.
 			 */
 			do_action( 'blicks_dialog_missing', $missing );
@@ -89,6 +102,8 @@ final class DialogServiceProvider extends ServiceProvider {
 
 	/**
 	 * `<dialog closedby>` and `<button commandfor command>`, for posts by authors and editors.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $tags
 	 * @return array<string, mixed>

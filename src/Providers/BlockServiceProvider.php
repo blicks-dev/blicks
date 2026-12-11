@@ -30,6 +30,9 @@ use Blicks\Core\Plugin as BasePlugin;
  */
 final class BlockServiceProvider extends ServiceProvider {
 
+	/**
+	 * @since 1.0.0
+	 */
 	#[Action( 'init' )]
 	public function registerBlocks(): void {
 		$blocksDir = BasePlugin::path( 'build/blocks' );
@@ -104,7 +107,11 @@ final class BlockServiceProvider extends ServiceProvider {
 		}
 	}
 
-	/** A linked Box with no link label names its overlay link from its heading (see BoxLink). */
+	/**
+	 * A linked Box with no link label names its overlay link from its heading (see BoxLink).
+	 *
+	 * @since 2.0.0
+	 */
 	#[Filter( 'render_block_blicks/box', priority: 10, args: 1 )]
 	public function nameBoxLink( string $block_content ): string {
 		return BoxLink::withName( $block_content );
@@ -117,6 +124,8 @@ final class BlockServiceProvider extends ServiceProvider {
 	 * the page's behaviours are gathered (`BehaviourServiceProvider`, at 100), so the button's
 	 * directives load the `accordion` behaviour. An item's settings come from the Accordion as
 	 * block context.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $block
 	 */
@@ -155,6 +164,9 @@ final class BlockServiceProvider extends ServiceProvider {
 	 * `enqueue_block_assets` fires on the front end AND inside the iframed editor canvas, so one
 	 * registration covers both. This loads the (small, cached) block base CSS on every page; gating
 	 * on actual block presence is a deferred optimization, same tradeoff as `runtime.css`.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Also enqueues base styles for blocks that opt in through `BlockSupport::usesBlicks()`.
 	 */
 	#[Action( 'enqueue_block_assets' )]
 	public function enqueueBlockBaseStyles(): void {

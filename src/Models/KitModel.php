@@ -3,6 +3,7 @@
  * Table-backed store for design kits.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -17,6 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * One row per kit in `{prefix}blicks_kits`. Kits are records someone adds, renames and deletes, so
  * they get a table of their own rather than a list inside one settings value. The whole list is
  * small and read whole, so it is cached whole and dropped on every write.
+ *
+ * @since 2.0.0
  */
 final class KitModel {
 
@@ -24,14 +27,22 @@ final class KitModel {
 	private const CACHE_GROUP = 'blicks_kits';
 	private const CACHE_KEY = 'all';
 
-	/** This model's prefixed table name. */
+	/**
+	 * This model's prefixed table name.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function table(): string {
 		global $wpdb;
 
 		return $wpdb->prefix . self::TABLE;
 	}
 
-	/** Created by {@see SettingModel::install()}, under the one schema version every Blicks table shares. */
+	/**
+	 * Created by {@see SettingModel::install()}, under the one schema version every Blicks table shares.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function createTable(): void {
 		global $wpdb;
 
@@ -59,6 +70,8 @@ final class KitModel {
 
 	/**
 	 * Every kit, oldest first, with its values decoded.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<array{uid: string, name: string, language: string, palette: string, values: array<string, mixed>}>
 	 */
@@ -100,7 +113,11 @@ final class KitModel {
 		return $kits;
 	}
 
-	/** @param array<string, mixed> $values */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array<string, mixed> $values
+	 */
 	public static function insert( string $uid, string $name, string $language, string $palette, array $values ): void {
 		global $wpdb;
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- $wpdb->insert() escapes via format specifiers; the cache is dropped on the next line.
@@ -118,6 +135,9 @@ final class KitModel {
 		self::flush();
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function rename( string $uid, string $name ): void {
 		global $wpdb;
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- $wpdb->update() escapes via format specifiers; the cache is dropped on the next line.
@@ -125,6 +145,9 @@ final class KitModel {
 		self::flush();
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function delete( string $uid ): void {
 		global $wpdb;
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- $wpdb->delete() escapes via format specifiers; the cache is dropped on the next line.
@@ -132,6 +155,9 @@ final class KitModel {
 		self::flush();
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function flush(): void {
 		if ( function_exists( 'wp_cache_delete' ) ) {
 			wp_cache_delete( self::CACHE_KEY, self::CACHE_GROUP );

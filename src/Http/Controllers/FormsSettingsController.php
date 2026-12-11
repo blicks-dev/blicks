@@ -3,6 +3,7 @@
  * Admin routes for Settings › Forms.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -23,6 +24,8 @@ use WP_REST_Response;
  *
  * Secrets are write-only: GET answers `{ siteKey, hasSecret }` per provider and never the secret;
  * a PATCH with the secret omitted or empty keeps the stored one; `clear: true` removes both keys.
+ *
+ * @since 2.0.0
  */
 final class FormsSettingsController {
 
@@ -33,7 +36,11 @@ final class FormsSettingsController {
 		'turnstile' => 'turnstile',
 	];
 
-	/** Declare the routes (called from RestServiceProvider on init). */
+	/**
+	 * Declare the routes (called from RestServiceProvider on init).
+	 *
+	 * @since 2.0.0
+	 */
 	public static function routes(): void {
 		$provider = [
 			'type' => 'object',
@@ -59,10 +66,16 @@ final class FormsSettingsController {
 			);
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function show(): WP_REST_Response {
 		return new WP_REST_Response( self::snapshot(), 200 );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function update( WP_REST_Request $request ): WP_REST_Response {
 		$stored = get_option( Challenge::OPTION, [] );
 		$stored = is_array( $stored ) ? $stored : [];
@@ -109,6 +122,8 @@ final class FormsSettingsController {
 	/**
 	 * What the screen may see: site keys, whether a secret is set, the default score.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, mixed>
 	 */
 	public static function snapshot(): array {
@@ -127,7 +142,11 @@ final class FormsSettingsController {
 		return $out;
 	}
 
-	/** Site keys are base64url-ish tokens from the provider: keep only those characters. */
+	/**
+	 * Site keys are base64url-ish tokens from the provider: keep only those characters.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function cleanSiteKey( string $value ): string {
 		return substr( (string) preg_replace( '/[^A-Za-z0-9_-]/', '', $value ), 0, 200 );
 	}

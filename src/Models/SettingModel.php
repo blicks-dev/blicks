@@ -45,6 +45,10 @@ final class SettingModel {
 		'admin.help_visibility',
 	];
 
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Creates the `KitModel` table and deletes the `RETIRED_KEYS` settings.
+	 */
 	public static function install(): void {
 		self::createTable();
 		KitModel::createTable();
@@ -144,6 +148,8 @@ final class SettingModel {
 	/**
 	 * A value that used to live in a wp_option. The first read copies the option into this table
 	 * and deletes it; every read after that is the table's. Nothing stored is lost on the way.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function adoptOption( string $option, string $key, mixed $default ): mixed {
 		$value = self::getValue( $key, null );

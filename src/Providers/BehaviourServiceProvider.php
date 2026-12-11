@@ -3,6 +3,7 @@
  * Wires the front-end behaviour registry.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -21,9 +22,14 @@ use Blicks\Core\Attributes\Filter;
 /**
  * Registers each behaviour as a script module, and enqueues it on pages whose rendered blocks use
  * it ({@see Behaviours}).
+ *
+ * @since 2.0.0
  */
 final class BehaviourServiceProvider extends ServiceProvider {
 
+	/**
+	 * @since 2.0.0
+	 */
 	#[Action( 'init' )]
 	public function registerModules(): void {
 		Behaviours::register();
@@ -31,6 +37,8 @@ final class BehaviourServiceProvider extends ServiceProvider {
 
 	/**
 	 * Late, so it sees directives other render filters wrote (a Dialog's are written at 20).
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $block
 	 */

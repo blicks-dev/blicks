@@ -3,6 +3,7 @@
  * REST: the Studio library's Marketplace shelf.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -20,9 +21,14 @@ use WP_REST_Response;
 
 /**
  * Same-origin routes the Studio calls; {@see Client} does the talking.
+ *
+ * @since 2.0.0
  */
 final class MarketplaceController {
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function items( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$body = Client::list( 'items', Client::listQuery( $request->get_params() ) );
 
@@ -43,12 +49,18 @@ final class MarketplaceController {
 		);
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function terms(): WP_REST_Response|WP_Error {
 		$body = Client::list( 'terms', [] );
 
 		return is_wp_error( $body ) ? $body : new WP_REST_Response( $body, 200 );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function content( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$body = Client::content( (string) $request->get_param( 'slug' ) );
 

@@ -3,6 +3,7 @@
  * Stored entities the Studio opens and saves: template parts and posts of a registered type.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -35,6 +36,8 @@ use WP_REST_Response;
  *
  * No type is allowed by default: the Studio rewrites a post's whole content, so a type has to ask
  * for that, rather than every type with `show_in_rest` being open to it.
+ *
+ * @since 2.0.0
  */
 final class EntityRef {
 
@@ -47,6 +50,8 @@ final class EntityRef {
 
 	/**
 	 * A ref from the browser, checked and narrowed to what this class reads, or null.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $raw
 	 * @return array{kind: string, id: string|int, type: string}|null
@@ -82,12 +87,16 @@ final class EntityRef {
 	 * The post types the Studio may open, from `blicks_studio_entity_types`. Only registered types
 	 * are kept, so a companion that is switched off leaves nothing open behind it.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<string>
 	 */
 	public static function postTypes(): array {
 		/**
 		 * Post types whose posts a Studio mode may open and save whole. For example:
 		 * `add_filter( 'blicks_studio_entity_types', fn ( $types ) => [ ...$types, 'blicks_dialog' ] );`
+		 *
+		 * @since 2.0.0
 		 *
 		 * @param list<string> $types
 		 */
@@ -106,6 +115,8 @@ final class EntityRef {
 	/**
 	 * The capability check for a ref, as `current_user_can()` arguments.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array{kind: string, id: string|int, type: string} $ref
 	 * @return list<string|int>
 	 */
@@ -113,7 +124,11 @@ final class EntityRef {
 		return self::TEMPLATE_PART === $ref['kind'] ? [ 'edit_theme_options' ] : [ 'edit_post', (int) $ref['id'] ];
 	}
 
-	/** @param array{kind: string, id: string|int, type: string} $ref */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array{kind: string, id: string|int, type: string} $ref
+	 */
 	public static function canEdit( array $ref ): bool {
 		if ( self::POST === $ref['kind'] ) {
 			$post = get_post( (int) $ref['id'] );
@@ -130,6 +145,8 @@ final class EntityRef {
 
 	/**
 	 * The entity's blocks, title and where it is used.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array{kind: string, id: string|int, type: string} $ref
 	 * @return array{content: string, title: string, usedOn: list<array{id: string, title: string, kind: string}>}|WP_Error
@@ -164,6 +181,8 @@ final class EntityRef {
 
 	/**
 	 * Replace the entity's blocks.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array{kind: string, id: string|int, type: string} $ref
 	 * @return array{content: string, title: string, usedOn: list<array{id: string, title: string, kind: string}>}|WP_Error
@@ -204,6 +223,8 @@ final class EntityRef {
 	 * own. A post's use is its type's business, so a companion answers through
 	 * `blicks_studio_entity_used_on` (a saved dialog counts the buttons that open it).
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array{kind: string, id: string|int, type: string} $ref
 	 * @return list<array{id: string, title: string, kind: string}>
 	 */
@@ -228,6 +249,8 @@ final class EntityRef {
 		/**
 		 * Where a post the Studio opened is used.
 		 *
+		 * @since 2.0.0
+		 *
 		 * @param list<array{id: string, title: string, kind: string}> $used
 		 * @param array{kind: string, id: int, type: string}           $ref
 		 */
@@ -250,6 +273,8 @@ final class EntityRef {
 	/**
 	 * Whether these blocks place the template part, at any depth. A placement without a `theme`
 	 * attribute means the active theme's part, which is the only one a template can mean.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<array<string, mixed>> $blocks
 	 */
@@ -274,12 +299,20 @@ final class EntityRef {
 
 	/* ------------------------------------------------------------------ REST */
 
-	/** `GET blicks/v1/studio/entity` */
+	/**
+	 * `GET blicks/v1/studio/entity`
+	 *
+	 * @since 2.0.0
+	 */
 	public static function show( WP_REST_Request $request ): WP_REST_Response {
 		return self::respond( self::read( (array) self::fromRequest( $request ) ) );
 	}
 
-	/** `POST blicks/v1/studio/entity` */
+	/**
+	 * `POST blicks/v1/studio/entity`
+	 *
+	 * @since 2.0.0
+	 */
 	public static function update( WP_REST_Request $request ): WP_REST_Response {
 		$content = $request->get_param( 'content' );
 
@@ -290,14 +323,22 @@ final class EntityRef {
 		return self::respond( self::write( (array) self::fromRequest( $request ), $content ) );
 	}
 
-	/** Who may call either route: whoever may edit the entity the ref names. */
+	/**
+	 * Who may call either route: whoever may edit the entity the ref names.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function permission( WP_REST_Request $request ): bool {
 		$ref = self::fromRequest( $request );
 
 		return null !== $ref && self::canEdit( $ref );
 	}
 
-	/** @return array{kind: string, id: string|int, type: string}|null */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array{kind: string, id: string|int, type: string}|null
+	 */
 	private static function fromRequest( WP_REST_Request $request ): ?array {
 		return self::from(
 			[
@@ -308,7 +349,11 @@ final class EntityRef {
 		);
 	}
 
-	/** @param array<string, mixed>|WP_Error $result */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array<string, mixed>|WP_Error $result
+	 */
 	private static function respond( array|WP_Error $result ): WP_REST_Response {
 		if ( is_wp_error( $result ) ) {
 			return new WP_REST_Response(

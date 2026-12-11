@@ -3,6 +3,7 @@
  * REST controller for Loop previews and the site's data endpoints.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -31,12 +32,17 @@ use WP_REST_Response;
  * pick one in a Loop) but not the addresses, and only administrators can add, change, remove or
  * test one — the point of the list is that an author cannot make the server fetch an address of
  * their choosing.
+ *
+ * @since 2.0.0
  */
 final class LoopController {
 
 	/** Items sent to the editor per preview. The page renders up to the Loop's own limit. */
 	private const PREVIEW_ITEMS = 12;
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function items( WP_REST_Request $request ): WP_REST_Response {
 		$attrs = $request->get_param( 'attributes' );
 		$parent = $request->get_param( 'parent' );
@@ -63,7 +69,11 @@ final class LoopController {
 		return new WP_REST_Response( $result, 200 );
 	}
 
-	/** Who may preview: anyone who can edit posts, and the given post when there is one. */
+	/**
+	 * Who may preview: anyone who can edit posts, and the given post when there is one.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function canPreview( WP_REST_Request $request ): bool {
 		$post = (int) $request->get_param( 'postId' );
 
@@ -73,6 +83,8 @@ final class LoopController {
 	/**
 	 * Administrators see every field and how the last fetch went (from the cache: listing never
 	 * fetches); everyone else only what they need to choose an endpoint.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function endpoints(): WP_REST_Response {
 		$admin = current_user_can( 'manage_options' );
@@ -88,10 +100,16 @@ final class LoopController {
 		return new WP_REST_Response( [ 'endpoints' => $list ], 200 );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function create( WP_REST_Request $request ): WP_REST_Response {
 		return self::saved( EndpointRegistry::save( self::body( $request ) ), 201 );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function update( WP_REST_Request $request ): WP_REST_Response {
 		$id = (string) $request->get_param( 'id' );
 		$before = EndpointRegistry::find( $id );
@@ -104,6 +122,9 @@ final class LoopController {
 		return self::saved( $result, 200 );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function remove( WP_REST_Request $request ): WP_REST_Response {
 		$id = (string) $request->get_param( 'id' );
 		$before = EndpointRegistry::find( $id );
@@ -114,12 +135,20 @@ final class LoopController {
 		return new WP_REST_Response( [ 'endpoints' => EndpointRegistry::delete( $id ) ], 200 );
 	}
 
-	/** How many posts have a Loop on the endpoint, for the warning before removing it. */
+	/**
+	 * How many posts have a Loop on the endpoint, for the warning before removing it.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function usage( WP_REST_Request $request ): WP_REST_Response {
 		return new WP_REST_Response( [ 'count' => EndpointUsage::count( (string) $request->get_param( 'endpoint' ) ) ], 200 );
 	}
 
-	/** "Test now": fetch, store, and say how it went. */
+	/**
+	 * "Test now": fetch, store, and say how it went.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function test( WP_REST_Request $request ): WP_REST_Response {
 		$started = microtime( true );
 		$result = EndpointSource::refresh( (string) $request->get_param( 'id' ) );
@@ -151,6 +180,8 @@ final class LoopController {
 	 * The fields as sent. The address is checked raw, so `http://` gets "Plain http is refused"
 	 * rather than coming back empty from `esc_url_raw()`; the registry sanitises what it stores.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, mixed>
 	 */
 	private static function body( WP_REST_Request $request ): array {
@@ -162,7 +193,11 @@ final class LoopController {
 		];
 	}
 
-	/** @param array{ok: bool, errors: array<string, string>, endpoints: list<array<string, mixed>>, id?: string} $result */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array{ok: bool, errors: array<string, string>, endpoints: list<array<string, mixed>>, id?: string} $result
+	 */
 	private static function saved( array $result, int $status ): WP_REST_Response {
 		if ( ! $result['ok'] ) {
 			return new WP_REST_Response(

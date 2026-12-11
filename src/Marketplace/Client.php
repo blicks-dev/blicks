@@ -3,6 +3,7 @@
  * Talks to the Blicks marketplace on behalf of the Studio.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -34,6 +35,8 @@ use WP_Error;
  *
  * **Off until an administrator turns it on** (Blicks → Settings → Marketplace). While it is off,
  * every route here refuses before a cache read or a request, so no request leaves the site.
+ *
+ * @since 2.0.0
  */
 final class Client {
 
@@ -48,12 +51,20 @@ final class Client {
 	/** List filters passed through to the marketplace; anything else is dropped. */
 	public const LIST_PARAMS = [ 'search', 'type', 'group', 'collection', 'industry', 'tag', 'motion', 'tier', 'page', 'per_page', 'orderby', 'order' ];
 
-	/** Whether the shelf may talk to the marketplace: an administrator turned it on in Settings. */
+	/**
+	 * Whether the shelf may talk to the marketplace: an administrator turned it on in Settings.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function enabled(): bool {
 		return AdminSettings::marketplaceEnabled();
 	}
 
-	/** The refusal every route gives while the shelf is off. */
+	/**
+	 * The refusal every route gives while the shelf is off.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function off(): WP_Error {
 		return new WP_Error(
 			'blicks_marketplace_off',
@@ -62,7 +73,11 @@ final class Client {
 		);
 	}
 
-	/** The marketplace's API root: showcase.blicks.dev unless the site points elsewhere. */
+	/**
+	 * The marketplace's API root: showcase.blicks.dev unless the site points elsewhere.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function base(): string {
 		$url = defined( 'BLICKS_MARKETPLACE_URL' ) ? (string) constant( 'BLICKS_MARKETPLACE_URL' ) : self::DEFAULT_URL;
 
@@ -72,6 +87,8 @@ final class Client {
 	/**
 	 * A full URL for a route under the API root. A root given as `…/?rest_route=/ns/v1` (a site
 	 * without pretty permalinks) takes the path inside the query and the rest after `&`.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, scalar> $query
 	 */
@@ -89,6 +106,8 @@ final class Client {
 	/**
 	 * The list filters a caller may pass, cleaned to scalars, with `built=1` always on: the shelf
 	 * lists only what a Studio can open.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $raw
 	 * @return array<string, scalar>
@@ -111,14 +130,25 @@ final class Client {
 
 	/**
 	 * Whether this site may open Pro items, as Blicks Pro reports it. False without Pro.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function licensed(): bool {
+		/**
+		 * Filters whether this site may open Pro items in the marketplace. Blicks Pro answers it.
+		 *
+		 * @since 2.0.0
+		 *
+		 * @param bool $licensed Whether a Pro licence is active. Default false.
+		 */
 		return (bool) apply_filters( 'blicks_marketplace_licensed', false );
 	}
 
 	/**
 	 * A cached list route (`items`, `terms`): fresh for five minutes, else the marketplace, else the
 	 * last good answer marked with when it was fetched.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, scalar> $query
 	 * @return array<string, mixed>|WP_Error
@@ -164,6 +194,8 @@ final class Client {
 	 * One item's markup and keyframes. Never cached; the marketplace's own refusal (licence
 	 * missing or invalid, not built yet) is passed on with its status.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function content( string $slug ): array|WP_Error {
@@ -176,6 +208,8 @@ final class Client {
 
 	/**
 	 * GET a URL and decode its JSON, or a WP_Error carrying the marketplace's own message and status.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, mixed>|WP_Error
 	 */
@@ -214,9 +248,19 @@ final class Client {
 	 * Request headers from Blicks Pro (its licence), limited to the marketplace's own `X-Blicks-*`
 	 * names so a filter cannot turn this into a general-purpose request forger.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, string>
 	 */
 	public static function headers(): array {
+		/**
+		 * Filters the headers this site sends to the marketplace, such as Blicks Pro's licence key.
+		 * Only `X-Blicks-*` names with scalar values are kept; the browser never sees them.
+		 *
+		 * @since 2.0.0
+		 *
+		 * @param array<string, string> $headers Header name => value. Default empty.
+		 */
 		$headers = apply_filters( 'blicks_marketplace_request_headers', [] );
 		$out = [ 'Accept' => 'application/json' ];
 

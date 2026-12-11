@@ -42,7 +42,12 @@ final class AdminSettings {
 		'updatedAt' => 'admin.updated_at',
 	];
 
-	/** @return array{deleteDataOnUninstall:bool,marketplace:bool,designSystem:array{themeJsonSync:bool,themeJsonSupported:bool}} */
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Dropped `defaultInspectorPanel` and `helpVisibility`; added `marketplace`.
+	 *
+	 * @return array{deleteDataOnUninstall:bool,marketplace:bool,designSystem:array{themeJsonSync:bool,themeJsonSupported:bool}}
+	 */
 	public static function snapshot(): array {
 		$themeJsonSupported = self::themeJsonSupported();
 
@@ -65,7 +70,12 @@ final class AdminSettings {
 		return $stamp > 0 ? gmdate( DATE_ATOM, $stamp ) : null;
 	}
 
-	/** @param array<string,mixed> $payload */
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Dropped `defaultInspectorPanel` and `helpVisibility`; added the `marketplace` option.
+	 *
+	 * @param array<string,mixed> $payload
+	 */
 	public static function save( array $payload ): array {
 		if ( array_key_exists( 'deleteDataOnUninstall', $payload ) ) {
 			SettingModel::setValue( self::KEYS['deleteDataOnUninstall'], (bool) $payload['deleteDataOnUninstall'] );
@@ -119,6 +129,9 @@ final class AdminSettings {
 		return (bool) SettingModel::getValue( self::KEYS['themeJsonSync'], self::THEME_JSON_SYNC );
 	}
 
+	/**
+	 * @since 1.0.0
+	 */
 	public static function themeJsonSupported(): bool {
 		return (bool) wp_theme_has_theme_json();
 	}
@@ -127,7 +140,11 @@ final class AdminSettings {
 		return (bool) SettingModel::getValue( self::KEYS['regenerateEditorCss'], self::REGENERATE_EDITOR_CSS );
 	}
 
-	/** Whether an administrator has turned the Marketplace shelf on. Off until they do. */
+	/**
+	 * Whether an administrator has turned the Marketplace shelf on. Off until they do.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function marketplaceEnabled(): bool {
 		return '1' === (string) get_option( self::MARKETPLACE_OPTION, self::MARKETPLACE ? '1' : '0' );
 	}

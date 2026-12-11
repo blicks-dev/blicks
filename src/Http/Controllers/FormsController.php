@@ -3,6 +3,7 @@
  * Public form routes: token and send.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -28,10 +29,16 @@ use WP_REST_Response;
  * {@see Submission::handle()}, where every check runs in the order the contract fixes: the saved
  * form, the rate limit, the origin, the signed single-use token with its timing check, the trap,
  * validation by type, the challenge.
+ *
+ * @since 2.0.0
  */
 final class FormsController {
 
-	/** Declare the routes (called from RestServiceProvider on init). */
+	/**
+	 * Declare the routes (called from RestServiceProvider on init).
+	 *
+	 * @since 2.0.0
+	 */
 	public static function routes(): void {
 		// Public: issues a short-lived token bound to this form and post. Nothing secret in it.
 		Rest::get( 'blicks/v1', 'forms/(?P<form>[a-z0-9]+)/token', [ self::class, 'token' ] )
@@ -57,6 +64,9 @@ final class FormsController {
 			);
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function token( WP_REST_Request $request ): WP_REST_Response {
 		$form = Schema::uid( (string) $request->get_param( 'form' ) );
 		$post = absint( $request->get_param( 'post' ) );
@@ -72,6 +82,9 @@ final class FormsController {
 		return $response;
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function submit( WP_REST_Request $request ): WP_REST_Response {
 		$response = Submission::handle( $request );
 		$response->header( 'Cache-Control', 'no-store, max-age=0' );
@@ -79,7 +92,11 @@ final class FormsController {
 		return $response;
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	private static function formArg(): array {
 		return [
 			'type' => 'string',
@@ -89,7 +106,11 @@ final class FormsController {
 		];
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	private static function postArg(): array {
 		return [
 			'type' => 'integer',
@@ -102,6 +123,8 @@ final class FormsController {
 	/**
 	 * A string the handler reads as-is (a token, the trap, a provider's response): only its type
 	 * is enforced here; each is compared, never stored or printed.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, mixed>
 	 */
