@@ -27,10 +27,16 @@ use Blicks\Core\Attributes\Filter;
  * `#[Action]` goes through `add_action()` and `#[Filter]` through `add_filter()`, which is the same
  * function underneath — so a method hooked with `#[Action]` may still return a value, as
  * `StyleServiceProvider::collectScopedCss()` does on `render_block`.
+ *
+ * @since 1.0.0
  */
 abstract class ServiceProvider {
 
-	/** Attach every attributed method on this provider to its hook. */
+	/**
+	 * Attach every attributed method on this provider to its hook.
+	 *
+	 * @since 1.0.0
+	 */
 	public function register(): void {
 		$reflection = new \ReflectionClass( $this );
 

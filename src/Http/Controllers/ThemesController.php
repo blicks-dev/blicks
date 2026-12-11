@@ -20,9 +20,8 @@ use WP_REST_Request;
 use WP_REST_Response;
 
 /**
- * Named local design themes — list / create / update / delete / apply. Applying reuses the same
- * {@see Store::saveOverrides()} path as a normal token save, so theme-json sync and the
- * forward-only option migration behave identically.
+ * Palettes (the routes keep their older "themes" name) — list / create / update / delete / use.
+ * A palette is colours only; using one repaints them and leaves someone's other values alone.
  */
 final class ThemesController {
 
@@ -31,12 +30,22 @@ final class ThemesController {
 		return new WP_REST_Response( DesignThemes::all(), 200 );
 	}
 
-	/** POST blicks/v1/design-system/themes — create from a token payload (snapshot of current values). */
+	/**
+	 * POST blicks/v1/design-system/themes — create from a token payload (snapshot of current values).
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Makes the new palette the active one and returns all palettes, not just the created one.
+	 */
 	public static function create( WP_REST_Request $request ): WP_REST_Response {
 		$name = (string) $request->get_param( 'name' );
 		$tokens = self::tokenPayload( $request );
 
-		return new WP_REST_Response( DesignThemes::create( $name, $tokens ), 201 );
+		// The new palette holds the colours in use, so it becomes the one in use and those colours
+		// stop being someone's own: the next palette repaints them.
+		$all = DesignThemes::create( $name, $tokens );
+		Store::usePalette( $all['active'] );
+
+		return new WP_REST_Response( DesignThemes::all(), 201 );
 	}
 
 	/** PATCH blicks/v1/design-system/themes/{id} — rename and/or re-snapshot a custom theme. */
@@ -63,23 +72,21 @@ final class ThemesController {
 	}
 
 	/**
-	 * POST blicks/v1/design-system/themes/{id}/apply — write the theme's token bag through the
-	 * shared save path and return a fresh design-system snapshot (same shape as PATCH /design-system).
+	 * POST blicks/v1/design-system/themes/{id}/apply — use a palette and return a fresh
+	 * design-system snapshot (same shape as PATCH /design-system).
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Activates without re-saving values; returns a snapshot, or a `Palette not found.` 404.
 	 */
 	public static function apply( WP_REST_Request $request ): WP_REST_Response {
 		$id = (string) $request->get_param( 'id' );
-		$theme = DesignThemes::find( $id );
-		if ( null === $theme ) {
-			return new WP_REST_Response( [ 'message' => __( 'Theme not found.', 'blicks' ) ], 404 );
+		if ( null === DesignThemes::find( $id ) ) {
+			return new WP_REST_Response( [ 'message' => __( 'Palette not found.', 'blicks' ) ], 404 );
 		}
 
-		// Switch first, then project the now-active theme's bag through the shared save path so its
-		// values reach the option/Global Styles and the returned snapshot reflects it.
-		DesignThemes::setActive( $id );
-		$payload = is_array( $theme['tokens'] ) ? $theme['tokens'] : [];
-		$overrides = Store::saveOverrides( $payload );
+		Store::usePalette( $id );
 
-		$snapshot = Catalogue::withSavedValues( Catalogue::snapshot( $overrides ), $payload );
+		$snapshot = Catalogue::snapshot();
 		$snapshot['themes'] = DesignThemes::all();
 
 		return new WP_REST_Response( $snapshot, 200 );
@@ -89,18 +96,19 @@ final class ThemesController {
 	 * POST blicks/v1/design-system/themes/{id}/reset — clear a theme's overrides (built-in returns to
 	 * its curated preset, custom to the shared base). If it's the active theme the change is projected
 	 * live; the response is the same snapshot shape as apply so the page can adopt it.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Resets the palette without re-saving overrides; 404 message now reads `Palette not found.`
 	 */
 	public static function reset( WP_REST_Request $request ): WP_REST_Response {
 		$id = (string) $request->get_param( 'id' );
 		if ( null === DesignThemes::find( $id ) ) {
-			return new WP_REST_Response( [ 'message' => __( 'Theme not found.', 'blicks' ) ], 404 );
+			return new WP_REST_Response( [ 'message' => __( 'Palette not found.', 'blicks' ) ], 404 );
 		}
 
 		DesignThemes::resetTheme( $id );
-		$bag = DesignThemes::activeBag();
-		$overrides = Store::saveOverrides( $bag );
 
-		$snapshot = Catalogue::withSavedValues( Catalogue::snapshot( $overrides ), $bag );
+		$snapshot = Catalogue::snapshot();
 		$snapshot['themes'] = DesignThemes::all();
 
 		return new WP_REST_Response( $snapshot, 200 );

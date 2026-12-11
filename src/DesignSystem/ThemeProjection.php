@@ -18,6 +18,22 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class ThemeProjection {
 
+	/** A fill, and the token for the text drawn on it ({@see readableForegrounds()}). */
+	private const FOREGROUND_PAIRS = [
+		'primary' => 'primary-foreground',
+		'secondary' => 'secondary-foreground',
+		'accent' => 'accent-foreground',
+		'card' => 'card-foreground',
+		'popover' => 'popover-foreground',
+	];
+
+	/** WCAG AA for body text; a button label is body-sized. */
+	private const READABLE_RATIO = 4.5;
+
+	/** The plugin's own light and dark foregrounds, the two a swap chooses between. */
+	private const READABLE_LIGHT = '#fafafa';
+	private const READABLE_DARK = '#18181b';
+
 	private const FALLBACKS = [
 		'color' => [
 			'background' => '#ffffff',
@@ -100,6 +116,9 @@ final class ThemeProjection {
 			'brand' => 'linear-gradient(135deg, #002bff, #5b7bff)',
 			'paper' => 'linear-gradient(180deg, #ffffff, #f1f5f9)',
 			'atomic' => 'linear-gradient(135deg, #a440ce, #8bf6ff)',
+			// What a section paints behind its cards. The page's own colour unless the design
+			// language needs something to show through its surfaces (Glassmorphism, Liquid Glass).
+			'backdrop' => 'linear-gradient(var(--blicks-color-background), var(--blicks-color-background))',
 		],
 		'zIndex' => [
 			'base' => '1',
@@ -119,16 +138,6 @@ final class ThemeProjection {
 			'hair' => '1px',
 			'strong' => '2px',
 			'heavy' => '3px',
-		],
-		'borderStyle' => [
-			'solid' => '1px solid #111827',
-			'dashed' => '1px dashed #002bff',
-			'dotted' => '1px dotted #72788d',
-		],
-		'ring' => [
-			'brand' => '0 0 0 3px rgba(0, 43, 255, 0.35)',
-			'subtle' => '0 0 0 2px rgba(17, 24, 39, 0.18)',
-			'danger' => '0 0 0 3px rgba(227, 25, 87, 0.32)',
 		],
 		'width' => [
 			'prose' => '720px',
@@ -154,20 +163,40 @@ final class ThemeProjection {
 		],
 	];
 
+	/**
+	 * The plugin's own token values, keyed category → slug. These are the values every slug in the
+	 * shared catalogue (`resources/design-system/tokens.json`) resolves to before the active theme
+	 * is projected over them, so they double as the base-scale floor {@see CssVariables} emits.
+	 *
+	 * @since 2.0.0
+	 *
+	 * @return array<string, array<string, string>>
+	 */
+	public static function baseFallbacks(): array {
+		return self::FALLBACKS;
+	}
+
 	/** @param array<string, list<string>> $catalogue */
 	public static function current( array $catalogue ): array {
 		$settings = self::currentSettings();
 		return self::fromSettings( is_array( $settings ) ? $settings : [], $catalogue );
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 1.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	public static function currentSettings(): array {
-		$settings = function_exists( 'wp_get_global_settings' ) ? wp_get_global_settings() : [];
+		$settings = wp_get_global_settings();
 
 		return is_array( $settings ) ? $settings : [];
 	}
 
 	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Adjusts colour foreground tokens to stay readable on their backgrounds.
+	 *
 	 * @param array<string, mixed> $settings
 	 * @param array<string, list<string>> $catalogue
 	 * @return array<string, array<string, string>>
@@ -181,6 +210,8 @@ final class ThemeProjection {
 			}
 		}
 
+		$themeColors = [];
+
 		foreach ( TokenMap::descriptors() as $descriptor ) {
 			$category = $descriptor['category'];
 			if ( ! isset( $values[ $category ] ) ) {
@@ -188,11 +219,15 @@ final class ThemeProjection {
 			}
 
 			if ( 'preset' === $descriptor['kind'] ) {
-				self::applyPresets(
-					$values[ $category ],
-					self::presetList( $settings, $descriptor['settings'] ),
-					(string) $descriptor['valueKey']
-				);
+				$presets = self::presetList( $settings, $descriptor['settings'] );
+				self::applyPresets( $values[ $category ], $presets, (string) $descriptor['valueKey'] );
+				if ( 'color' === $category ) {
+					foreach ( $presets as $preset ) {
+						if ( is_string( $preset['slug'] ?? null ) ) {
+							$themeColors[] = $preset['slug'];
+						}
+					}
+				}
 				continue;
 			}
 
@@ -208,6 +243,10 @@ final class ThemeProjection {
 					$values[ $category ][ $slug ] = (string) $value;
 				}
 			}
+		}
+
+		if ( isset( $values['color'] ) ) {
+			self::readableForegrounds( $values['color'], $themeColors );
 		}
 
 		return $values;
@@ -256,13 +295,15 @@ final class ThemeProjection {
 	 * the resolved CSS stack, and the theme.json origin so the manager UI can tell
 	 * theme-baked families from user-installed ones (only the latter are uninstallable).
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param array<string,mixed>|null $settings Pass an explicit settings tree (used by tests);
 	 *                                           defaults to `wp_get_global_settings()`.
 	 * @return list<array{slug:string, name:string, fontFamily:string, source:string}>
 	 */
 	public static function fontFamilies( ?array $settings = null ): array {
 		if ( null === $settings ) {
-			$settings = function_exists( 'wp_get_global_settings' ) ? wp_get_global_settings() : [];
+			$settings = wp_get_global_settings();
 		}
 		if ( ! is_array( $settings ) ) {
 			return [];
@@ -324,11 +365,18 @@ final class ThemeProjection {
 	}
 
 	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Added the `$readable` parameter to keep colour foregrounds readable.
+	 *
 	 * @param array<string, array<string, string>> $values
 	 * @param array{tokens: array<string, array<string, string>>, breakpoints: array<string, int>} $overrides
+	 * @param bool $readable Keep text readable on a fill this layer changes without its foreground
+	 *                       ({@see readableForegrounds()}). On for the design language, which sits
+	 *                       under the author; off for the author's own values, which the Design
+	 *                       screen previews as they are.
 	 * @return array<string, array<string, string>>
 	 */
-	public static function applyOverrides( array $values, array $overrides ): array {
+	public static function applyOverrides( array $values, array $overrides, bool $readable = false ): array {
 		foreach ( $overrides['tokens'] as $category => $tokens ) {
 			foreach ( $tokens as $slug => $value ) {
 				if ( isset( $values[ $category ][ $slug ] ) ) {
@@ -337,7 +385,53 @@ final class ThemeProjection {
 			}
 		}
 
+		if ( $readable && isset( $values['color'] ) ) {
+			self::readableForegrounds( $values['color'], array_map( 'strval', array_keys( $overrides['tokens']['color'] ?? [] ) ) );
+		}
+
 		return $values;
+	}
+
+	/**
+	 * Keeps the text on a fill readable when a layer sets the fill but not the text on it.
+	 *
+	 * A theme's palette fills Blicks' slugs by name, so Ollie's `secondary` (a dark purple) becomes
+	 * `--blicks-color-secondary` while `secondary-foreground`, which Ollie does not define, stays the
+	 * plugin's dark default: dark on dark. Mapping neither would drop the theme's brand colours;
+	 * mapping the pair is impossible when the theme has no foreground. So the fill is the theme's,
+	 * and its foreground is kept while it still reads (WCAG AA, 4.5:1) or else swapped for whichever
+	 * of the plugin's light and dark foregrounds reads better on that fill. A foreground the same
+	 * layer sets is the author's choice and left alone, and so is any colour this cannot parse
+	 * (a `var()`, `color-mix()`, a named colour): no guess is better than a wrong one.
+	 *
+	 * @since 2.0.0
+	 *
+	 * @param array<string, string> $colors
+	 * @param list<string>          $set    Slugs this layer set.
+	 */
+	private static function readableForegrounds( array &$colors, array $set ): void {
+		foreach ( self::FOREGROUND_PAIRS as $fill => $foreground ) {
+			if ( ! in_array( $fill, $set, true ) || in_array( $foreground, $set, true ) ) {
+				continue;
+			}
+			if ( ! isset( $colors[ $fill ], $colors[ $foreground ] ) ) {
+				continue;
+			}
+
+			$fillLuminance = Contrast::luminance( $colors[ $fill ] );
+			if ( null === $fillLuminance ) {
+				continue;
+			}
+
+			$current = Contrast::luminance( $colors[ $foreground ] );
+			if ( null !== $current && Contrast::ratio( $fillLuminance, $current ) >= self::READABLE_RATIO ) {
+				continue;
+			}
+
+			$light = Contrast::ratio( $fillLuminance, (float) Contrast::luminance( self::READABLE_LIGHT ) );
+			$dark = Contrast::ratio( $fillLuminance, (float) Contrast::luminance( self::READABLE_DARK ) );
+			$colors[ $foreground ] = $light >= $dark ? self::READABLE_LIGHT : self::READABLE_DARK;
+		}
 	}
 
 	/**

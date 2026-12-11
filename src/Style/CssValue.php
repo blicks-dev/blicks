@@ -40,11 +40,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  * A value that fails any check yields `''`, and the caller drops the declaration rather than
  * emitting a partially-scrubbed one. Rejecting whole values keeps the failure mode obvious: the
  * declaration is missing, not silently mangled into something else.
+ *
+ * @since 1.0.0
  */
 final class CssValue {
 
-	/** Longest value the engine will emit. Real declarations are far shorter. */
-	private const MAX = 500;
+	/**
+	 * Longest value the engine will emit. Layered backgrounds are the long ones — a star field of
+	 * a dozen radial gradients runs past 1,000 characters — so the bound is generous. Mirrored by
+	 * MAX in resources/framework/css/css-value.ts.
+	 */
+	public const MAX = 2000;
 
 	/**
 	 * Characters a value may contain.
@@ -172,6 +178,8 @@ final class CssValue {
 	/**
 	 * Validate one CSS value. Returns the value unchanged when it passes, `''` when it does not.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param mixed $value Raw value from a block attribute or a style-engine builder.
 	 */
 	public static function clean( $value ): string {
@@ -223,6 +231,8 @@ final class CssValue {
 	 * Kept apart from {@see self::clean()} because a URL legitimately needs `:` and `?`, which no
 	 * other value may contain. Only absolute http(s) URLs and site-relative paths are accepted, so
 	 * `javascript:`, `data:` and protocol-relative URLs are all refused.
+	 *
+	 * @since 1.0.0
 	 */
 	public static function url( $value ): string {
 		$raw = trim( (string) ( is_scalar( $value ) ? $value : '' ) );

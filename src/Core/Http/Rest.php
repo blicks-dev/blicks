@@ -21,6 +21,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Routes are declared from a provider on `init`, which runs before `rest_api_init`; the listener is
  * attached the first time a route is added, so declaration order does not matter.
+ *
+ * @since 1.0.0
  */
 final class Rest {
 
@@ -29,22 +31,38 @@ final class Rest {
 
 	private static bool $hooked = false;
 
-	/** @param callable|array<int, mixed> $callback */
+	/**
+	 * @since 1.0.0
+	 *
+	 * @param callable|array<int, mixed> $callback
+	 */
 	public static function get( string $namespace, string $route, callable|array $callback ): RestRoute {
 		return self::add( $namespace, $route, 'GET', $callback );
 	}
 
-	/** @param callable|array<int, mixed> $callback */
+	/**
+	 * @since 1.0.0
+	 *
+	 * @param callable|array<int, mixed> $callback
+	 */
 	public static function post( string $namespace, string $route, callable|array $callback ): RestRoute {
 		return self::add( $namespace, $route, 'POST', $callback );
 	}
 
-	/** @param callable|array<int, mixed> $callback */
+	/**
+	 * @since 1.0.0
+	 *
+	 * @param callable|array<int, mixed> $callback
+	 */
 	public static function patch( string $namespace, string $route, callable|array $callback ): RestRoute {
 		return self::add( $namespace, $route, 'PATCH', $callback );
 	}
 
-	/** @param callable|array<int, mixed> $callback */
+	/**
+	 * @since 1.0.0
+	 *
+	 * @param callable|array<int, mixed> $callback
+	 */
 	public static function delete( string $namespace, string $route, callable|array $callback ): RestRoute {
 		return self::add( $namespace, $route, 'DELETE', $callback );
 	}

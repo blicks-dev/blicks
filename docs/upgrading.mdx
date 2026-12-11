@@ -3,11 +3,6 @@ title: "Upgrading from 1.x"
 description: "Blicks 2.0 is a clean break: layouts built with 1.x are not carried over. What changes, and what to do before you update."
 ---
 
-<Note>
-Blicks 2.0 is in release candidate. It reaches WordPress.org on 15 December 2026; until then the
-version there is 1.x. The 2.0 guides this page names publish with the release.
-</Note>
-
 <Warning>
 **Blicks 2.0 does not migrate 1.x content.** Pages built with Blicks 1.x keep their saved HTML in
 the post, but 2.0 does not convert them, and some of the blocks they use no longer exist. Read this
@@ -25,10 +20,11 @@ Blicks 2.0 is a rewrite of the blocks, the inspector and the style engine, not a
   Button, Image and Icon — save different markup in 2.0, and 2.0 keeps no older versions to fall
   back on. The editor may report 1.x copies of them as invalid content.
 - **The inspector is new.** The state and device switchers are gone. See
-  the 2.0 guides to states and interactions and to responsive patterns.
+  [States and interactions](/guides/states-and-interactions) and
+  [Responsive patterns](/guides/responsive-patterns).
 - **WordPress 7.0 or newer is required.** PHP 8.1 is still the minimum.
 - **The extension API moved to version 2.** Companion plugins built for 1.x need an update. See
-  the 2.0 guide to migrating from API v1.
+  [Migrating from API v1](/developers/migrating-from-v1).
 
 ## Before you update
 
@@ -57,7 +53,7 @@ Most 1.x layouts map onto 2.0 directly:
 | A hover value set with the state switcher | **Style ▸ States ▸ On hover** |
 | A mobile value set with the device switcher | The block's **on phones** switches, or **All settings ▸ Set for phone** |
 
-The 2.0 guide to building a landing page walks through the 2.0 way of putting a page
+[Build a landing page](/guides/build-a-landing-page) walks through the 2.0 way of putting a page
 together.
 
 ## Staying on 1.x

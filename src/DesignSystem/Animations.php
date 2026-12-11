@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use Blicks\Models\SettingModel;
 use Blicks\Style\CssValue;
 
 /**
@@ -28,7 +29,10 @@ use Blicks\Style\CssValue;
  */
 final class Animations {
 
+	/** Where animations were kept before the plugin's tables; read once and moved. */
 	private const OPTION = 'blicks_design_animations';
+	/** Key in the `blicks_settings` table. */
+	private const SETTING = 'design.animations';
 
 	private const MAX_ANIMATIONS = 60;
 	private const MAX_STEPS = 20;
@@ -94,6 +98,9 @@ final class Animations {
 	 * has **one** list to read: {@see self::library()}.
 	 *
 	 * Keep in step with the `@keyframes` block in runtime.scss.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Added the `fade-in` and `zoom-in` built-in animations.
 	 *
 	 * @return list<array{slug:string,name:string,label:string,description:string,defaults:array<string,string>,builtin:true}>
 	 */
@@ -184,6 +191,26 @@ final class Animations {
 					'fillMode' => 'forwards',
 				]
 			),
+			$make(
+				'fade-in',
+				__( 'Fade in', 'blicks' ),
+				__( 'Fades from invisible as it scrolls into view.', 'blicks' ),
+				[
+					'duration' => '600ms',
+					'easing' => 'ease-out',
+					'fillMode' => 'both',
+				]
+			),
+			$make(
+				'zoom-in',
+				__( 'Zoom in', 'blicks' ),
+				__( 'Grows slightly into place as it scrolls into view.', 'blicks' ),
+				[
+					'duration' => '600ms',
+					'easing' => 'ease-out',
+					'fillMode' => 'both',
+				]
+			),
 		];
 	}
 
@@ -217,14 +244,13 @@ final class Animations {
 	 * The stored library, validated on read (an option edited by hand or restored from an old
 	 * backup must not be able to inject anything).
 	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Reads animations through `SettingModel`, adopting the legacy option.
+	 *
 	 * @return list<array{slug:string,label:string,defaults:array<string,string>,steps:list<array{offset:int,declarations:array<string,string>}>}>
 	 */
 	public static function all(): array {
-		if ( ! function_exists( 'get_option' ) ) {
-			return [];
-		}
-
-		$raw = get_option( self::OPTION, [] );
+		$raw = SettingModel::adoptOption( self::OPTION, self::SETTING, [] );
 		if ( ! is_array( $raw ) ) {
 			return [];
 		}
@@ -335,10 +361,13 @@ final class Animations {
 	 * The raw stored records, shape-checked only. Writes go through this so that tightening
 	 * validation never deletes data as a side effect; {@see self::all()} is what reads and renders.
 	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Reads stored animations through `SettingModel`, adopting the legacy option.
+	 *
 	 * @return list<array<string,mixed>>
 	 */
 	private static function stored(): array {
-		$raw = function_exists( 'get_option' ) ? get_option( self::OPTION, [] ) : [];
+		$raw = SettingModel::adoptOption( self::OPTION, self::SETTING, [] );
 
 		return is_array( $raw ) ? array_values( array_filter( $raw, 'is_array' ) ) : [];
 	}
@@ -348,11 +377,51 @@ final class Animations {
 		return is_string( $animation['slug'] ?? null ) ? $animation['slug'] : '';
 	}
 
-	/** @param list<array<string,mixed>> $animations */
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Saves animations through `SettingModel::setValue()` instead of `update_option()`.
+	 *
+	 * @param list<array<string,mixed>> $animations
+	 */
 	private static function persist( array $animations ): void {
-		if ( function_exists( 'update_option' ) ) {
-			update_option( self::OPTION, $animations, false );
+		SettingModel::setValue( self::SETTING, $animations );
+	}
+
+	/**
+	 * Every property a keyframe step may set, custom properties included — what the Studio's
+	 * keyframe editor offers. Published rather than copied, so the two can never disagree.
+	 *
+	 * @since 2.0.0
+	 *
+	 * @return list<string>
+	 */
+	public static function allowedProperties(): array {
+		return array_merge( self::ALLOWED_PROPERTIES, self::ALLOWED_CUSTOM_PROPERTIES );
+	}
+
+	/**
+	 * A list of animation records from outside the library — the copy a saved pattern carries —
+	 * cleaned exactly as a stored one is. Anything that fails is dropped, and the list is capped.
+	 *
+	 * @since 2.0.0
+	 *
+	 * @param mixed $raw
+	 * @return list<array{slug:string,label:string,defaults:array<string,string>,steps:list<array{offset:int,declarations:array<string,string>}>}>
+	 */
+	public static function sanitizeList( $raw ): array {
+		if ( ! is_array( $raw ) ) {
+			return [];
 		}
+
+		$out = [];
+		foreach ( $raw as $entry ) {
+			$clean = is_array( $entry ) ? self::sanitize( $entry ) : null;
+			if ( null !== $clean ) {
+				$out[ $clean['slug'] ] = $clean;
+			}
+		}
+
+		return array_slice( array_values( $out ), 0, self::MAX_ANIMATIONS );
 	}
 
 	/**

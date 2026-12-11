@@ -42,8 +42,8 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      # `pnpm lint:css` is not gated: stylelint reports 38 auto-fixable errors.
-      # Add it here once `pnpm lint:css --fix` has been run and the diff reviewed.
+      - name: Lint CSS
+        run: pnpm lint:css
 
       # Parses committed golden markup against today's save() — the block
       # validation-drift guard.
@@ -57,6 +57,8 @@ jobs:
 
       # PHPCS itself runs on a modern PHP; the ruleset's PHPCompatibilityWP sniff
       # with testVersion 8.1- is what actually enforces the 8.1 floor, statically.
+      # That needs PHPCompatibility 10+: 9.3.5 has no PHP 8.x sniffs, so it passed a
+      # standalone `true` return type that php-8.1-prod then rejected.
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
@@ -137,9 +139,10 @@ jobs:
       - name: Check platform requirements
         run: composer check-platform-reqs --no-dev
 
-      # Catches parse errors that only a real PHP of this version would reject.
+      # Catches parse errors that only a real PHP of this version would reject. The block
+      # render.php files ship too, copied into build/blocks/, so they are linted from source.
       - name: Lint every shipped PHP file
-        run: find blicks.php src -name '*.php' -print0 | xargs -0 -n1 -P4 php -l
+        run: find blicks.php src resources/blocks -name '*.php' -print0 | xargs -0 -n1 -P4 php -l
 
   integration:
     name: wp-${{ matrix.wp }}-integration
@@ -150,7 +153,7 @@ jobs:
         # The two versions readme.txt commits to: the "Requires at least" floor and current.
         # Move the floor here whenever readme.txt's changes. Note this suite is PHP-only, so it
         # cannot see a missing script handle — 6.5 passed here while the editor was dead on it.
-        wp: [ '6.6', 'latest' ]
+        wp: [ '7.0', 'latest' ]
     steps:
       - uses: actions/checkout@v7
 
@@ -208,9 +211,12 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       # The suite mounts this working tree as the plugin, so Playground runs whatever is on
-      # disk. It does not build for you: an unbuilt tree registers no blocks.
+      # disk. It does not build for you: an unbuilt tree registers no blocks. Dialog Studio is
+      # built too, or its spec skips itself; this job's tree is never packaged.
       - name: Build
         run: pnpm build
+        env:
+          BLICKS_DEV_MODULES: dialog-studio
 
       # uupcode/utilities is a runtime dependency, so the plugin cannot boot without it.
       - name: Install plugin dependencies
@@ -222,9 +228,10 @@ jobs:
         working-directory: tests/e2e
         run: pnpm install --frozen-lockfile
 
-      - name: Install Chromium
+      # Both browsers the config has a project for: the dialog and form specs also run in WebKit.
+      - name: Install Chromium and WebKit
         working-directory: tests/e2e
-        run: pnpm exec playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium webkit
 
       # WordPress runs on PHP-WASM here — no Docker and no database, unlike the integration job.
       - name: End-to-end tests

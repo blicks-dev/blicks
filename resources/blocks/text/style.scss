@@ -3,6 +3,11 @@
 		box-sizing: border-box;
 	}
 
+	/* A Text saved as a quote keeps a Text's look: no browser indent. */
+	blockquote.bl-text {
+		margin-inline: 0;
+	}
+
 	/* Lead variant: a larger intro paragraph driven by the design-system "lead" type role.
 	   Falls back to the fontSize scale when the role tokens aren't emitted. */
 	.bl-text--lead {

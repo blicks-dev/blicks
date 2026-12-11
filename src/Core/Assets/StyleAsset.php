@@ -16,6 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Collects the arguments for `wp_enqueue_style()`, plus any inline CSS to attach to the handle.
  * Created by {@see Asset::style()}.
+ *
+ * @since 1.0.0
  */
 final class StyleAsset {
 
@@ -33,26 +35,40 @@ final class StyleAsset {
 	) {
 	}
 
-	/** @param string ...$handles Handles this stylesheet depends on. */
+	/**
+	 * @since 1.0.0
+	 *
+	 * @param string ...$handles Handles this stylesheet depends on.
+	 */
 	public function deps( string ...$handles ): self {
 		$this->deps = array_values( $handles );
 
 		return $this;
 	}
 
+	/**
+	 * @since 1.0.0
+	 */
 	public function version( string $version ): self {
 		$this->version = $version;
 
 		return $this;
 	}
 
-	/** Queue CSS to attach to this handle once it is enqueued. */
+	/**
+	 * Queue CSS to attach to this handle once it is enqueued.
+	 *
+	 * @since 1.0.0
+	 */
 	public function addInlineStyle( string $css ): self {
 		$this->inlineStyles[] = $css;
 
 		return $this;
 	}
 
+	/**
+	 * @since 1.0.0
+	 */
 	public function enqueue(): void {
 		wp_enqueue_style( $this->handle, $this->src, $this->deps, $this->version );
 
