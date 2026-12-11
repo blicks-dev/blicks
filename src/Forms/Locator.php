@@ -53,11 +53,11 @@ final class Locator {
 	/** A miss is remembered for less: someone may be about to publish the form. */
 	private const MISS_TTL = MINUTE_IN_SECONDS;
 
-	/** Post types whose saves never hold a form worth indexing. */
 	/** Set while searching when a password-protected source was looked at. */
 	private static bool $volatile = false;
 
-	private const SKIP_TYPES = [ 'revision', 'attachment', 'nav_menu_item', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_global_styles' ];
+	/** Post types whose saves never hold a form worth indexing. Entries too: each send saves one. */
+	private const SKIP_TYPES = [ 'revision', 'attachment', 'nav_menu_item', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_global_styles', Entries::POST_TYPE ];
 
 	/** Post types that are not viewable themselves but whose content is shown on viewable pages. */
 	private const PART_TYPES = [ 'wp_block', 'wp_template', 'wp_template_part' ];
@@ -149,7 +149,24 @@ final class Locator {
 	private static function search( string $formId, int $postId ): ?array {
 		$tried = [];
 
-		// 1. The post it was sent from, and the synced patterns that post uses.
+		// 1. The active theme's templates and parts (theme files, or edited in the Site Editor).
+		// These are the page's own frame and are authoritative: they are consulted first, so a real
+		// footer form always wins over a post — even the one it was sent from — that claims its id.
+		foreach ( [ 'wp_template_part', 'wp_template' ] as $type ) {
+			foreach ( get_block_templates( [], $type ) as $template ) {
+				if ( 'publish' !== $template->status || ! str_contains( (string) $template->content, $formId ) ) {
+					continue;
+				}
+
+				$block = Schema::find( parse_blocks( (string) $template->content ), $formId );
+
+				if ( null !== $block ) {
+					return self::result( $block, (int) ( $template->wp_id ?? 0 ), (string) $template->title );
+				}
+			}
+		}
+
+		// 2. The post it was sent from, and the synced patterns that post uses.
 		$post = $postId > 0 ? get_post( $postId ) : null;
 
 		if ( $post instanceof WP_Post && self::readable( $post ) ) {
@@ -167,23 +184,6 @@ final class Locator {
 
 				if ( null !== $found ) {
 					return $found;
-				}
-			}
-		}
-
-		// 2. The active theme's templates and parts (theme files, or edited in the Site Editor).
-		// These are the page's own frame and are authoritative: they are consulted before the
-		// post index so a real footer form always wins over a post that merely claims its id.
-		foreach ( [ 'wp_template_part', 'wp_template' ] as $type ) {
-			foreach ( get_block_templates( [], $type ) as $template ) {
-				if ( 'publish' !== $template->status || ! str_contains( (string) $template->content, $formId ) ) {
-					continue;
-				}
-
-				$block = Schema::find( parse_blocks( (string) $template->content ), $formId );
-
-				if ( null !== $block ) {
-					return self::result( $block, (int) ( $template->wp_id ?? 0 ), (string) $template->title );
 				}
 			}
 		}
@@ -207,6 +207,12 @@ final class Locator {
 
 		foreach ( $ids as $id ) {
 			if ( isset( $tried[ (int) $id ] ) ) {
+				continue;
+			}
+
+			// A synced pattern counts only if someone trusted with others' content wrote it: an
+			// Author can publish one, and must not be able to supply a form's recipients this way.
+			if ( 'wp_block' === get_post_type( (int) $id ) && ! user_can( (int) get_post_field( 'post_author', (int) $id ), 'edit_others_posts' ) ) {
 				continue;
 			}
 

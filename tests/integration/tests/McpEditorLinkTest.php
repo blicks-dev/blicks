@@ -105,15 +105,24 @@ final class McpEditorLinkTest extends WP_UnitTestCase {
 		$this->assertNull( EditorLink::redeem( $this->editor . '.' . $this->page . '.' . $preview, $now ) );
 	}
 
-	public function test_links_are_off_with_mcp_access_and_with_the_filter(): void {
-		$this->assertTrue( EditorLink::allowed() );
+	public function test_links_are_off_until_a_site_turns_them_on_and_need_mcp_access(): void {
+		$this->assertFalse( EditorLink::allowed(), 'off by default' );
 
-		add_filter( 'blicks_mcp_editor_links', '__return_false' );
-		$this->assertFalse( EditorLink::allowed() );
-		remove_all_filters( 'blicks_mcp_editor_links' );
+		add_filter( 'blicks_mcp_editor_links', '__return_true' );
+		$this->assertTrue( EditorLink::allowed() );
 
 		Access::setEnabled( false );
 		$this->assertFalse( EditorLink::allowed() );
+	}
+
+	public function test_a_link_is_spent_even_when_its_mark_is_already_stored(): void {
+		$now = time();
+		$token = EditorLink::sign( $this->editor, $this->page, $now + 30 );
+
+		// What a second, racing request finds: the first one's claim is already in place.
+		set_transient( 'blicks_editor_' . md5( $token ), 1, 120 );
+
+		$this->assertNull( EditorLink::redeem( $token, $now ) );
 	}
 
 	public function test_the_link_carries_only_the_token(): void {
