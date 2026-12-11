@@ -131,6 +131,10 @@
 						"group": "Blocks",
 						"pages": [
 							"reference/blocks/index",
+							"reference/blocks/accordion",
+							"reference/blocks/accordion-item",
+							"reference/blocks/accordion-panel",
+							"reference/blocks/accordion-title",
 							"reference/blocks/box",
 							"reference/blocks/button",
 							"reference/blocks/buttons",
