@@ -3,6 +3,7 @@
  * The site's live design tokens, described for a machine reader.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -32,6 +33,8 @@ use Blicks\DesignSystem\Catalogue;
  *
  * The split mirrors {@see \Blicks\Ai\Spec\SpecParser}: {@see self::fromSnapshot()} is a pure
  * projection and carries the tests, while {@see self::all()} is the thin call into WordPress.
+ *
+ * @since 2.0.0
  */
 final class TokenCatalog {
 
@@ -41,6 +44,8 @@ final class TokenCatalog {
 	 * Needs WordPress — the snapshot reads Global Styles and the plugin's own options. Not cached:
 	 * a token edited in the admin must be visible to the next request without a flush, and the
 	 * snapshot does its own work anyway.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, array<string, string>>
 	 */
@@ -54,6 +59,8 @@ final class TokenCatalog {
 	 * A slug with no resolved value is kept with an empty string rather than dropped. It is a real
 	 * token — the inspector offers it — and silently omitting it would tell a caller the slug does
 	 * not exist, which is a worse answer than "it exists and currently resolves to nothing".
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $snapshot As returned by `Catalogue::snapshot()`.
 	 * @return array<string, array<string, string>>
@@ -92,6 +99,8 @@ final class TokenCatalog {
 	/**
 	 * The token categories this site has — `color`, `spacing`, `radius` and the rest.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, array<string, string>>|null $catalogue Reuse one already computed.
 	 * @return list<string>
 	 */
@@ -101,6 +110,8 @@ final class TokenCatalog {
 
 	/**
 	 * The slugs in one category, or an empty list if the category is unknown.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, array<string, string>>|null $catalogue Reuse one already computed.
 	 * @return list<string>
@@ -117,6 +128,8 @@ final class TokenCatalog {
 	 * Not the same question as `Tokens::isToken()`, which the spec validator uses. That reads the
 	 * plugin's compiled catalogue; this reads what the *active theme* projects, which is a
 	 * different and usually larger set — a theme's own palette slugs live here and not there.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, array<string, string>>|null $catalogue Reuse one already computed.
 	 */
@@ -137,6 +150,8 @@ final class TokenCatalog {
 	 * `mobile` at 600px and below. So a value set on `base` is what wide screens get, and the
 	 * narrower keys override it downward — the opposite of a mobile-first framework, and an easy
 	 * thing to get backwards when generating a layout.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed>|null $snapshot Reuse one already computed.
 	 * @return array<string, array{label: string, maxWidth: int|null}>

@@ -3,6 +3,7 @@
  * Reads stored block markup back into specs.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -25,11 +26,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  * the layout and got only the Blicks parts would rewrite the page with everything else missing.
  * They come back as their stored markup ({@see BlockSpec::isOpaque()}), children and all: this
  * plugin can rebuild only its own blocks, so anything else has to round-trip as the bytes it was.
+ *
+ * @since 2.0.0
  */
 final class SpecParser {
 
 	/**
 	 * Parse post content into specs.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<BlockSpec>
 	 */
@@ -43,6 +48,8 @@ final class SpecParser {
 
 	/**
 	 * Map `parse_blocks()` output onto specs.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<int, array<string, mixed>> $blocks
 	 * @return list<BlockSpec>
@@ -85,6 +92,8 @@ final class SpecParser {
 
 	/**
 	 * A parsed block back as the markup it was stored as.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $block
 	 */

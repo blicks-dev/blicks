@@ -3,6 +3,7 @@
  * The style engine's controls, described for a machine reader.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -30,6 +31,8 @@ use Blicks\Style\ElementStyle;
  * check an id before writing it, and {@see \Blicks\Ai\Spec\SpecValidator} does exactly that.
  *
  * Every read goes through the style engine rather than a copy. See `src/Ai/README.md`.
+ *
+ * @since 2.0.0
  */
 final class ControlCatalog {
 
@@ -59,6 +62,8 @@ final class ControlCatalog {
 	 * Not cached. `ElementStyle::registerRule()` lets a plugin add controls at runtime, so a
 	 * catalogue built once would silently omit them — including a companion plugin's.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, array{id: string, valueShape: string, category: string|null, scoped: bool}>
 	 */
 	public static function all(): array {
@@ -80,18 +85,25 @@ final class ControlCatalog {
 	/**
 	 * Every control id the engine can emit.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<string>
 	 */
 	public static function ids(): array {
 		return array_keys( self::all() );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function has( string $id ): bool {
 		return isset( self::all()[ $id ] );
 	}
 
 	/**
 	 * One control, or null if the engine has no rule for it.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{id: string, valueShape: string, category: string|null, scoped: bool}|null
 	 */
@@ -111,6 +123,8 @@ final class ControlCatalog {
 	 * Entries matching no known control are dropped rather than returned: a block declaring a glob
 	 * for a category the engine has no rules in should yield nothing, not an id that cannot be
 	 * emitted.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<string> $allowList
 	 * @return list<string>

@@ -3,6 +3,7 @@
  * Reads and writes one post's blocks as specs.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -34,11 +35,15 @@ use Blicks\DesignSystem\Catalogue;
  *    editor then calls invalid. The markup is run through the same filter first; if it would
  *    change, the write is refused with the block named.
  * 4. A post another user has open in the editor is not written under them.
+ *
+ * @since 2.0.0
  */
 final class PostLayout {
 
 	/**
 	 * One post, as its blocks. Null when there is no such post.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{id: int, title: string, type: string, status: string, modified: string, blockCount: int, blocks: list<array<string, mixed>>}|null
 	 */
@@ -72,6 +77,8 @@ final class PostLayout {
 	 * accepted only byte for byte as it already stands in the post being written — kept, moved
 	 * or left out, never created or changed. Everything an agent does author is markup this
 	 * plugin generated itself, which {@see MarkupGuard} can judge.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<mixed> $blocks   Raw blocks as decoded from the request.
 	 * @param string      $existing The post's content now; '' for a post that does not exist yet.
@@ -145,6 +152,8 @@ final class PostLayout {
 
 	/**
 	 * Replace one post's content with a spec tree.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<mixed> $blocks
 	 * @return array<string, mixed>
@@ -228,6 +237,8 @@ final class PostLayout {
 		 *
 		 * For an audit log. The post's own revision history already records who changed what.
 		 *
+		 * @since 2.0.0
+		 *
 		 * @param int $id         The post.
 		 * @param int $revisionId The revision holding the content as it was, or 0.
 		 * @param int $userId     The account the agent signed in as.
@@ -247,6 +258,8 @@ final class PostLayout {
 
 	/**
 	 * Why this post must not be written right now, or null.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function refusal( \WP_Post $post ): ?string {
 		if ( ! function_exists( 'wp_check_post_lock' ) ) {
@@ -271,7 +284,11 @@ final class PostLayout {
 		return null;
 	}
 
-	/** The newest revision of a post, or 0 — for when the content already matched it. */
+	/**
+	 * The newest revision of a post, or 0 — for when the content already matched it.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function latestRevision( int $id ): int {
 		$revisions = wp_get_post_revisions(
 			$id,
@@ -287,6 +304,8 @@ final class PostLayout {
 	/**
 	 * Blocks from other plugins that are not, byte for byte, already in the post — see
 	 * {@see self::prepare()} for why nothing else is accepted.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<BlockSpec> $specs
 	 * @return list<array{path: string, message: string, reason: string}>
@@ -327,6 +346,8 @@ final class PostLayout {
 	/**
 	 * Every block carried as markup in a tree, keyed by its path.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, BlockSpec>
 	 */
 	private static function opaque( BlockSpec $spec, string $path = '' ): array {
@@ -347,6 +368,8 @@ final class PostLayout {
 	 * What an agent authored carrying script or an unsafe link, for every account — see
 	 * {@see MarkupGuard}. A top-level block from another plugin is not checked: {@see notFromPost()}
 	 * has already established it is the post's own, unchanged.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<string>    $parts One serialized top-level block each.
 	 * @param list<BlockSpec> $specs The same blocks, as specs.
@@ -407,6 +430,8 @@ final class PostLayout {
 	/**
 	 * Block markup with its delimiters removed the way rendering removes them: each block's
 	 * `innerContent` with its children spliced in, as `parse_blocks()` read them.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function rendered( string $markup ): string {
 		$flatten = static function ( array $block ) use ( &$flatten ): string {
@@ -428,6 +453,8 @@ final class PostLayout {
 	 *
 	 * Checked per top-level block so the message can say *which* one: a page-wide "something was
 	 * removed" is not something a caller can fix.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<string>    $parts One serialized top-level block each.
 	 * @param list<BlockSpec> $specs The same blocks, as specs.
@@ -466,6 +493,8 @@ final class PostLayout {
 	 * The editor stamps one on every block from its client id, and the block's scoped styles hang
 	 * off it (`.bl-<id>`). A block written without one renders, but loses its tier-3 styles until
 	 * someone opens the page in the editor. Ids are 8 hex characters, as the editor makes them.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<BlockSpec> $specs
 	 * @param array<string, true> $taken
@@ -512,6 +541,8 @@ final class PostLayout {
 	/**
 	 * How many blocks a tree holds, counting children.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param list<BlockSpec> $specs
 	 */
 	public static function count( array $specs ): int {
@@ -524,7 +555,11 @@ final class PostLayout {
 		return $total;
 	}
 
-	/** When a post last changed. Drafts carry no GMT date, which `get_post_datetime()` accounts for. */
+	/**
+	 * When a post last changed. Drafts carry no GMT date, which `get_post_datetime()` accounts for.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function modified( \WP_Post $post ): string {
 		$date = get_post_datetime( $post, 'modified' );
 

@@ -3,6 +3,7 @@
  * How each block writes itself down.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -48,6 +49,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * `button` and `icon` inline Lucide path data, which {@see Icons} reads from the artifact the free
  * plugin generates. They are covered while that artifact is readable and refused when it is not —
  * see `needsIcons` below.
+ *
+ * @since 2.0.0
  */
 final class BlockShapes {
 
@@ -141,6 +144,8 @@ final class BlockShapes {
 	 * `blicks-kits/trips`). The validator and describe-block both read this, so a registered
 	 * source is offered and accepted, and an unregistered one is still refused by name.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, list<string>>
 	 */
 	public static function options( string $name ): array {
@@ -193,6 +198,8 @@ final class BlockShapes {
 	 * - `attrs`    — extra HTML attributes.
 	 * - `empty`    — the block saves nothing for these attributes, so it is a bare delimiter.
 	 * - `refuse`   — names what about these attributes cannot be reproduced, or null.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */
@@ -683,6 +690,8 @@ final class BlockShapes {
 	/**
 	 * The Steps' classes, as `stepsClasses()` in `blocks/steps/model.ts`.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $a
 	 * @return list<string>
 	 */
@@ -718,6 +727,8 @@ final class BlockShapes {
 	/**
 	 * The Steps' custom properties, as `stepsVars()`: only what differs from the stylesheet.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $a
 	 * @return array<string, string>
 	 */
@@ -741,6 +752,8 @@ final class BlockShapes {
 
 	/**
 	 * The outer list's classes, as `listClasses()`.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $a
 	 * @return list<string>
@@ -783,6 +796,8 @@ final class BlockShapes {
 
 	/**
 	 * The outer list's custom properties, as `listVars()`: only what differs from the stylesheet.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $a
 	 * @return array<string, string>
@@ -830,14 +845,22 @@ final class BlockShapes {
 		return $vars;
 	}
 
-	/** An icon marker's class, as `iconClass()`: the resolved name, the fallback for an unknown one. */
+	/**
+	 * An icon marker's class, as `iconClass()`: the resolved name, the fallback for an unknown one.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function listIconClass( mixed $name ): string {
 		$resolved = Icons::name( $name );
 
 		return 1 === preg_match( '/^[a-z0-9-]+$/', $resolved ) ? 'bl-li-ic-' . $resolved : '';
 	}
 
-	/** A theme colour slug as its variable, a literal colour as written, else '' — `colourValue()`. */
+	/**
+	 * A theme colour slug as its variable, a literal colour as written, else '' — `colourValue()`.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function listColour( mixed $value ): string {
 		$v = trim( is_scalar( $value ) ? (string) $value : '' );
 
@@ -852,7 +875,11 @@ final class BlockShapes {
 		return 1 === preg_match( '/^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%\/]+\)|hsla?\([\d\s.,%\/deg]+\))$/i', $v ) ? $v : '';
 	}
 
-	/** `cleanColumns()`: 2–4, and 2 for anything unreadable. */
+	/**
+	 * `cleanColumns()`: 2–4, and 2 for anything unreadable.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function listColumns( mixed $value ): int {
 		$n = is_numeric( $value ) ? (int) round( (float) $value ) : 0;
 
@@ -861,6 +888,8 @@ final class BlockShapes {
 
 	/**
 	 * The shape for one block, or null when this side cannot reproduce it.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, mixed>|null
 	 */
@@ -877,6 +906,8 @@ final class BlockShapes {
 	 * filtering: a companion adds shapes, never replaces how one of ours is written. Read once per
 	 * request.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, array<string, mixed>>
 	 */
 	public static function companions(): array {
@@ -888,6 +919,8 @@ final class BlockShapes {
 
 		/**
 		 * More block shapes for the spec serializer: block name => shape.
+		 *
+		 * @since 2.0.0
 		 *
 		 * @param array<string, array<string, mixed>> $shapes The plugin's own shapes.
 		 */
@@ -905,7 +938,11 @@ final class BlockShapes {
 		return $added;
 	}
 
-	/** Forget the companions' shapes. For tests. */
+	/**
+	 * Forget the companions' shapes. For tests.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function reset(): void {
 		self::$companions = null;
 	}
@@ -917,6 +954,8 @@ final class BlockShapes {
 	 * generated icon artifact is readable. Treating a missing artifact as "unsupported" routes it
 	 * through the refusal path that already exists, so the caller is told by name instead of being
 	 * handed a button with an empty icon.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function supports( string $name ): bool {
 		$shape = self::for( $name );
@@ -931,6 +970,8 @@ final class BlockShapes {
 	/**
 	 * Plain text as React writes it between tags: an ampersand that starts no entity, and `<`. Not
 	 * `esc_html()`, which also encodes quotes that React leaves alone.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function text( string $value ): string {
 		$value = preg_replace( '/&(?!([a-z0-9]+|#[0-9]+|#x[a-f0-9]+);)/i', '&amp;', $value ) ?? '';
@@ -942,12 +983,20 @@ final class BlockShapes {
 	private const BOX_LEAF_KINDS = [ 'badge', 'divider', 'spacer' ];
 
 	/** `cleanKind()` from `blocks/box/model.ts`. */
-	/** A Button whose content is its inner blocks. */
+	/**
+	 * A Button whose content is its inner blocks.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function buttonBlocks( array $a ): bool {
 		return 'blocks' === ( $a['content'] ?? null );
 	}
 
-	/** `cleanIconSize()` from `blocks/button/content.ts`: a length, a bare number as px, or ''. */
+	/**
+	 * `cleanIconSize()` from `blocks/button/content.ts`: a length, a bare number as px, or ''.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function buttonIconSize( mixed $value ): string {
 		$v = trim( is_scalar( $value ) ? (string) $value : '' );
 
@@ -958,10 +1007,16 @@ final class BlockShapes {
 		return 1 === preg_match( '/^\d+(\.\d+)?(px|em|rem)$/', $v ) ? $v : '';
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function boxKind( array $a ): string {
 		return self::option( $a['kind'] ?? null, self::OPTIONS['blicks/box']['kind'], 'plain' );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function boxHref( array $a ): string {
 		return trim( (string) ( $a['href'] ?? '' ) );
 	}
@@ -969,6 +1024,8 @@ final class BlockShapes {
 	/**
 	 * A box's link attributes in the order `render()` spreads them, empty ones left out as React
 	 * leaves out `undefined`.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, string>
 	 */
@@ -995,6 +1052,8 @@ final class BlockShapes {
 	 * The button's address: its URL, or `#` when the URL is bound to a Loop field — the anchor must
 	 * be saved for the page to write each item's address into it (`drawButton()`).
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $a
 	 */
 	private static function buttonHref( array $a ): string {
@@ -1003,6 +1062,9 @@ final class BlockShapes {
 		return '' !== $url ? $url : ( self::bound( $a, 'url', true ) ? '#' : '' );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function buttonAction( array $a ): string {
 		if ( 'close' === ( $a['action'] ?? '' ) ) {
 			return 'close';
@@ -1019,7 +1081,11 @@ final class BlockShapes {
 		return 'dialog' === ( $a['action'] ?? '' ) && '' !== (string) ( $a['dialog'] ?? '' ) ? 'dialog' : 'link';
 	}
 
-	/** A dialog's id, as `dialogId()` in resources/blocks/dialog/model.ts writes it. */
+	/**
+	 * A dialog's id, as `dialogId()` in resources/blocks/dialog/model.ts writes it.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function dialogId( array $a ): string {
 		$slug = self::slug( (string) ( $a['anchor'] ?? '' ) );
 		$slug = '' !== $slug ? $slug : self::slug( (string) ( $a['uniqueId'] ?? '' ) );
@@ -1027,7 +1093,11 @@ final class BlockShapes {
 		return 'dialog-' . ( '' !== $slug ? $slug : 'dialog' );
 	}
 
-	/** `slugify()` in resources/blocks/dialog/model.ts, for the ASCII it is given in practice. */
+	/**
+	 * `slugify()` in resources/blocks/dialog/model.ts, for the ASCII it is given in practice.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function slug( string $value ): string {
 		$value = function_exists( 'remove_accents' ) ? remove_accents( $value ) : $value;
 		$value = trim( (string) preg_replace( '/[^a-z0-9]+/', '-', strtolower( $value ) ), '-' );
@@ -1035,6 +1105,9 @@ final class BlockShapes {
 		return substr( $value, 0, 48 );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function option( mixed $value, array $allowed, string $fallback ): string {
 		$candidate = (string) ( $value ?? '' );
 
@@ -1045,12 +1118,20 @@ final class BlockShapes {
 		return in_array( $candidate, $allowed, true ) ? $candidate : $fallback;
 	}
 
-	/** A gap slug as the spacing token it refers to. */
+	/**
+	 * A gap slug as the spacing token it refers to.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function gap( mixed $value, array $allowed, string $fallback ): string {
 		return 'var(--blicks-spacing-' . self::option( $value, $allowed, $fallback ) . ')';
 	}
 
-	/** Mirror of `cleanStrokeWidth`: clamped to 1–4, and 2 for anything unreadable. */
+	/**
+	 * Mirror of `cleanStrokeWidth`: clamped to 1–4, and 2 for anything unreadable.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function strokeWidth( mixed $value ): float {
 		if ( ! is_numeric( $value ) ) {
 			return 2.0;
@@ -1059,7 +1140,11 @@ final class BlockShapes {
 		return max( 1.0, min( 4.0, (float) $value ) );
 	}
 
-	/** Mirror of `cleanHeadingLevel`. */
+	/**
+	 * Mirror of `cleanHeadingLevel`.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function level( mixed $value ): int {
 		if ( ! is_numeric( $value ) ) {
 			return 2;
@@ -1085,7 +1170,11 @@ final class BlockShapes {
 	/** The "Keep in view" focus points. Mirror of `FOCUS_POINTS`. */
 	private const IMAGE_FOCUS = [ '20% 20%', '50% 20%', '80% 20%', '20% 50%', '50% 50%', '80% 50%', '20% 80%', '50% 80%', '80% 80%' ];
 
-	/** Mirror of `cleanAspectRatio`. */
+	/**
+	 * Mirror of `cleanAspectRatio`.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function aspectRatio( mixed $value ): string {
 		$ratio = trim( self::jsString( $value, 'auto' ) );
 
@@ -1094,18 +1183,28 @@ final class BlockShapes {
 			: 'auto';
 	}
 
-	/** Mirror of `isDuotone`: usable only with both colours as strings. */
+	/**
+	 * Mirror of `isDuotone`: usable only with both colours as strings.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function isDuotone( mixed $value ): bool {
 		return is_array( $value ) && is_string( $value['shadows'] ?? null ) && is_string( $value['highlights'] ?? null );
 	}
 
-	/** Mirror of `cleanSide`. */
+	/**
+	 * Mirror of `cleanSide`.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function side( mixed $value ): string {
 		return in_array( $value, [ 'start', 'center', 'end' ], true ) ? $value : '';
 	}
 
 	/**
 	 * Mirror of `figureLook()`: the figure's own classes and custom properties.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $a
 	 * @return array{classes: list<string>, style: array<string, string>}
@@ -1158,7 +1257,11 @@ final class BlockShapes {
 		];
 	}
 
-	/** Mirror of `widthCss`. */
+	/**
+	 * Mirror of `widthCss`.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function imageWidth( mixed $value ): string {
 		$v = trim( self::jsString( $value, '' ) );
 
@@ -1169,10 +1272,16 @@ final class BlockShapes {
 		return 1 === preg_match( '/^\d*\.?\d+(px|rem|em|%|vw|ch)$/', $v ) ? $v : '';
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function dim( mixed $value ): string {
 		return in_array( $value, [ 'light', 'medium', 'strong' ], true ) ? $value : '';
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function hover( mixed $value ): string {
 		return in_array( $value, [ 'zoom', 'lift', 'brighten', 'colour' ], true ) ? $value : '';
 	}
@@ -1186,6 +1295,8 @@ final class BlockShapes {
 	 * Whether an attribute is bound (`metadata.bindings.<key>`). With `$item`, only to a Loop field
 	 * (`bindingOf()`: source `blicks/item`); without, to anything (`!! metadata?.bindings?.url`).
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $a
 	 */
 	private static function bound( array $a, string $key, bool $item = false ): bool {
@@ -1195,6 +1306,9 @@ final class BlockShapes {
 		return $item ? is_array( $binding ) && Bindings::SOURCE === ( $binding['source'] ?? null ) : self::truthy( $binding );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function imageInner( array $a ): string {
 		$ratio = self::aspectRatio( $a['aspectRatio'] ?? null );
 		$fit = self::option( $a['objectFit'] ?? null, self::OPTIONS['blicks/image']['objectFit'], 'cover' );
@@ -1258,7 +1372,11 @@ final class BlockShapes {
 		return $img . $caption;
 	}
 
-	/** Mirror of `cleanAdjust` + `filterCss` without a duotone: the img's `filter`, or ''. */
+	/**
+	 * Mirror of `cleanAdjust` + `filterCss` without a duotone: the img's `filter`, or ''.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function filter( mixed $adjust ): string {
 		if ( ! is_array( $adjust ) || [] === $adjust ) {
 			return '';
@@ -1293,6 +1411,8 @@ final class BlockShapes {
 	 * Mirror of the model's `clamp`, including JavaScript's `Number()`: a missing field is the
 	 * default (`Number(undefined)` is NaN), but null and '' are 0 and a boolean is 0 or 1.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $source
 	 */
 	private static function clamp( array $source, string $key, float $lo, float $hi, float $default ): float {
@@ -1322,6 +1442,8 @@ final class BlockShapes {
 	 * references are decoded ({@see Links}) is dropped too. The validator refuses those before
 	 * anything is written, so this never makes saved markup differ from the editor's; it only
 	 * keeps this function safe for any other caller.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function href( mixed $value ): string {
 		$v = preg_replace( '/[\x00-\x1F\x7F]/', '', self::jsString( $value, '' ) ) ?? '';
@@ -1342,7 +1464,11 @@ final class BlockShapes {
 		return in_array( strtolower( $scheme[0] ), [ 'http:', 'https:', 'mailto:', 'tel:' ], true ) ? $v : '';
 	}
 
-	/** Mirror of `cleanIconSize`: narrower than the shared length rule, no viewport units. */
+	/**
+	 * Mirror of `cleanIconSize`: narrower than the shared length rule, no viewport units.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function iconSize( mixed $value ): string {
 		$raw = preg_replace( '/\s+/', '', trim( self::jsString( $value, '1.5rem' ) ) ) ?? '';
 
@@ -1353,7 +1479,11 @@ final class BlockShapes {
 		return 1 === preg_match( '/^-?\d*\.?\d+$/', $raw ) ? $raw . 'px' : '1.5rem';
 	}
 
-	/** `String( value || fallback )`, as the blocks write it. */
+	/**
+	 * `String( value || fallback )`, as the blocks write it.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function jsString( mixed $value, string $fallback ): string {
 		if ( ! self::truthy( $value ) ) {
 			return $fallback;
@@ -1366,12 +1496,20 @@ final class BlockShapes {
 		return is_scalar( $value ) ? (string) $value : $fallback;
 	}
 
-	/** JavaScript truthiness for a decoded JSON value. */
+	/**
+	 * JavaScript truthiness for a decoded JSON value.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function truthy( mixed $value ): bool {
 		return ! ( null === $value || false === $value || '' === $value || 0 === $value || 0.0 === $value );
 	}
 
-	/** A number as JavaScript prints it: `1.2`, `2`, never `2.0`. */
+	/**
+	 * A number as JavaScript prints it: `1.2`, `2`, never `2.0`.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function jsNumber( float $value ): string {
 		if ( (float) (int) $value === $value ) {
 			return (string) (int) $value;

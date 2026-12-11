@@ -3,6 +3,7 @@
  * Size limits on a layout handed in from outside.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -25,6 +26,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * pass KSES and parse in 1.8 s with 101 MB peak; 495 blocks take 0.9 s and 83 MB.
  *
  * Checked before anything else, so an oversized payload costs one count, not a validation pass.
+ *
+ * @since 2.0.0
  */
 final class Limits {
 
@@ -39,6 +42,8 @@ final class Limits {
 
 	/**
 	 * Every limit the tree breaks, as validator errors. Empty when it is within bounds.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<mixed> $blocks Raw blocks as decoded from the request.
 	 * @return list<array{path: string, message: string, reason: string}>
@@ -69,6 +74,8 @@ final class Limits {
 	/**
 	 * Blocks and depth, stopping early once either is clearly over.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param list<mixed> $blocks
 	 * @return array{0: int, 1: int}
 	 */
@@ -95,7 +102,11 @@ final class Limits {
 		return [ $count, $depth ];
 	}
 
-	/** @return array{path: string, message: string, reason: string} */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array{path: string, message: string, reason: string}
+	 */
 	private static function error( string $message ): array {
 		return [
 			'path' => 'blocks',

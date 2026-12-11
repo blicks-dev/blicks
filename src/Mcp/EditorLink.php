@@ -3,6 +3,7 @@
  * A one-use link that opens one post in the editor, signed in, for a client's own browser.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -40,6 +41,8 @@ use WP_Post;
  *
  * Signed with `wp_salt( 'auth' ) . '|blicks-editor'`: nothing secret is stored, and a token made
  * for a draft preview ({@see DraftPreview}) can never pass as one of these.
+ *
+ * @since 2.0.0
  */
 final class EditorLink {
 
@@ -52,19 +55,29 @@ final class EditorLink {
 	/** The query argument that carries the token. */
 	public const PARAM = 'blicks_editor';
 
-	/** May this site hand out editor links at all? */
+	/**
+	 * May this site hand out editor links at all?
+	 *
+	 * @since 2.0.0
+	 */
 	public static function allowed(): bool {
 		/**
 		 * Filters whether Blicks hands out one-use editor sign-in links to MCP clients.
 		 *
 		 * Off by default: a link turns an application password into a browser session.
 		 *
+		 * @since 2.0.0
+		 *
 		 * @param bool $allowed Whether the links are on. Default false.
 		 */
 		return Access::enabled() && true === apply_filters( 'blicks_mcp_editor_links', false );
 	}
 
-	/** `<user>.<post>.<expiry>.<hmac>`; the HMAC also covers the site, so a token works on one site of a network. */
+	/**
+	 * `<user>.<post>.<expiry>.<hmac>`; the HMAC also covers the site, so a token works on one site of a network.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function sign( int $userId, int $postId, int $expires ): string {
 		$payload = $userId . '.' . $postId . '.' . $expires;
 
@@ -73,6 +86,8 @@ final class EditorLink {
 
 	/**
 	 * A fresh link for an account and a post.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{url: string, expires: int}
 	 */
@@ -90,6 +105,8 @@ final class EditorLink {
 	 *
 	 * Checks the signature, the time, that the account can still edit the post, and that the token
 	 * has not been used. A token that passes is spent by this call.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{user: int, post: int}|null
 	 */
@@ -130,6 +147,8 @@ final class EditorLink {
 	 * Marks a token used; false if it already was. Atomic, so two requests racing with one token
 	 * cannot both pass: an object cache's `add`, else one `INSERT IGNORE` that only one request wins.
 	 * Stored as a transient, so WordPress clears it once it has expired.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function spend( string $token ): bool {
 		$key = 'blicks_editor_' . md5( $token );
@@ -149,6 +168,8 @@ final class EditorLink {
 	/**
 	 * On `init`: if the request carries a good token, sign that browser in and send it to the
 	 * post's edit screen. Anything else falls through to the ordinary page.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function open(): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- the signed, one-use token is the check; there is no session yet to protect.

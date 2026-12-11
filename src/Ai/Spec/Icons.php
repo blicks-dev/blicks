@@ -3,6 +3,7 @@
  * Icon path data, for writing an icon into saved markup.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -27,13 +28,19 @@ if ( ! defined( 'ABSPATH' ) ) {
  * written by the same `pnpm gen:icons` run that writes the bundle's own copy,
  * with `svg-gen.test.ts` failing if the two disagree. That is the same arrangement `BlockCatalog`
  * has with `block.json`: one source, read rather than transcribed.
+ *
+ * @since 2.0.0
  */
 final class Icons {
 
 	/** @var array{fallback: string, aliases: array<string, string>, icons: array<string, string>}|null */
 	private static ?array $cache = null;
 
-	/** Forget the parsed artifact. For tests. */
+	/**
+	 * Forget the parsed artifact. For tests.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function reset(): void {
 		self::$cache = null;
 	}
@@ -45,6 +52,8 @@ final class Icons {
 	 * {@see self::has()} then reports every icon as unknown, {@see BlockShapes} refuses every
 	 * icon-bearing block, and the caller is told by name that it cannot write them. A missing
 	 * artifact therefore costs a feature, not a post.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{fallback: string, aliases: array<string, string>, icons: array<string, string>}
 	 */
@@ -89,7 +98,11 @@ final class Icons {
 		return self::$cache;
 	}
 
-	/** Is there any icon data at all? */
+	/**
+	 * Is there any icon data at all?
+	 *
+	 * @since 2.0.0
+	 */
 	public static function available(): bool {
 		return [] !== self::registry()['icons'];
 	}
@@ -99,6 +112,8 @@ final class Icons {
 	 *
 	 * Aliases are why this cannot be a plain array lookup: a post saved with `bolt` renders `zap`,
 	 * and a serializer that missed that would write an empty icon for markup that has one.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function resolve( string $name ): string {
 		return self::registry()['aliases'][ $name ] ?? $name;
@@ -108,6 +123,8 @@ final class Icons {
 	 * The name an icon is drawn by, as `getIconName()` returns it: the alias resolved, or the
 	 * fallback's name when there is no such icon. A List writes it into a class
 	 * (`bl-li-ic-<name>`), so a typo saves `bl-li-ic-star`, not the typo.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function name( mixed $name ): string {
 		$registry = self::registry();
@@ -123,6 +140,8 @@ final class Icons {
 	 * unknown name produces a star rather than an empty element. Returning nothing here instead
 	 * would write markup that does not match, which is the failure this whole class exists to
 	 * avoid — so the fallback is reproduced rather than treated as an error case.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function body( mixed $name ): string {
 		$registry = self::registry();
@@ -141,6 +160,8 @@ final class Icons {
 	 * `has()` answers "can it be written", which is true of any name because an unknown one draws
 	 * the fallback star. A validator wants this instead: `mountain` is a typo or a missing icon,
 	 * and a page that silently shows a star is the bug.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function exists( mixed $name ): bool {
 		return is_string( $name ) && isset( self::registry()['icons'][ self::resolve( $name ) ] );
@@ -149,13 +170,19 @@ final class Icons {
 	/**
 	 * Every icon name, for a client to choose from.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<string>
 	 */
 	public static function names(): array {
 		return array_keys( self::registry()['icons'] );
 	}
 
-	/** Can this name be written — either directly, by alias, or through the fallback? */
+	/**
+	 * Can this name be written — either directly, by alias, or through the fallback?
+	 *
+	 * @since 2.0.0
+	 */
 	public static function has( mixed $name ): bool {
 		return '' !== self::body( $name );
 	}
@@ -166,6 +193,8 @@ final class Icons {
 	 * The attribute order is copied from the JSX and matters: React emits props in the order they
 	 * are written, `{ ...props }` last, so `stroke-width` follows `focusable`. Reordering these
 	 * produces an SVG that is identical to a browser and a mismatch to block validation.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function svg( mixed $name, float $strokeWidth ): string {
 		return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" '
@@ -181,6 +210,8 @@ final class Icons {
 	 * React stringifies a numeric prop with JavaScript's own rules, so `strokeWidth: 2` reaches the
 	 * DOM as `"2"`. PHP's default float formatting would write `2` here too, but `number_format` or
 	 * a cast to string with a locale set would not — this pins it.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function number( float $value ): string {
 		if ( (float) (int) $value === $value ) {

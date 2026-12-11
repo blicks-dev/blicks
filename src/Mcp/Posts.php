@@ -3,6 +3,7 @@
  * The posts an agent may list, create and change the status of.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -22,6 +23,8 @@ use Blicks\Ai\Spec\PostLayout;
  * agent asks for. The capability on each ability has already been checked; this class narrows
  * *results*: a list only ever holds posts the account may edit, so a contributor's agent sees the
  * contributor's drafts and nothing else, and `total` counts only those.
+ *
+ * @since 2.0.0
  */
 final class Posts {
 
@@ -42,6 +45,8 @@ final class Posts {
 	 * Attachments, navigation menus, templates, reusable blocks and global styles are excluded even
 	 * where they are block-editor content: they are site structure, not pages, and rewriting one
 	 * changes every page that uses it.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<string>
 	 */
@@ -64,6 +69,8 @@ final class Posts {
 		/**
 		 * Filters the post types Blicks MCP tools may read and write.
 		 *
+		 * @since 2.0.0
+		 *
 		 * @param list<string> $types
 		 */
 		$filtered = apply_filters( 'blicks_mcp_post_types', $types );
@@ -71,12 +78,17 @@ final class Posts {
 		return is_array( $filtered ) ? array_values( array_filter( $filtered, 'is_string' ) ) : $types;
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function isAllowedType( string $type ): bool {
 		return in_array( $type, self::types(), true );
 	}
 
 	/**
 	 * Posts the current account may edit, newest change first.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $input
 	 * @return array<string, mixed>
@@ -145,6 +157,8 @@ final class Posts {
 	/**
 	 * A new draft, owned by the current account.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param list<mixed> $blocks
 	 * @return array<string, mixed>
 	 */
@@ -201,6 +215,8 @@ final class Posts {
 	 * Change one post's status. The permission gate has already required `publish_post` for a
 	 * status in {@see self::PUBLIC_STATUSES}.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, mixed>
 	 */
 	public static function setStatus( int $id, string $status ): array {
@@ -252,7 +268,11 @@ final class Posts {
 		];
 	}
 
-	/** When a post last changed. Drafts carry no GMT date, which `get_post_datetime()` accounts for. */
+	/**
+	 * When a post last changed. Drafts carry no GMT date, which `get_post_datetime()` accounts for.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function modified( \WP_Post $post ): string {
 		$date = get_post_datetime( $post, 'modified' );
 

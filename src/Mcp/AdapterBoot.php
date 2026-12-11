@@ -3,6 +3,7 @@
  * Starts the bundled MCP Adapter when MCP access is on.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -25,10 +26,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  * own abilities are not on it (`meta.mcp.public` is false), so all it would add is a second door
  * to other plugins' abilities that their owners did not open. A site running the standalone MCP
  * Adapter plugin keeps its default server — that plugin's owner did ask for it.
+ *
+ * @since 2.0.0
  */
 final class AdapterBoot {
 
-	/** Are the adapter's classes and the Abilities API both present? */
+	/**
+	 * Are the adapter's classes and the Abilities API both present?
+	 *
+	 * @since 2.0.0
+	 */
 	public static function available(): bool {
 		return class_exists( 'WP_Ability' )
 			&& function_exists( 'wp_register_ability' )
@@ -43,6 +50,8 @@ final class AdapterBoot {
 	 * Hooked early on `plugins_loaded` rather than at file scope: the bundled classes resolve
 	 * through the Jetpack autoloader, which settles which copy of a package wins once every plugin
 	 * has loaded. The adapter itself does nothing until `rest_api_init`.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function boot(): void {
 		if ( ! self::available() || ! Access::enabled() ) {

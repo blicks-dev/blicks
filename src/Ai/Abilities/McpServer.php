@@ -3,6 +3,7 @@
  * How the abilities are offered to MCP clients.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -32,6 +33,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * As with {@see CoreAbilities}, this is only the description. `McpServiceProvider` is what hands
  * it to the adapter, so this file stays free of WordPress and of the adapter's own classes.
+ *
+ * @since 2.0.0
  */
 final class McpServer {
 
@@ -65,6 +68,8 @@ final class McpServer {
 	 *
 	 * Built from the constants above rather than written twice, so the screen cannot drift from
 	 * what was actually registered.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function restPath(): string {
 		return '/' . self::ROUTE_NAMESPACE . '/' . self::ROUTE;
@@ -82,6 +87,8 @@ final class McpServer {
 	 * the `namespace/name` form that are registered by then are kept, after the plugin's own, which
 	 * a companion cannot remove.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<string>
 	 */
 	public static function tools(): array {
@@ -89,6 +96,8 @@ final class McpServer {
 
 		/**
 		 * More abilities for the Blicks MCP server to offer as named tools.
+		 *
+		 * @since 2.0.0
 		 *
 		 * @param list<string> $tools The plugin's own ability names.
 		 */

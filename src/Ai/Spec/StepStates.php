@@ -3,6 +3,7 @@
  * A Steps block's steps, in the state the editor keeps them in.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -23,9 +24,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * matches. So an agent sets `current` and `status` on the Steps block, and this writes the steps.
  *
  * Pure, except for the translated status words.
+ *
+ * @since 2.0.0
  */
 final class StepStates {
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function apply( BlockSpec $spec ): BlockSpec {
 		if ( $spec->isOpaque() ) {
 			return $spec;
@@ -56,7 +62,11 @@ final class StepStates {
 		return new BlockSpec( $spec->name, $spec->attributes, $spec->blicks, $children, $spec->markup );
 	}
 
-	/** `stepState()`: done before the current step, current at it, upcoming after; '' with none. */
+	/**
+	 * `stepState()`: done before the current step, current at it, upcoming after; '' with none.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function state( int $index, int $current ): string {
 		if ( 0 === $current ) {
 			return '';
@@ -68,7 +78,11 @@ final class StepStates {
 		return $index + 1 === $current ? 'cur' : 'next';
 	}
 
-	/** `statusText()`: the words the status line shows. */
+	/**
+	 * `statusText()`: the words the status line shows.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function status( string $state, int $position, int $total ): string {
 		if ( 'done' === $state ) {
 			return function_exists( '__' ) ? __( 'Done', 'blicks' ) : 'Done';

@@ -3,6 +3,7 @@
  * Turns validated specs into the block markup WordPress stores.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -30,6 +31,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Nothing here decides what is *allowed*. {@see SpecValidator} does that, and it runs first: this
  * assumes a spec that has already been through it and concerns itself only with writing it down.
+ *
+ * @since 2.0.0
  */
 final class SpecSerializer {
 
@@ -39,6 +42,8 @@ final class SpecSerializer {
 	 * Sibling blocks are separated by a blank line, which is not cosmetic — it is what the editor's
 	 * serializer emits, so anything else is a diff against the markup this content will be compared
 	 * to the moment someone opens it.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<BlockSpec> $specs
 	 * @throws UnsupportedBlock When the tree names a block this side cannot reproduce exactly.
@@ -53,6 +58,8 @@ final class SpecSerializer {
 	 * Offered separately from {@see self::toMarkup()} so a caller can report all of them at once.
 	 * A client told about one unsupported block per attempt learns the limit one round trip at a
 	 * time; told about all of them, it can rewrite the layout in a single turn.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<BlockSpec> $specs
 	 * @return list<string> Block names, deduplicated.
@@ -85,6 +92,8 @@ final class SpecSerializer {
 
 	/**
 	 * One block, delimiters and all.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @throws UnsupportedBlock When this block has no shape.
 	 */
@@ -121,6 +130,8 @@ final class SpecSerializer {
 
 	/**
 	 * The block's own element, or an empty string when it saves only its children.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $shape
 	 */
@@ -212,6 +223,8 @@ final class SpecSerializer {
 	 * thing set in Settings. A few do the reverse. Getting this backwards
 	 * produces markup that is valid, plausible, and styled wrong.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $shape
 	 * @param array<string, mixed> $attributes
 	 */
@@ -240,6 +253,8 @@ final class SpecSerializer {
 	 * work: `blockProps()` also queues the scoped CSS a block needs, and skipping it drops every
 	 * tier-3 rule. Better one parse here than a second code path that silently loses styling.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, string>
 	 */
 	private static function parseStyle( string $style ): array {
@@ -264,6 +279,8 @@ final class SpecSerializer {
 	 * The editor writes `bl-eh-*` for the same attribute so a hidden block stays visible while you
 	 * are editing it. Only the saved form belongs here.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<string>
 	 */
 	private static function visibility( mixed $visibility ): array {
@@ -285,6 +302,8 @@ final class SpecSerializer {
 	/**
 	 * The block's attributes with its `blicks` tree folded back in and defaults applied.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, mixed>
 	 */
 	private static function merged( BlockSpec $spec ): array {
@@ -299,6 +318,8 @@ final class SpecSerializer {
 	 * writing it out produces a delimiter that does not match what a re-save would write; and it
 	 * emits them in declaration order, so an alphabetical or insertion-ordered JSON object is a
 	 * diff even when every value agrees.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function attributes( BlockSpec $spec ): string {
 		$defaults = BlockCatalog::defaults( $spec->name );
@@ -343,6 +364,8 @@ final class SpecSerializer {
 	 * it against — valid HTML, and an invalid block. This is `escapeAttribute()` from that package:
 	 * an ampersand that does not already start an entity, then `"`, `<` and `>`. Inside a
 	 * double-quoted attribute that is what safety needs.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function escapeAttribute( string $value ): string {
 		$value = preg_replace( '/&(?!([a-z0-9]+|#[0-9]+|#x[a-f0-9]+);)/i', '&amp;', $value ) ?? '';
@@ -350,7 +373,11 @@ final class SpecSerializer {
 		return str_replace( [ '"', '<', '>' ], [ '&quot;', '&lt;', '&gt;' ], $value );
 	}
 
-	/** `blicks/box` as the delimiter writes it. */
+	/**
+	 * `blicks/box` as the delimiter writes it.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function shortName( string $name ): string {
 		return str_starts_with( $name, 'core/' ) ? substr( $name, 5 ) : $name;
 	}
