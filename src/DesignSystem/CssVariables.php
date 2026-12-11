@@ -20,7 +20,12 @@ use Blicks\Style\CssValue;
  */
 final class CssVariables {
 
-	/** @param array<string, mixed>|null $snapshot */
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Emits base-scale fallback variables and the design language's component variables.
+	 *
+	 * @param array<string, mixed>|null $snapshot
+	 */
 	public static function css( ?array $snapshot = null ): string {
 		$snapshot ??= Catalogue::snapshot();
 		$values = $snapshot['values'] ?? [];

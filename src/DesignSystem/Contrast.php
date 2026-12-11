@@ -3,6 +3,7 @@
  * WCAG relative luminance and contrast ratio for token colours.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -18,12 +19,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  * `#rrggbbaa`, `rgb()` / `rgba()` with commas or spaces) and answers how well two of them contrast.
  * Anything else (`var()`, `color-mix()`, `hsl()`, `oklch()`, names) reads as unknown, so a caller can
  * leave it alone rather than guess.
+ *
+ * @since 2.0.0
  */
 final class Contrast {
 
 	/**
 	 * WCAG 2 relative luminance, 0 (black) to 1 (white); null when the colour can't be read. Alpha is
 	 * ignored: a translucent fill's real luminance depends on what sits behind it.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function luminance( string $color ): ?float {
 		$rgb = self::rgb( trim( strtolower( $color ) ) );
@@ -42,12 +47,20 @@ final class Contrast {
 		return 0.2126 * $linear[0] + 0.7152 * $linear[1] + 0.0722 * $linear[2];
 	}
 
-	/** WCAG 2 contrast ratio of two luminances, 1 to 21. */
+	/**
+	 * WCAG 2 contrast ratio of two luminances, 1 to 21.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function ratio( float $a, float $b ): float {
 		return ( max( $a, $b ) + 0.05 ) / ( min( $a, $b ) + 0.05 );
 	}
 
-	/** @return array{0: int, 1: int, 2: int}|null */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array{0: int, 1: int, 2: int}|null
+	 */
 	private static function rgb( string $color ): ?array {
 		if ( 1 === preg_match( '/^#([0-9a-f]{3,8})$/', $color, $m ) ) {
 			$hex = $m[1];

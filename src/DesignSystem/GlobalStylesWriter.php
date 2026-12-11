@@ -127,6 +127,8 @@ final class GlobalStylesWriter {
 	 * Decode the user Global Styles post once, merge settings tokens + breakpoints + type roles,
 	 * encode once. Single write avoids racing two post updates within one request.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param array<string, array<string, string>> $tokens
 	 * @param array<string, int> $breakpoints
 	 * @param array<string, array<string, string>> $typeRoles
@@ -155,6 +157,8 @@ final class GlobalStylesWriter {
 	 * Switches a Font Library family on, as the Site Editor's Font Library does: the family, with its
 	 * faces, in the global styles' `custom` font families, replacing one with the same slug.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array{name: string, slug: string, fontFamily: string, fontFace: list<array<string, mixed>>} $family
 	 */
 	public static function activateFontFamily( array $family ): bool {
@@ -173,6 +177,8 @@ final class GlobalStylesWriter {
 
 	/**
 	 * The user's global styles, decoded; null when the theme has no user global styles post.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, mixed>|null
 	 */
@@ -199,7 +205,11 @@ final class GlobalStylesWriter {
 		return $data;
 	}
 
-	/** @param array<string, mixed> $data */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array<string, mixed> $data
+	 */
 	private static function write( array $data ): bool {
 		$postId = (int) \WP_Theme_JSON_Resolver::get_user_global_styles_post_id();
 
@@ -233,6 +243,10 @@ final class GlobalStylesWriter {
 		return true;
 	}
 
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Now only checks `wp_theme_has_theme_json()`.
+	 */
 	public static function isAvailable(): bool {
 		return wp_theme_has_theme_json();
 	}

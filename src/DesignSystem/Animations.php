@@ -99,6 +99,9 @@ final class Animations {
 	 *
 	 * Keep in step with the `@keyframes` block in runtime.scss.
 	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Added the `fade-in` and `zoom-in` built-in animations.
+	 *
 	 * @return list<array{slug:string,name:string,label:string,description:string,defaults:array<string,string>,builtin:true}>
 	 */
 	public static function builtins(): array {
@@ -241,6 +244,9 @@ final class Animations {
 	 * The stored library, validated on read (an option edited by hand or restored from an old
 	 * backup must not be able to inject anything).
 	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Reads animations through `SettingModel`, adopting the legacy option.
+	 *
 	 * @return list<array{slug:string,label:string,defaults:array<string,string>,steps:list<array{offset:int,declarations:array<string,string>}>}>
 	 */
 	public static function all(): array {
@@ -355,6 +361,9 @@ final class Animations {
 	 * The raw stored records, shape-checked only. Writes go through this so that tightening
 	 * validation never deletes data as a side effect; {@see self::all()} is what reads and renders.
 	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Reads stored animations through `SettingModel`, adopting the legacy option.
+	 *
 	 * @return list<array<string,mixed>>
 	 */
 	private static function stored(): array {
@@ -368,7 +377,12 @@ final class Animations {
 		return is_string( $animation['slug'] ?? null ) ? $animation['slug'] : '';
 	}
 
-	/** @param list<array<string,mixed>> $animations */
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Saves animations through `SettingModel::setValue()` instead of `update_option()`.
+	 *
+	 * @param list<array<string,mixed>> $animations
+	 */
 	private static function persist( array $animations ): void {
 		SettingModel::setValue( self::SETTING, $animations );
 	}
@@ -376,6 +390,8 @@ final class Animations {
 	/**
 	 * Every property a keyframe step may set, custom properties included — what the Studio's
 	 * keyframe editor offers. Published rather than copied, so the two can never disagree.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<string>
 	 */
@@ -386,6 +402,8 @@ final class Animations {
 	/**
 	 * A list of animation records from outside the library — the copy a saved pattern carries —
 	 * cleaned exactly as a stored one is. Anything that fails is dropped, and the list is capped.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param mixed $raw
 	 * @return list<array{slug:string,label:string,defaults:array<string,string>,steps:list<array{offset:int,declarations:array<string,string>}>}>
