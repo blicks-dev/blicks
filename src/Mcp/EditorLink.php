@@ -27,13 +27,16 @@ use WP_Post;
  * **This turns an application password into a browser session**, which WordPress on its own never
  * does. It is kept as narrow as the job allows:
  *
- * - only while MCP access is on, and only if the `blicks_mcp_editor_links` filter leaves it on;
+ * - off unless a site turns it on with the `blicks_mcp_editor_links` filter, and only while MCP
+ *   access is on;
  * - only for an account that can edit the post, checked when the link is made and again when it
  *   is opened;
  * - never with one of Blicks' own agent passwords — those reach the MCP route and nothing else;
  * - the link lasts {@see self::TTL} seconds, works once, and names the account and the post, so
  *   it cannot be pointed at another screen;
- * - the session it starts ends after {@see self::SESSION} seconds.
+ * - the session it starts ends after {@see self::SESSION} seconds, and starts through `wp_login`,
+ *   so two-factor, login-limit and audit plugins see it;
+ * - a browser already signed in as someone else is left alone (no login CSRF).
  *
  * Signed with `wp_salt( 'auth' ) . '|blicks-editor'`: nothing secret is stored, and a token made
  * for a draft preview ({@see DraftPreview}) can never pass as one of these.
@@ -54,16 +57,18 @@ final class EditorLink {
 		/**
 		 * Filters whether Blicks hands out one-use editor sign-in links to MCP clients.
 		 *
-		 * @param bool $allowed Whether the links are on. Default true while MCP access is on.
+		 * Off by default: a link turns an application password into a browser session.
+		 *
+		 * @param bool $allowed Whether the links are on. Default false.
 		 */
-		return Access::enabled() && true === apply_filters( 'blicks_mcp_editor_links', true );
+		return Access::enabled() && true === apply_filters( 'blicks_mcp_editor_links', false );
 	}
 
-	/** `<user>.<post>.<expiry>.<hmac>` */
+	/** `<user>.<post>.<expiry>.<hmac>`; the HMAC also covers the site, so a token works on one site of a network. */
 	public static function sign( int $userId, int $postId, int $expires ): string {
 		$payload = $userId . '.' . $postId . '.' . $expires;
 
-		return $payload . '.' . hash_hmac( 'sha256', $payload, wp_salt( 'auth' ) . '|blicks-editor' );
+		return $payload . '.' . hash_hmac( 'sha256', $payload . '.' . get_current_blog_id(), wp_salt( 'auth' ) . '|blicks-editor' );
 	}
 
 	/**
@@ -111,10 +116,7 @@ final class EditorLink {
 			return null;
 		}
 
-		// Spent from here on. Kept a little past the token's own end, then it expires by itself.
-		$spent = 'blicks_editor_' . md5( $token );
-
-		if ( false !== get_transient( $spent ) || ! set_transient( $spent, 1, self::TTL * 2 ) ) {
+		if ( ! self::spend( $token ) ) {
 			return null;
 		}
 
@@ -122,6 +124,26 @@ final class EditorLink {
 			'user' => $userId,
 			'post' => $postId,
 		];
+	}
+
+	/**
+	 * Marks a token used; false if it already was. Atomic, so two requests racing with one token
+	 * cannot both pass: an object cache's `add`, else one `INSERT IGNORE` that only one request wins.
+	 * Stored as a transient, so WordPress clears it once it has expired.
+	 */
+	private static function spend( string $token ): bool {
+		$key = 'blicks_editor_' . md5( $token );
+
+		if ( wp_using_ext_object_cache() ) {
+			return wp_cache_add( $key, 1, 'transient', self::TTL * 2 );
+		}
+
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- an atomic claim; the options API has no insert-if-absent.
+		$wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'off'), (%s, %s, 'off')", '_transient_' . $key, '1', '_transient_timeout_' . $key, (string) ( time() + self::TTL * 2 ) ) );
+
+		return 2 === (int) $wpdb->rows_affected;
 	}
 
 	/**
@@ -137,7 +159,8 @@ final class EditorLink {
 		$claim = self::redeem( sanitize_text_field( wp_unslash( $_GET[ self::PARAM ] ) ), time() );
 		// phpcs:enable
 
-		if ( null === $claim ) {
+		// Never swap a signed-in browser over to another account: that is login CSRF.
+		if ( null === $claim || ( is_user_logged_in() && get_current_user_id() !== $claim['user'] ) ) {
 			return;
 		}
 
@@ -146,6 +169,12 @@ final class EditorLink {
 		add_filter( 'auth_cookie_expiration', $short, PHP_INT_MAX );
 		wp_set_auth_cookie( $claim['user'], false );
 		remove_filter( 'auth_cookie_expiration', $short, PHP_INT_MAX );
+
+		$user = get_userdata( $claim['user'] );
+
+		// A sign-in like any other, so two-factor, login-limit and audit plugins see it.
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook.
+		do_action( 'wp_login', $user->user_login, $user );
 
 		nocache_headers();
 
