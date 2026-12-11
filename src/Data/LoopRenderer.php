@@ -115,7 +115,7 @@ final class LoopRenderer {
 		$html = '<div ' . self::wrapper( $attributes, $extra ) . '>' . $body . '</div>';
 
 		// The Accordion layout's Expand all button; its first item is opened as the cards render.
-		return 'accordion' === self::layout( $attributes ) ? Fold::wrapper( $html, [ 'first' => false ] + Fold::clean( $attributes['fold'] ?? [] ) ) : $html;
+		return 'accordion' === self::layout( $attributes ) ? Fold::wrapper( $html, [ 'first' => false ] + Fold::clean( $attributes['fold'] ?? [] ), is_string( $attributes['uniqueId'] ?? null ) ? $attributes['uniqueId'] : '' ) : $html;
 	}
 
 	/**

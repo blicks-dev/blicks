@@ -129,16 +129,10 @@ final class BlockServiceProvider extends ServiceProvider {
 			return Fold::item( $block_content, Fold::clean( $context['blicks/fold'] ?? [] ), (string) ( $context['blicks/foldId'] ?? '' ) );
 		}
 		if ( 'blicks/accordion' === $name ) {
-			return Fold::wrapper( $block_content, Fold::clean( $block['attrs']['fold'] ?? [] ) );
+			return Fold::wrapper( $block_content, Fold::clean( $block['attrs']['fold'] ?? [] ), (string) ( $block['attrs']['uniqueId'] ?? '' ) );
 		}
 
 		return $block_content;
-	}
-
-	/** The FAQPage data every Accordion asking for it gathered, once, after the page's content. */
-	#[Action( 'wp_footer', priority: 20 )]
-	public function printFaq(): void {
-		Fold::printFaq();
 	}
 
 	#[Action( 'enqueue_block_editor_assets' )]
