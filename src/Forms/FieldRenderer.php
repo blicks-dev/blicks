@@ -3,6 +3,7 @@
  * Renders a Field block.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -21,6 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * behaviour and the server's validator read these class names, ids and data attributes.
  *
  * Every value goes out through `esc_attr()` / `esc_html()` here, at the point it is written.
+ *
+ * @since 2.0.0
  */
 final class FieldRenderer {
 
@@ -34,6 +37,8 @@ final class FieldRenderer {
 	private const BOUNDED_TYPES = [ 'number', 'date', 'time', 'range' ];
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $attributes The block's attributes.
 	 * @param mixed                $block      The WP_Block being rendered, when there is one.
 	 */
@@ -63,6 +68,8 @@ final class FieldRenderer {
 	/**
 	 * Blicks' own types' `render` ({@see FieldTypes}). It draws the Field's inner blocks itself, so
 	 * `$inner` is not read.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $field      {@see Schema::field()}.
 	 * @param mixed                $block      The WP_Block being rendered, when there is one.
@@ -104,7 +111,11 @@ final class FieldRenderer {
 		return '<' . $tag . ' ' . self::wrapper( $attributes, $field, $help, $block, $marker ) . '>' . $inner . '</' . $tag . '>';
 	}
 
-	/** A Field's inner blocks, rendered, for a companion type's renderer. */
+	/**
+	 * A Field's inner blocks, rendered, for a companion type's renderer.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function innerHtml( mixed $block ): string {
 		if ( ! $block instanceof \WP_Block ) {
 			return '';
@@ -118,7 +129,11 @@ final class FieldRenderer {
 		return $html;
 	}
 
-	/** How the Form around this Field marks its labels (`blicks/formMarker`), `optional` outside one. */
+	/**
+	 * How the Form around this Field marks its labels (`blicks/formMarker`), `optional` outside one.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function formMarker( mixed $block ): string {
 		$value = $block instanceof \WP_Block && is_array( $block->context ) ? ( $block->context['blicks/formMarker'] ?? null ) : null;
 
@@ -128,6 +143,8 @@ final class FieldRenderer {
 	/**
 	 * The wrapper's attributes: the style engine's classes and vars, the field's own classes and
 	 * the data the behaviour reads.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $attributes
 	 * @param array<string, mixed> $field
@@ -180,7 +197,11 @@ final class FieldRenderer {
 		return implode( ' ', $out );
 	}
 
-	/** @param array<string, mixed> $field */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array<string, mixed> $field
+	 */
 	private static function label( array $field, string $id, string $marker ): string {
 		return '<label class="bl-field__label" for="' . esc_attr( $id ) . '">' . esc_html( $field['label'] ) . self::marker( $field, $marker ) . '</label>';
 	}
@@ -188,6 +209,8 @@ final class FieldRenderer {
 	/**
 	 * What follows a label: "(optional)" on optional fields (the default), `*` on required ones,
 	 * `*` and "Optional", or nothing. Never on a consent box, whose label is its own sentence.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $field
 	 */
@@ -207,7 +230,11 @@ final class FieldRenderer {
 		return 'both' === $marker ? '<span class="bl-field__opt">' . esc_html__( 'Optional', 'blicks' ) . '</span>' : '';
 	}
 
-	/** @param array<string, mixed> $field */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array<string, mixed> $field
+	 */
 	private static function help( array $field, string $help ): string {
 		return '' === $help ? '' : '<p class="bl-field__help" id="' . esc_attr( $help ) . '">' . esc_html( $field['help'] ) . '</p>';
 	}
@@ -215,6 +242,8 @@ final class FieldRenderer {
 	/**
 	 * The input, textarea or select of a one-value field, with what is drawn around it: an Input's
 	 * icon, a number's stepper, a range's value and bounds, a textarea's counter.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed>  $field
 	 * @param array<string, string> $props The Input's style classes and vars, when it is a block.
@@ -319,6 +348,8 @@ final class FieldRenderer {
 	/**
 	 * A range output's attributes: the prefix and suffix the behaviour writes around the value.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $field
 	 * @return array<string, string>
 	 */
@@ -337,12 +368,20 @@ final class FieldRenderer {
 		return $attrs;
 	}
 
-	/** A control inside the wrap its icon is drawn in; the control alone without one. */
+	/**
+	 * A control inside the wrap its icon is drawn in; the control alone without one.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function withIcon( string $html, string $icon ): string {
 		return '' === $icon ? $html : '<span class="bl-input-wrap has-icon">' . $icon . $html . '</span>';
 	}
 
-	/** One of a stepper's two buttons, the one that takes a step down (-1) or up (1). */
+	/**
+	 * One of a stepper's two buttons, the one that takes a step down (-1) or up (1).
+	 *
+	 * @since 2.0.0
+	 */
 	private static function stepButton( string $id, int $step ): string {
 		$label = $step < 0 ? __( 'Decrease', 'blicks' ) : __( 'Increase', 'blicks' );
 
@@ -353,6 +392,8 @@ final class FieldRenderer {
 	/**
 	 * A range's bounds and start value, and those values as words: the prefix and suffix around
 	 * each number. Without bounds it runs 0 to 100; without a start value it starts in the middle.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $field
 	 * @return array{min: string, max: string, step: string, value: string, text: string, minText: string, maxText: string}
@@ -394,20 +435,30 @@ final class FieldRenderer {
 	/**
 	 * A range number as people read it: the prefix, the number in the site's locale, the suffix.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $field
 	 */
 	private static function words( array $field, float $value, int $places ): string {
 		return $field['prefix'] . number_format_i18n( $value, $places ) . $field['suffix'];
 	}
 
-	/** A number as the browser takes it, with no grouping and no trailing zeros past its places. */
+	/**
+	 * A number as the browser takes it, with no grouping and no trailing zeros past its places.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function plain( float $value, int $places ): string {
 		$text = number_format( $value, $places, '.', '' );
 
 		return str_contains( $text, '.' ) ? rtrim( rtrim( $text, '0' ), '.' ) : $text;
 	}
 
-	/** How many decimal places a number is written with. */
+	/**
+	 * How many decimal places a number is written with.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function places( string $number ): int {
 		$dot = strpos( $number, '.' );
 
@@ -416,6 +467,8 @@ final class FieldRenderer {
 
 	/**
 	 * Radios (one answer) or checkboxes (several), inside the fieldset the wrapper is.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $field
 	 */
@@ -426,6 +479,8 @@ final class FieldRenderer {
 	/**
 	 * The boxes of a choice field. Each option is its own label, with its note under it; an Input
 	 * block's style classes and vars go on every option (a card, a chip, a segment), not the row.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed>  $field
 	 * @param array<string, string> $props The Input's style classes and vars, when it is a block.
@@ -459,13 +514,19 @@ final class FieldRenderer {
 		return $out . '</div>';
 	}
 
-	/** @param array<string, mixed> $field */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array<string, mixed> $field
+	 */
 	private static function consent( array $field, string $id, string $help ): string {
 		return '<label class="bl-field__choice" for="' . esc_attr( $id ) . '"><input ' . self::attrs( self::checkAttrs( $field, $id, $help ) ) . '> <span>' . esc_html( $field['label'] ) . '</span></label>';
 	}
 
 	/**
 	 * A consent box's attributes.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $field
 	 * @return array<string, string|bool>
@@ -494,6 +555,8 @@ final class FieldRenderer {
 	 * An Input block: a Field's control, drawn from what its Field says through block context, with
 	 * the Input's own style classes on the control itself.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $attributes The Input block's attributes.
 	 * @param mixed                $block      The WP_Block being rendered, when there is one.
 	 */
@@ -519,7 +582,11 @@ final class FieldRenderer {
 		}
 	}
 
-	/** An Input's icon as an SVG marked `bl-input__icon`; '' when it names no icon there is. */
+	/**
+	 * An Input's icon as an SVG marked `bl-input__icon`; '' when it names no icon there is.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function icon( mixed $name ): string {
 		if ( ! is_string( $name ) || '' === $name || ! Icons::exists( $name ) ) {
 			return '';
@@ -537,6 +604,8 @@ final class FieldRenderer {
 
 	/**
 	 * The Field attributes an Input reads from its block context.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $context
 	 * @return array<string, mixed>
@@ -572,7 +641,11 @@ final class FieldRenderer {
 		return $attrs;
 	}
 
-	/** Whether a Field block holds an Input: the composed shape, label and help as Text blocks. */
+	/**
+	 * Whether a Field block holds an Input: the composed shape, label and help as Text blocks.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function hasInput( \WP_Block $block ): bool {
 		foreach ( $block->inner_blocks as $inner ) {
 			if ( 'input' === self::role( $inner ) ) {
@@ -583,7 +656,11 @@ final class FieldRenderer {
 		return false;
 	}
 
-	/** What an inner block of a Field is: `label`, `help`, `input`, or '' for anything else. */
+	/**
+	 * What an inner block of a Field is: `label`, `help`, `input`, or '' for anything else.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function role( \WP_Block $inner ): string {
 		if ( 'blicks/input' === $inner->name ) {
 			return 'input';
@@ -602,6 +679,8 @@ final class FieldRenderer {
 	 * A Field made of blocks: the wrapper, then each part in the author's order — the label Text
 	 * as the `<label>` (the `<legend>`, first, for choices), the help Text with its id, the Input's
 	 * control wired to both — then the error line.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $attributes
 	 * @param array<string, mixed> $field
@@ -660,6 +739,8 @@ final class FieldRenderer {
 	 * A label Text's element as a `<label for>` (or `<legend>`), keeping the Text's own classes,
 	 * vars and attributes and adding `bl-field__label`. Only the outer element is rewritten. ''
 	 * when the Text wrote nothing, or nothing with words in it.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function asLabel( string $html, string $tag, string $for, string $optional ): string {
 		$html = trim( $html );
@@ -683,7 +764,11 @@ final class FieldRenderer {
 		return $processor->get_updated_html() . $m[3] . $optional . '</' . $tag . '>';
 	}
 
-	/** A help Text's element with the id the control points to and `bl-field__help`. */
+	/**
+	 * A help Text's element with the id the control points to and `bl-field__help`.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function asHelp( string $html, string $id ): string {
 		$processor = new \WP_HTML_Tag_Processor( trim( $html ) );
 		if ( ! $processor->next_tag() ) {
@@ -695,7 +780,11 @@ final class FieldRenderer {
 		return $processor->get_updated_html();
 	}
 
-	/** An Input's control with the field's id, its help and, with no label block, its name. */
+	/**
+	 * An Input's control with the field's id, its help and, with no label block, its name.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function wire( string $html, string $id, string $help, string $name ): string {
 		$processor = new \WP_HTML_Tag_Processor( $html );
 		while ( $processor->next_tag() ) {
@@ -722,6 +811,8 @@ final class FieldRenderer {
 	 * An element's class (and style) when it is an Input block: the block's own classes first, then
 	 * the one the field's look is drawn by.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, string> $props
 	 * @return array<string, string>
 	 */
@@ -737,6 +828,8 @@ final class FieldRenderer {
 	/**
 	 * A hidden input. Page facts resolve here; what only the browser knows (where the visitor came
 	 * from, campaign tags) is left empty and named in `data-bl-fill` for the behaviour.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $field
 	 */
@@ -765,7 +858,11 @@ final class FieldRenderer {
 		return '<input ' . self::attrs( $attrs ) . '>';
 	}
 
-	/** `{page}` the page's path, `{url}` its permalink, `{title}` its title — of the post being shown. */
+	/**
+	 * `{page}` the page's path, `{url}` its permalink, `{title}` its title — of the post being shown.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function pageFact( string $token, mixed $block ): string {
 		$post = 0;
 		if ( $block instanceof \WP_Block && is_numeric( $block->context['postId'] ?? null ) ) {
@@ -792,6 +889,9 @@ final class FieldRenderer {
 		return '';
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function autocomplete( string $type, string $name ): string {
 		if ( 'email' === $type ) {
 			return 'email';
@@ -803,7 +903,11 @@ final class FieldRenderer {
 		return 'text' === $type && in_array( $name, [ 'name', 'full_name' ], true ) ? 'name' : '';
 	}
 
-	/** A min / max / step as the browser takes it, or '' when it is not one. */
+	/**
+	 * A min / max / step as the browser takes it, or '' when it is not one.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function bound( string $type, string $key, string $value ): string {
 		$value = trim( $value );
 		if ( '' === $value ) {
@@ -836,6 +940,8 @@ final class FieldRenderer {
 
 	/**
 	 * Attributes as HTML, escaped. `true` writes a bare boolean attribute.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, string|bool> $attrs
 	 */

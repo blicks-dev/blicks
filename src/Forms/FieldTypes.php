@@ -3,6 +3,7 @@
  * The Field types a Form knows, and how each is drawn, checked and shown.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -32,11 +33,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  * A Field whose type is not registered — a companion's type with the companion off — renders
  * nothing, is not validated (no value, no error) and so never reaches an entry. Values already
  * stored under such a type are shown as plain text.
+ *
+ * @since 2.0.0
  */
 final class FieldTypes {
 
 	/**
 	 * Every registered type, Blicks' own first.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<string>
 	 */
@@ -45,6 +50,8 @@ final class FieldTypes {
 		 * The Field types a Form accepts. Add a type here and supply its callbacks through
 		 * `blicks_form_field_type_{type}`; a saved Field of a type not in this list renders
 		 * nothing and sends nothing.
+		 *
+		 * @since 2.0.0
 		 *
 		 * @param list<string> $types Blicks' own types ({@see Schema::TYPES}).
 		 */
@@ -62,10 +69,16 @@ final class FieldTypes {
 		return $out;
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function registered( string $type ): bool {
 		return '' !== $type && in_array( $type, self::types(), true );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function builtIn( string $type ): bool {
 		return in_array( $type, Schema::TYPES, true );
 	}
@@ -73,6 +86,8 @@ final class FieldTypes {
 	/**
 	 * A registered type's callbacks, each one callable; null for a type that is not registered.
 	 * A callback a companion leaves out is missing from the result.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{render?: callable, validate?: callable, display?: callable}|null
 	 */
@@ -116,6 +131,8 @@ final class FieldTypes {
 	 * A Field's front-end markup through its type's `render`; '' when the type is not registered
 	 * or has no renderer.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $field      {@see Schema::field()}.
 	 * @param array<string, mixed> $attributes The Field block's attributes.
 	 */
@@ -134,6 +151,8 @@ final class FieldTypes {
 	/**
 	 * One value through its type's `validate`; null when the field is not checked at all (its
 	 * type is not registered or has no validator), so it gets no value and no error.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $field
 	 * @return array{value: mixed, error: string}|null
@@ -166,6 +185,8 @@ final class FieldTypes {
 	 * A stored value as one line of plain text, through the type's `display` and then
 	 * `blicks_entry_display`. A type that is not registered (or has no `display`) shows as text.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed>      $field Its definition: at least name, type and label.
 	 * @param array<string, mixed>|null $entry The entry ({@see Entries::get()}), null before one is stored.
 	 */
@@ -177,6 +198,8 @@ final class FieldTypes {
 		/**
 		 * One value as Blicks › Entries, the email and the CSV show it: plain text, escaped where it
 		 * is written.
+		 *
+		 * @since 2.0.0
 		 *
 		 * @param string                    $display What the type's `display` returned.
 		 * @param mixed                     $value   The stored value.
@@ -190,6 +213,8 @@ final class FieldTypes {
 
 	/**
 	 * Built-in display: a value as one line, a list joined with commas.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $field
 	 */

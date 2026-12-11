@@ -3,6 +3,7 @@
  * Finds a saved Form.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -40,6 +41,8 @@ use WP_Post;
  *
  * Results are kept in the object cache for 10 minutes; every save bumps a generation counter that
  * is part of the key, so a change is never served stale.
+ *
+ * @since 2.0.0
  */
 final class Locator {
 
@@ -64,6 +67,8 @@ final class Locator {
 
 	/**
 	 * The saved form, or null when no readable source holds it.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{block: array<string, mixed>, settings: array<string, mixed>, fields: list<array<string, mixed>>, post: int, title: string}|null
 	 */
@@ -99,6 +104,8 @@ final class Locator {
 	 *
 	 * Written for every status (a draft is indexed too, and refused at read time), so publishing
 	 * needs no second pass. Revisions, autosaves and entries are skipped.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function index( int $postId, mixed $post = null ): void {
 		if ( $postId <= 0 || wp_is_post_revision( $postId ) || wp_is_post_autosave( $postId ) ) {
@@ -125,7 +132,11 @@ final class Locator {
 		self::flush();
 	}
 
-	/** Forget every cached lookup. */
+	/**
+	 * Forget every cached lookup.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function flush(): void {
 		wp_cache_set( 'generation', self::generation() + 1, self::GROUP );
 	}
@@ -133,6 +144,8 @@ final class Locator {
 	/**
 	 * The generation every key carries. Started from the clock, so a counter evicted from a
 	 * persistent cache restarts above every key written before it.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function generation(): int {
 		$generation = wp_cache_get( 'generation', self::GROUP );
@@ -145,7 +158,11 @@ final class Locator {
 		return $generation;
 	}
 
-	/** @return array{block: array<string, mixed>, settings: array<string, mixed>, fields: list<array<string, mixed>>, post: int, title: string}|null */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array{block: array<string, mixed>, settings: array<string, mixed>, fields: list<array<string, mixed>>, post: int, title: string}|null
+	 */
 	private static function search( string $formId, int $postId ): ?array {
 		$tried = [];
 
@@ -226,7 +243,11 @@ final class Locator {
 		return null;
 	}
 
-	/** @return array{block: array<string, mixed>, settings: array<string, mixed>, fields: list<array<string, mixed>>, post: int, title: string}|null */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array{block: array<string, mixed>, settings: array<string, mixed>, fields: list<array<string, mixed>>, post: int, title: string}|null
+	 */
 	private static function inPost( int $id, string $formId ): ?array {
 		$post = get_post( $id );
 
@@ -241,6 +262,8 @@ final class Locator {
 
 	/**
 	 * May a visitor send to a form saved here?
+	 *
+	 * @since 2.0.0
 	 */
 	private static function readable( WP_Post $post ): bool {
 		if ( in_array( $post->post_type, self::SKIP_TYPES, true ) ) {
@@ -264,6 +287,8 @@ final class Locator {
 
 	/**
 	 * The synced patterns a block list references.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<int, mixed> $blocks
 	 * @return list<int>
@@ -290,6 +315,8 @@ final class Locator {
 
 	/**
 	 * Every Form id in a block list, at any depth.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<int, mixed> $blocks
 	 * @return list<string>
@@ -319,6 +346,8 @@ final class Locator {
 	}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $block
 	 * @return array{block: array<string, mixed>, settings: array<string, mixed>, fields: list<array<string, mixed>>, post: int, title: string}
 	 */

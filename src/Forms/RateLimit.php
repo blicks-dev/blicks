@@ -3,6 +3,7 @@
  * How often one visitor may send one form.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -19,6 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * The address is `REMOTE_ADDR`. A forwarded header is any client's to write, so it is trusted only
  * when the site says so, through the `blicks_form_client_ip` filter (behind a known proxy).
+ *
+ * @since 2.0.0
  */
 final class RateLimit {
 
@@ -29,6 +32,8 @@ final class RateLimit {
 
 	/**
 	 * Count one send. False when this visitor has used up the window for this form.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param int|null $now The time; the current time when null (tests pass one).
 	 */
@@ -60,20 +65,30 @@ final class RateLimit {
 		return true;
 	}
 
-	/** The visitor's address, hashed with the site's salt. '' when the address is unknown. */
+	/**
+	 * The visitor's address, hashed with the site's salt. '' when the address is unknown.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function ipHash(): string {
 		$ip = self::ip();
 
 		return '' !== $ip ? hash_hmac( 'sha256', $ip, wp_salt( 'nonce' ) . '|blicks-ip' ) : '';
 	}
 
-	/** The visitor's address: REMOTE_ADDR unless filtered, '' when it is not an address. */
+	/**
+	 * The visitor's address: REMOTE_ADDR unless filtered, '' when it is not an address.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function ip(): string {
 		$remote = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 
 		/**
 		 * The sending visitor's IP address. Only `REMOTE_ADDR` is read by default; behind a
 		 * reverse proxy you trust, return the forwarded address here.
+		 *
+		 * @since 2.0.0
 		 *
 		 * @param string $remote `REMOTE_ADDR`.
 		 */
