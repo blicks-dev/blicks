@@ -554,8 +554,9 @@ test( 'content an Author saves keeps commandfor, command and closedby', async ( 
 	await context.close();
 
 	const raw: string = await admin.evaluate( async ( postId ) => ( await ( window as any ).wp.apiFetch( { path: `/wp/v2/posts/${ postId }?context=edit` } ) ).content.raw, id );
-	expect( raw ).toMatch( /<button[^>]*commandfor="dialog-author"[^>]*command="show-modal"/ );
-	expect( raw ).toMatch( /<dialog[^>]*id="dialog-author"[^>]*closedby="any"/ );
+	// Attribute order is the serializer's, not ours: WordPress 7.2 writes `command` first.
+	expect( raw ).toMatch( /<button(?=[^>]*commandfor="dialog-author")(?=[^>]*\scommand="show-modal")/ );
+	expect( raw ).toMatch( /<dialog(?=[^>]*\sid="dialog-author")(?=[^>]*closedby="any")/ );
 	expect( raw ).toMatch( /<dialog[^>]*class="bl-dialog / );
 	expect( raw ).toMatch( /<button[^>]*command="close"[^>]*>(<span[^>]*>)?Not now/ );
 
