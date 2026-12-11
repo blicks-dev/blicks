@@ -20,6 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * carries, plus any scoped per-instance CSS (tier-3 / WA mechanisms). Driven by one declarative
  * STYLE_MAP. The map is generated from resources/engine/schema.json ({@see Schema}); the value
  * builders below are hand-written and mirror vars.ts — change both together.
+ *
+ * @since 1.0.0
  */
 final class ElementStyle {
 
@@ -42,7 +44,11 @@ final class ElementStyle {
 	 */
 	private static array $dynamicRules = [];
 
-	/** @param array<string, mixed> $rule */
+	/**
+	 * @since 1.0.0
+	 *
+	 * @param array<string, mixed> $rule
+	 */
 	public static function registerRule( array $rule ): void {
 		self::$dynamicRules[] = $rule;
 	}
@@ -54,6 +60,9 @@ final class ElementStyle {
 	/**
 	 * Every built-in rule — generated from resources/engine/schema.json into {@see Schema::RULES}, the
 	 * same data the editor's engine reads — then any registered at runtime.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Reads its rules from `Schema::RULES` instead of an inline list.
 	 *
 	 * @return list<array{attr:string,cls:string,kind:string,v:string,category?:string,prop?:string,selectorSuffix?:string,atRule?:array,registerProperty?:array,keyframes?:string}>
 	 */
@@ -80,6 +89,9 @@ final class ElementStyle {
 	 *  - `scalar`  → a single value (`single` and `enum` rules alike)
 	 *
 	 * `valueSchema` is the full JSON Schema for one value — see {@see self::valueSchema()}.
+	 *
+	 * @since 1.0.1
+	 * @since 2.0.0 Added a `valueSchema` entry to each control.
 	 *
 	 * @return list<array{id: string, valueShape: string, category: string|null, scoped: bool, valueSchema: array<string, mixed>|null}>
 	 */
@@ -122,6 +134,8 @@ final class ElementStyle {
 	 * Reasons: `unknown-control`, `not-allowed`, `unknown-slot`, `unknown-breakpoint`, `not-on-part`
 	 * (a pseudo-element cannot take that control) and `invalid-value` (it builds to nothing — for a
 	 * shadow, one bad layer drops the whole shadow).
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<string>|null $allowList
 	 * @return list<array{id: string, reason: string, slot?: string, breakpoint?: string, value?: mixed}>
@@ -204,7 +218,11 @@ final class ElementStyle {
 		return $problems;
 	}
 
-	/** @param array<string, mixed> $rule */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array<string, mixed> $rule
+	 */
 	private static function partable( array $rule ): bool {
 		$cls = (string) ( $rule['cls'] ?? '' );
 		return 'enum' !== $rule['kind'] && ( isset( Schema::PART_PROPS[ $cls ] ) || in_array( $cls, Schema::PART_SPECIAL, true ) );
@@ -212,6 +230,8 @@ final class ElementStyle {
 
 	/**
 	 * Would this one value build to nothing? Mirrors the emission paths in build().
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $rule
 	 */
@@ -239,7 +259,11 @@ final class ElementStyle {
 		return false;
 	}
 
-	/** @param array<string, mixed> $rule */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array<string, mixed> $rule
+	 */
 	private static function sideRejected( array $rule, mixed $v ): bool {
 		$s = trim( is_scalar( $v ) ? (string) $v : '' );
 		if ( '' === $s ) {
@@ -263,6 +287,8 @@ final class ElementStyle {
 	 * companion plugin registered at runtime, which the schema does not describe.
 	 *
 	 * Mirror of valueSchema() in resources/engine/value-schema.ts; both read Schema::VALUE_SHAPES.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, mixed>|null
 	 */
@@ -289,6 +315,8 @@ final class ElementStyle {
 
 	/**
 	 * How every control's values are stored: `{ state: { breakpoint: value } }`.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, mixed>
 	 */
@@ -317,6 +345,8 @@ final class ElementStyle {
 	 * and is refused on save. `tests/fixtures/control-glob-cases.json` is the table both
 	 * implementations run; change it in both places or neither.
 	 *
+	 * @since 1.0.1
+	 *
 	 * @param list<string> $allowList A block's `supports.blicks.controls`.
 	 */
 	public static function allowsControl( string $id, array $allowList ): bool {
@@ -339,6 +369,9 @@ final class ElementStyle {
 	/**
 	 * Port of buildElementStyle() — turns the `blicks` attribute value tree into classes + vars,
 	 * plus scoped per-instance CSS rules (tier 3) when a rule needs a real selector / `@property`.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Added part-slot rules and per-slot base markers; unset inset sides emit `auto`.
 	 *
 	 * @param mixed  $blicks   The block's `blicks` attribute (decoded JSON object → assoc array)
 	 * @param string $uniqueId Block instance id, required to scope tier-3 rules
@@ -520,6 +553,9 @@ final class ElementStyle {
 		return $result;
 	}
 
+	/**
+	 * @since 1.0.0
+	 */
 	public static function registerCssValueBuilder( string $category, callable $builder ): void {
 		self::$cssValueBuilders[ $category ] = $builder;
 	}
@@ -535,6 +571,9 @@ final class ElementStyle {
 	 */
 	private const SELF_VALIDATING_CATEGORIES = [ 'content', 'image', 'backgroundLayers' ];
 
+	/**
+	 * @since 1.0.0
+	 */
 	public static function cssValueForCategory( ?string $category, mixed $v ): string {
 		self::ensureCssValueBuilders();
 		if ( null !== $category && isset( self::$cssValueBuilders[ $category ] ) ) {
@@ -563,6 +602,8 @@ final class ElementStyle {
 	 * Usage in render.php:
 	 *   $props = ElementStyle::blockProps($attributes['blicks'] ?? null, $attributes['uniqueId'] ?? '', 'container');
 	 *   echo '<div class="' . esc_attr($props['class']) . '" style="' . esc_attr($props['style']) . '">';
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param list<string> $scopedCss Extra already-scoped rules to queue (e.g. from a block's own render).
 	 * @return array{class: string, style: string}
@@ -621,6 +662,10 @@ final class ElementStyle {
 		return '' !== $clean ? $clean : $empty;
 	}
 
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Removed the `$fallbackCategory` parameter.
+	 */
 	private static function valOrToken( string $category, mixed $v ): string {
 		$s = trim( (string) ( $v ?? '' ) );
 		if ( '' === $s ) {
@@ -656,6 +701,8 @@ final class ElementStyle {
 	 * Route one slot's value to the part buckets. False means the slot styles the element and the
 	 * caller's tier-1/2 path runs; a part slot only ever adds scoped CSS.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string,mixed> $rule
 	 * @param array<string,mixed> $acc  uid plus references to the buckets / styled / authored sets.
 	 */
@@ -686,6 +733,8 @@ final class ElementStyle {
 
 	/**
 	 * The declarations the static consumer class would have applied, written out for a part.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string,mixed> $rule
 	 */
@@ -767,6 +816,8 @@ final class ElementStyle {
 	 * Turn the collected part declarations into scoped rules, widest breakpoint first, with the
 	 * reduced-motion and timeline guards runtime.scss puts round animation on the element.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, list<string>> $buckets
 	 * @param list<string>                $scopedCss
 	 * @param array<string, true>         $styled
@@ -835,7 +886,11 @@ final class ElementStyle {
 		}
 	}
 
-	/** Wrap a rule in one `@media` — plain CSS cannot nest two, so queries join with `and`. */
+	/**
+	 * Wrap a rule in one `@media` — plain CSS cannot nest two, so queries join with `and`.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function wrapQuery( string $bpQuery, string $extra, string $body ): string {
 		$query = implode( ' and ', array_filter( [ $bpQuery, $extra ], static fn ( string $q ): bool => '' !== $q ) );
 
@@ -851,6 +906,9 @@ final class ElementStyle {
 	/**
 	 * Pull a representative scalar (default/base, else first set) from a control's value tree.
 	 * Element slots only — mirror of representativeValue() in vars.ts.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Skips slots that are not element slots when picking a value.
 	 */
 	private static function representativeValue( mixed $tree ): mixed {
 		if ( ! is_array( $tree ) ) {
@@ -890,6 +948,8 @@ final class ElementStyle {
 	}
 
 	/**
+	 * @since 1.0.0
+	 *
 	 * @param array<string,mixed> $rule
 	 * @param list<string>        $scopedCss
 	 */
@@ -924,6 +984,10 @@ final class ElementStyle {
 		$scopedCss[] = self::wrapMotionRule( $rule, self::wrapAtRule( $rule, $body ) );
 	}
 
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Added `outline`, `content` and `backgroundLayers` builders; removed `decoration`.
+	 */
 	private static function ensureCssValueBuilders(): void {
 		if ( [] !== self::$cssValueBuilders ) {
 			return;
@@ -957,7 +1021,11 @@ final class ElementStyle {
 		return '' !== $clean ? 'url("' . $clean . '")' : '';
 	}
 
-	/** A colour that may be a palette token slug (`primary`) or any CSS colour — mirror of vars.ts. */
+	/**
+	 * A colour that may be a palette token slug (`primary`) or any CSS colour — mirror of vars.ts.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function colourOrToken( mixed $v ): string {
 		$s = trim( is_scalar( $v ) ? (string) $v : '' );
 		if ( '' === $s ) {
@@ -967,7 +1035,11 @@ final class ElementStyle {
 		return Tokens::isToken( 'color', $s ) ? 'var(--blicks-color-' . $s . ')' : CssValue::clean( $s );
 	}
 
-	/** One `box-shadow` layer, or '' when any part of it fails validation. */
+	/**
+	 * One `box-shadow` layer, or '' when any part of it fails validation.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function shadowLayer( mixed $layer ): string {
 		if ( ! is_array( $layer ) ) {
 			return '';
@@ -993,6 +1065,9 @@ final class ElementStyle {
 	/**
 	 * `box-shadow`: a shadow-token slug, one layer, or a list of layers stacked first-on-top. A layer
 	 * that fails validation drops the whole value rather than shifting the stack. Mirror of vars.ts.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Accepts a list of shadow layers and returns `''` if any layer is invalid.
 	 */
 	private static function boxShadowBuilder( mixed $v ): string {
 		if ( is_string( $v ) ) {
@@ -1008,7 +1083,11 @@ final class ElementStyle {
 		return in_array( '', $out, true ) ? '' : implode( ', ', $out );
 	}
 
-	/** One background layer: a gradient, a picture or a flat tint — mirror of vars.ts. */
+	/**
+	 * One background layer: a gradient, a picture or a flat tint — mirror of vars.ts.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function backgroundLayer( mixed $layer ): string {
 		if ( ! is_array( $layer ) ) {
 			return '';
@@ -1047,7 +1126,11 @@ final class ElementStyle {
 		return '';
 	}
 
-	/** `background.layers`: layers top first, as the `background` shorthand. Mirror of vars.ts. */
+	/**
+	 * `background.layers`: layers top first, as the `background` shorthand. Mirror of vars.ts.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function backgroundLayersBuilder( mixed $v ): string {
 		if ( ! is_array( $v ) || ! array_is_list( $v ) ) {
 			return '';
@@ -1056,7 +1139,12 @@ final class ElementStyle {
 		return implode( ', ', array_filter( array_map( [ self::class, 'backgroundLayer' ], $v ), static fn ( string $l ): bool => '' !== $l ) );
 	}
 
-	/** One layer `{ x, y, blur, color }`, or a list stacked first-on-top — mirror of vars.ts. */
+	/**
+	 * One layer `{ x, y, blur, color }`, or a list stacked first-on-top — mirror of vars.ts.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Accepts a list of shadow layers and returns `''` if any layer is invalid.
+	 */
 	private static function textShadowBuilder( mixed $v ): string {
 		if ( ! is_array( $v ) || [] === $v ) {
 			return '';
@@ -1070,6 +1158,8 @@ final class ElementStyle {
 	/**
 	 * One text-shadow layer. A side is unset only when it is missing or empty: `"0"` is a real
 	 * offset, which `empty()` would have dropped along with the whole shadow.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function textShadowLayer( mixed $v ): string {
 		$set = static fn ( mixed $x ): bool => is_scalar( $x ) && '' !== (string) $x;
@@ -1169,6 +1259,8 @@ final class ElementStyle {
 
 	/**
 	 * `outline`: a raw outline string, or `{ width, style, color }`. Mirror of outlineBuilder() in vars.ts.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function outlineBuilder( mixed $v ): string {
 		if ( is_string( $v ) ) {

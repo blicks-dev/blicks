@@ -3,6 +3,7 @@
  * The style engine, described read-only for code outside it.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -27,6 +28,8 @@ defined( 'ABSPATH' ) || exit;
  * Part of the extension API (`tests/Unit/Core/ExtensionApiTest.php`). `version` is the format of
  * the array this returns; it goes up when a key is removed or changes meaning, never for an
  * addition.
+ *
+ * @since 2.0.0
  */
 final class EngineSchema {
 
@@ -37,6 +40,8 @@ final class EngineSchema {
 
 	/**
 	 * The whole description.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{
 	 *     version: int,
@@ -132,6 +137,8 @@ final class EngineSchema {
 	/**
 	 * One control's description, or null for an id the engine does not ship.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, mixed>|null
 	 */
 	public static function control( string $id ): ?array {
@@ -146,6 +153,8 @@ final class EngineSchema {
 
 	/**
 	 * Every built-in control id, in emission order.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<string>
 	 */

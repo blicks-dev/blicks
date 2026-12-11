@@ -23,6 +23,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * `str_starts_with( $raw, 'var(' )` is **not** enough — it also accepts
  * `var(--a); background: <anything>`, letting a stored value inject extra declarations into the
  * wrapper's style attribute.
+ *
+ * @since 1.0.0
  */
 final class Dimension {
 
@@ -44,6 +46,8 @@ final class Dimension {
 	private const FUNCTION_RE = '/^(?:var|calc|clamp|min|max)\([a-zA-Z0-9 \t.,%_+\/*()-]*\)$/';
 
 	/**
+	 * @since 1.0.0
+	 *
 	 * @param mixed $value Raw attribute value.
 	 * @param string $fallback Returned whenever the value is empty or not provably safe.
 	 */

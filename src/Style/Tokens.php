@@ -16,13 +16,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Reads the shared design-token catalogue (resources/design-system/tokens.json) — the same
  * file the TypeScript engine imports — so token detection is identical on both sides.
+ *
+ * @since 1.0.0
  */
 final class Tokens {
 
 	/** @var array<string, list<string>>|null */
 	private static ?array $catalogue = null;
 
-	/** Whether $value is a known token slug in $category. */
+	/**
+	 * Whether $value is a known token slug in $category.
+	 *
+	 * @since 1.0.0
+	 */
 	public static function isToken( string $category, mixed $value ): bool {
 		if ( ! is_string( $value ) ) {
 			return false;

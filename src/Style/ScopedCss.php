@@ -18,6 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Static blocks feed this from the render_block filter; dynamic render.php files can feed the
  * same queue via ElementStyle::blockProps(). The provider prints the queue once in wp_footer.
+ *
+ * @since 1.0.0
  */
 final class ScopedCss {
 
@@ -44,10 +46,16 @@ final class ScopedCss {
 		}
 	}
 
+	/**
+	 * @since 1.0.0
+	 */
 	public static function css(): string {
 		return implode( '', self::$rules );
 	}
 
+	/**
+	 * @since 1.0.0
+	 */
 	public static function reset(): void {
 		self::$seen = [];
 		self::$rules = [];
