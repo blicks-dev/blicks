@@ -20,6 +20,8 @@ use Blicks\Settings\AdminSettings;
 /**
  * The design-token catalogue for the active theme, merging the shared plugin
  * catalogue with what theme.json declares.
+ *
+ * @since 1.0.0
  */
 final class Catalogue {
 
@@ -92,6 +94,9 @@ final class Catalogue {
 	}
 
 	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Added the `$languageId` parameter and a `language` key in the result.
+	 *
 	 * @param array<string, mixed>|null $overrides
 	 * @param string|null                $languageId Draw it in this design language instead of the
 	 *                                               site's: the Studio library previews patterns

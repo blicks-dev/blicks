@@ -7,7 +7,6 @@ export function AccordionItemSettings( { attributes, setAttributes }: PanelProps
 		<Sec title={ __( 'Opening', 'blicks' ) } icon="unfold_more" value={ attributes.open ? __( 'Open', 'blicks' ) : __( 'Closed', 'blicks' ) }>
 			<Switch
 				label={ __( 'Open when the page loads', 'blicks' ) }
-				hint={ __( 'Give it an HTML anchor under More and a link to #that-anchor opens it and scrolls to it.', 'blicks' ) }
 				checked={ !! attributes.open }
 				onChange={ ( open ) => setAttributes( { open } ) }
 			/>

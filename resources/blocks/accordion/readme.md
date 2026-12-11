@@ -13,5 +13,4 @@ The Accordion's settings. **Look**: Lines between the rows, Cards, or Plain. **I
 ## Tips
 
 - Style an item when it is open under **Style › States › On**, or a title's or panel's blocks under **Card on**: an open item counts as on.
-- Give an item an HTML anchor under **More**, and a link to `#that-anchor` opens it and scrolls to it.
 - Turn on FAQ for search on one Accordion per page.

@@ -26,6 +26,8 @@ final class TypeRoleProjection {
 	/**
 	 * Live values for every role, projected from the active theme + user Global Styles.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @return array<string, array<string, string>>
 	 */
 	public static function current(): array {

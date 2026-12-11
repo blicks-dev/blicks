@@ -3,6 +3,7 @@
  * CSV export of entries.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -22,13 +23,19 @@ use Blicks\Http\Controllers\EntriesController;
  * appear, headed by the field's label when one was stored; each value as its type displays it
  * ({@see Entries::display()}). A spreadsheet runs a cell that starts
  * with `= + - @` (or a tab / carriage return) as a formula, so such a cell gets a leading `'`.
+ *
+ * @since 2.0.0
  */
 final class EntriesCsv {
 
 	/** Entries read per query while streaming. */
 	private const BATCH = 200;
 
-	/** Streams the CSV for admin-post.php?action=blicks_entries_csv. */
+	/**
+	 * Streams the CSV for admin-post.php?action=blicks_entries_csv.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function download(): void {
 		if ( ! Entries::capability() ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to export entries.', 'blicks' ), '', [ 'response' => 403 ] );
@@ -61,6 +68,8 @@ final class EntriesCsv {
 
 	/**
 	 * Every entry of the form (every form when `$form` is empty), newest first.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<array<string, mixed>>
 	 */
@@ -96,6 +105,8 @@ final class EntriesCsv {
 
 	/**
 	 * The CSV as rows, header first, every cell guarded.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<array<string, mixed>> $entries From {@see Entries::get()}.
 	 * @return list<list<string>>
@@ -139,7 +150,11 @@ final class EntriesCsv {
 		return $rows;
 	}
 
-	/** One cell, with a leading `'` when a spreadsheet would read it as a formula. */
+	/**
+	 * One cell, with a leading `'` when a spreadsheet would read it as a formula.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function cell( string $value ): string {
 		return '' !== $value && false !== strpos( "=+-@\t\r", $value[0] ) ? "'" . $value : $value;
 	}

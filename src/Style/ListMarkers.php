@@ -3,6 +3,7 @@
  * Icon markers for the List block.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -23,10 +24,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Names resolve exactly as `iconClass()` does in `resources/blocks/list/model.ts`: aliases first,
  * then the registry's own fallback, so the class saved in the editor always has a rule here.
+ *
+ * @since 2.0.0
  */
 final class ListMarkers {
 
-	/** The icon a List or List item draws for `$name`, as its class names it; '' for none. */
+	/**
+	 * The icon a List or List item draws for `$name`, as its class names it; '' for none.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function iconName( mixed $name ): string {
 		$key = Icons::resolve( is_string( $name ) ? $name : '' );
 
@@ -37,7 +44,11 @@ final class ListMarkers {
 		return 1 === preg_match( '/^[a-z0-9-]+$/', $key ) ? $key : '';
 	}
 
-	/** The rule that draws one icon marker, or '' when the icon has no art. */
+	/**
+	 * The rule that draws one icon marker, or '' when the icon has no art.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function rule( string $name ): string {
 		$body = Icons::body( $name );
 
@@ -51,7 +62,11 @@ final class ListMarkers {
 		return '.bl-li-ic-' . $name . '{--bl-li-icon:' . $url . '}';
 	}
 
-	/** The icon a rendered block asks for: an icon list's own, or an item's. '' for anything else. */
+	/**
+	 * The icon a rendered block asks for: an icon list's own, or an item's. '' for anything else.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function iconFor( array $block ): string {
 		$name  = $block['blockName'] ?? '';
 		$attrs = is_array( $block['attrs'] ?? null ) ? $block['attrs'] : [];
@@ -86,7 +101,11 @@ final class ListMarkers {
 		return '';
 	}
 
-	/** Queue the marker rule a rendered block needs, once per icon per page. */
+	/**
+	 * Queue the marker rule a rendered block needs, once per icon per page.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function collect( array $block ): void {
 		$icon = self::iconFor( $block );
 

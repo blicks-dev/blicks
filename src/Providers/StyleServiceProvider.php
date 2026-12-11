@@ -66,6 +66,8 @@ final class StyleServiceProvider extends ServiceProvider {
 	 * "attention,". Only the chunks that are nothing but whitespace and sit between two children
 	 * go, so the block's own markup and its text are untouched.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $block
 	 * @return array<string, mixed>
 	 */
@@ -85,6 +87,8 @@ final class StyleServiceProvider extends ServiceProvider {
 	/**
 	 * Inner content with the whitespace around the block's element and between two of its
 	 * children removed.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<string|null> $content
 	 * @return list<string|null>
@@ -110,6 +114,10 @@ final class StyleServiceProvider extends ServiceProvider {
 		return $content;
 	}
 
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Enqueues the interactions runtime for blocks with `data-bl-do`; uses `BlockSupport::usesBlicks()`.
+	 */
 	#[Action( 'render_block', priority: 10, args: 2 )]
 	public function collectScopedCss( string $block_content, array $block ): string {
 		$name = $block['blockName'] ?? '';
@@ -155,7 +163,11 @@ final class StyleServiceProvider extends ServiceProvider {
 		return $block_content;
 	}
 
-	/** An icon List draws its markers from one rule per icon on the page (see ListMarkers). */
+	/**
+	 * An icon List draws its markers from one rule per icon on the page (see ListMarkers).
+	 *
+	 * @since 2.0.0
+	 */
 	#[Action( 'render_block', priority: 10, args: 2 )]
 	public function collectListMarkers( string $block_content, array $block ): string {
 		ListMarkers::collect( $block );
@@ -163,7 +175,11 @@ final class StyleServiceProvider extends ServiceProvider {
 		return $block_content;
 	}
 
-	/** The interactions runtime (resources/runtime/interactions.ts), in the footer, once. */
+	/**
+	 * The interactions runtime (resources/runtime/interactions.ts), in the footer, once.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function enqueueInteractions(): void {
 		if ( wp_script_is( 'blicks-interactions', 'enqueued' ) || ! file_exists( BasePlugin::path( 'build/interactions.js' ) ) ) {
 			return;
@@ -182,6 +198,8 @@ final class StyleServiceProvider extends ServiceProvider {
 
 	/**
 	 * Add generated scope classes and custom attributes to the rendered wrapper tag.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param array<string,string> $attrPairs
 	 */

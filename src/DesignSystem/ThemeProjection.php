@@ -168,6 +168,8 @@ final class ThemeProjection {
 	 * shared catalogue (`resources/design-system/tokens.json`) resolves to before the active theme
 	 * is projected over them, so they double as the base-scale floor {@see CssVariables} emits.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, array<string, string>>
 	 */
 	public static function baseFallbacks(): array {
@@ -180,7 +182,11 @@ final class ThemeProjection {
 		return self::fromSettings( is_array( $settings ) ? $settings : [], $catalogue );
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 1.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	public static function currentSettings(): array {
 		$settings = wp_get_global_settings();
 
@@ -188,6 +194,9 @@ final class ThemeProjection {
 	}
 
 	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Adjusts colour foreground tokens to stay readable on their backgrounds.
+	 *
 	 * @param array<string, mixed> $settings
 	 * @param array<string, list<string>> $catalogue
 	 * @return array<string, array<string, string>>
@@ -286,6 +295,8 @@ final class ThemeProjection {
 	 * the resolved CSS stack, and the theme.json origin so the manager UI can tell
 	 * theme-baked families from user-installed ones (only the latter are uninstallable).
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param array<string,mixed>|null $settings Pass an explicit settings tree (used by tests);
 	 *                                           defaults to `wp_get_global_settings()`.
 	 * @return list<array{slug:string, name:string, fontFamily:string, source:string}>
@@ -354,6 +365,9 @@ final class ThemeProjection {
 	}
 
 	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Added the `$readable` parameter to keep colour foregrounds readable.
+	 *
 	 * @param array<string, array<string, string>> $values
 	 * @param array{tokens: array<string, array<string, string>>, breakpoints: array<string, int>} $overrides
 	 * @param bool $readable Keep text readable on a fill this layer changes without its foreground
@@ -389,6 +403,8 @@ final class ThemeProjection {
 	 * of the plugin's light and dark foregrounds reads better on that fill. A foreground the same
 	 * layer sets is the author's choice and left alone, and so is any colour this cannot parse
 	 * (a `var()`, `color-mix()`, a named colour): no guess is better than a wrong one.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, string> $colors
 	 * @param list<string>          $set    Slugs this layer set.

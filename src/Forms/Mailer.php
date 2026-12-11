@@ -3,6 +3,7 @@
  * Emails a sent form.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -20,12 +21,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The visitor's values reach the email in three places, each guarded: the subject (`{name}` tags,
  * line breaks stripped so no header can be added), the Reply-To header (a validated address, no
  * line breaks), and the HTML body (every value escaped).
+ *
+ * @since 2.0.0
  */
 final class Mailer {
 
 	private const SUBJECT_MAX = 200;
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed>                $form    From {@see Locator::find()}.
 	 * @param array<string, mixed>                $values  Validated values.
 	 * @param int                                 $entryId The stored entry, 0 when not stored.
@@ -75,6 +80,8 @@ final class Mailer {
 	/**
 	 * The saved recipients that are addresses, or the admin email.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<string>
 	 */
 	public static function recipients( string $list ): array {
@@ -102,6 +109,8 @@ final class Mailer {
 	/**
 	 * The subject: the saved one with `{name}` tags filled, or "New entry: <form title>". One line.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $values
 	 */
 	public static function subject( string $subject, string $title, array $values ): string {
@@ -126,6 +135,8 @@ final class Mailer {
 	/**
 	 * The first email field's value when it is an address, '' otherwise.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param list<array<string, mixed>> $fields
 	 * @param array<string, mixed>       $values
 	 */
@@ -147,6 +158,8 @@ final class Mailer {
 	}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param list<array<string, mixed>> $fields
 	 * @param array<string, mixed>       $values
 	 */
@@ -190,6 +203,9 @@ final class Mailer {
 			. '</body></html>';
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function text( mixed $value ): string {
 		return is_array( $value ) ? implode( ', ', array_filter( $value, 'is_string' ) ) : ( is_scalar( $value ) ? (string) $value : '' );
 	}

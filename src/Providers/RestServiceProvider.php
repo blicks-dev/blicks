@@ -46,6 +46,11 @@ final class RestServiceProvider extends ServiceProvider {
 	// Every argument below carries a sanitize_callback (see Blicks\Http\RestArgs) — a bare
 	// 'type' is advisory and does not cause WordPress to sanitize anything. Structured payloads
 	// are narrowed a second time by the allowlist validators that own each shape.
+
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Added the design language, kits, marketplace, studio entity, loop and data endpoint routes.
+	 */
 	#[Action( 'init' )]
 	public function registerRoutes(): void {
 		Rest::get( 'blicks/v1', 'dashboard', [ DashboardController::class, 'summary' ] )

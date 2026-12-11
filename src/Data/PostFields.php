@@ -3,6 +3,7 @@
  * The fields a post offers to a Loop.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -24,12 +25,21 @@ use WP_Post;
  * not protected (no leading underscore) are offered, plus whatever the `blicks_loop_meta_keys`
  * filter adds for one post type. WooCommerce products get their price, stock and rating through
  * the product API instead, since those live in protected meta.
+ *
+ * @since 2.0.0
  */
 final class PostFields {
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	public static function item( WP_Post $post ): array {
 		$type = $post->post_type;
 		$image = (int) get_post_thumbnail_id( $post );
@@ -75,6 +85,8 @@ final class PostFields {
 	 * Additions only: a key the item already has keeps its value, so a filter cannot change what
 	 * `url` or `title` mean to every card already built.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $item
 	 * @return array<string, mixed>
 	 */
@@ -86,6 +98,8 @@ final class PostFields {
 		 * non-string keys and values that are neither scalar nor arrays. The editor lists a Loop's
 		 * fields from its first item, so give every post of a type the same keys, with an empty value
 		 * where one has none.
+		 *
+		 * @since 2.0.0
 		 *
 		 * @param array<string, mixed> $fields Fields to add. Empty by default.
 		 * @param WP_Post              $post   The post.
@@ -106,7 +120,11 @@ final class PostFields {
 		return $out;
 	}
 
-	/** Whether a meta key may be read into a page: not protected, and registered for REST or allowed by the filter. */
+	/**
+	 * Whether a meta key may be read into a page: not protected, and registered for REST or allowed by the filter.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function publicMeta( string $key, string $type = '' ): bool {
 		if ( '' === $key || is_protected_meta( $key, 'post' ) ) {
 			return false;
@@ -118,6 +136,8 @@ final class PostFields {
 	/**
 	 * Whether a meta key is registered as a number (`type` `number` or `integer`), for this post
 	 * type or for every type. Unregistered keys are text.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function numericMeta( string $key, string $type = '' ): bool {
 		foreach ( [ $type, '' ] as $subtype ) {
@@ -132,6 +152,8 @@ final class PostFields {
 
 	/**
 	 * The custom-field keys offered for a post type.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<string>
 	 */
@@ -151,6 +173,8 @@ final class PostFields {
 		 *
 		 * Protected keys (a leading underscore) are removed afterwards whatever this returns.
 		 *
+		 * @since 2.0.0
+		 *
 		 * @param list<string> $keys Registered, REST-visible, unprotected keys.
 		 * @param string       $type The post type ('' for keys shared by every type).
 		 */
@@ -163,6 +187,8 @@ final class PostFields {
 	 * Category-like and tag-like term names: the type's first public hierarchical taxonomy and its
 	 * first public flat one (`category`/`post_tag` for posts, `product_cat`/`product_tag` for
 	 * products).
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{0: list<string>, 1: list<string>}
 	 */
@@ -188,7 +214,11 @@ final class PostFields {
 		return $out;
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	private static function product( int $id ): array {
 		$product = wc_get_product( $id );
 		if ( ! $product ) {

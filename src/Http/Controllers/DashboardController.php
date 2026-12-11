@@ -70,6 +70,9 @@ final class DashboardController {
 		return $entries;
 	}
 
+	/**
+	 * @since 1.0.0
+	 */
 	private static function globalStylesModifiedAt(): ?string {
 		$postId = (int) \WP_Theme_JSON_Resolver::get_user_global_styles_post_id();
 		if ( $postId <= 0 ) {
@@ -83,6 +86,10 @@ final class DashboardController {
 			: null;
 	}
 
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Falls back to the label "Active palette" instead of "Active design theme".
+	 */
 	private static function activeThemeName(): string {
 		$active = DesignThemes::find( DesignThemes::all()['active'] );
 

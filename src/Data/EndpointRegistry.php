@@ -3,6 +3,7 @@
  * The endpoints administrators allow Loops to read.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -26,6 +27,8 @@ use Blicks\Models\SettingModel;
  *
  * {@see self::check()} is the same refusal list the editor shows before saving; the fetch itself
  * goes through `wp_safe_remote_get`, which checks again after DNS resolution.
+ *
+ * @since 2.0.0
  */
 final class EndpointRegistry {
 
@@ -44,10 +47,15 @@ final class EndpointRegistry {
 	private const MAX_NAME = 60;
 	private const MAX_URL = 2048;
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
 	/**
 	 * Every endpoint, in the order they were added.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<array{id: string, name: string, url: string, cache: string, keepLastGood: bool}>
 	 */
@@ -65,7 +73,11 @@ final class EndpointRegistry {
 		return $out;
 	}
 
-	/** @return array{id: string, name: string, url: string, cache: string, keepLastGood: bool}|null */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array{id: string, name: string, url: string, cache: string, keepLastGood: bool}|null
+	 */
 	public static function find( string $id ): ?array {
 		foreach ( self::all() as $endpoint ) {
 			if ( $endpoint['id'] === $id ) {
@@ -78,6 +90,8 @@ final class EndpointRegistry {
 
 	/**
 	 * Add an endpoint, or replace the one with id `$original`.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $payload name, url, cache, keepLastGood; id is derived from the name on add.
 	 * @return array{ok: bool, errors: array<string, string>, endpoints: list<array<string, mixed>>, id?: string}
@@ -153,7 +167,11 @@ final class EndpointRegistry {
 		];
 	}
 
-	/** @return list<array<string, mixed>> What is left. */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return list<array<string, mixed>> What is left.
+	 */
 	public static function delete( string $id ): array {
 		$endpoints = array_values( array_filter( self::all(), static fn ( array $e ): bool => $e['id'] !== $id ) );
 		SettingModel::setValue( self::SETTING, $endpoints );
@@ -168,6 +186,8 @@ final class EndpointRegistry {
 	 * loopback, link-local or `.local`/`.internal` host, so the site cannot be pointed at its own
 	 * network. A host name that later resolves to such an address is refused at fetch time by
 	 * `wp_safe_remote_get`.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function check( string $url ): string {
 		if ( '' === $url || strlen( $url ) > self::MAX_URL ) {
@@ -197,11 +217,16 @@ final class EndpointRegistry {
 		return '';
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function privateMessage(): string {
 		return __( 'Private and local addresses are blocked, so the site can’t be used to reach its own network.', 'blicks' );
 	}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $entry
 	 * @return array{id: string, name: string, url: string, cache: string, keepLastGood: bool}|null
 	 */
@@ -222,7 +247,11 @@ final class EndpointRegistry {
 		];
 	}
 
-	/** @param list<array{id: string}> $endpoints */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param list<array{id: string}> $endpoints
+	 */
 	private static function uniqueId( string $name, array $endpoints ): string {
 		$base = sanitize_title( $name );
 		$base = '' === $base ? 'endpoint' : substr( $base, 0, 40 );

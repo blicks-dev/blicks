@@ -3,6 +3,7 @@
  * Personal data export and erase for entries.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -20,6 +21,8 @@ use Blicks\Http\Controllers\EntriesController;
  * belongs to an address when one of its field values is that address. Candidates are found with
  * a LIKE over the stored JSON and then confirmed by decoding, so `ann@example.com` never matches
  * `joann@example.com`.
+ *
+ * @since 2.0.0
  */
 final class Privacy {
 
@@ -32,6 +35,8 @@ final class Privacy {
 	private const ERASE_BATCH = 100;
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $exporters
 	 * @return array<string, mixed>
 	 */
@@ -45,6 +50,8 @@ final class Privacy {
 	}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $erasers
 	 * @return array<string, mixed>
 	 */
@@ -57,7 +64,11 @@ final class Privacy {
 		return $erasers;
 	}
 
-	/** On admin_init: the privacy policy text. */
+	/**
+	 * On admin_init: the privacy policy text.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function policy(): void {
 		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
 			return;
@@ -70,6 +81,8 @@ final class Privacy {
 	}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @return array{data: list<array{group_id: string, group_label: string, item_id: string, data: list<array{name: string, value: string}>}>, done: bool}
 	 */
 	public static function export( string $email, int $page = 1 ): array {
@@ -131,6 +144,8 @@ final class Privacy {
 	/**
 	 * Delete the entries sent with the address, a batch per call.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array{items_removed: bool, items_retained: bool, messages: list<string>, done: bool}
 	 */
 	public static function erase( string $email, int $page = 1 ): array {
@@ -167,6 +182,8 @@ final class Privacy {
 
 	/**
 	 * Entry ids whose stored fields mention the address, oldest first.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<int>
 	 */
@@ -214,6 +231,8 @@ final class Privacy {
 
 	/**
 	 * Whether one of the entry's values is the address itself.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $entry
 	 */

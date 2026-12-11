@@ -3,6 +3,7 @@
  * Finds and edits one element in a block's saved markup.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -23,15 +24,22 @@ if ( ! defined( 'ABSPATH' ) ) {
  * in is encoded by the processor, so it can only ever be one attribute's value.
  *
  * Selectors: `:root` (the first element), `tag`, `tag.class`, or a comma list of those.
+ *
+ * @since 2.0.0
  */
 final class Markup {
 
 	private const VOID = [ 'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr' ];
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
 	/**
 	 * The first element matching a selector: where its opening tag starts and ends, and its name.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{start: int, end: int, tag: string}|null
 	 */
@@ -81,6 +89,8 @@ final class Markup {
 	 * markup (a list item whose nested list comes later), everything after the opening tag is
 	 * replaced.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array{start: int, end: int, tag: string} $found
 	 */
 	public static function replaceInner( string $html, array $found, string $inner ): string {
@@ -100,6 +110,8 @@ final class Markup {
 	 * unquoted, or bare), and never duplicated. `$value` is raw text: the processor encodes it,
 	 * and runs `esc_url()` on it for an address attribute (`href`, `src`). A value that encoding
 	 * empties removes the attribute rather than leaving the template's.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array{start: int, end: int, tag: string} $found
 	 */
@@ -122,6 +134,8 @@ final class Markup {
 
 	/**
 	 * Where the closing tag of an element starts, or null.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array{start: int, end: int, tag: string} $found
 	 */

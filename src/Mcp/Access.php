@@ -3,6 +3,7 @@
  * Whether MCP access is on, and the agents that may use it.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -32,6 +33,8 @@ use WP_Error;
  *
  * Each client gets a fixed `app_id`, which is how this class recognises its own passwords among the
  * account's others and refuses to rename or revoke one it did not create.
+ *
+ * @since 2.0.0
  */
 final class Access {
 
@@ -46,7 +49,11 @@ final class Access {
 		'other' => [ '1b6d0a52-5f0e-4c3e-9a51-2f6a1c7e0b05', 'Other' ],
 	];
 
-	/** Is MCP access on? Read directly so it works before the plugin has booted. */
+	/**
+	 * Is MCP access on? Read directly so it works before the plugin has booted.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function enabled(): bool {
 		global $wpdb;
 
@@ -57,16 +64,27 @@ final class Access {
 		return true === SettingModel::getValue( self::ENABLED, false );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function setEnabled( bool $enabled ): void {
 		SettingModel::setValue( self::ENABLED, $enabled );
 	}
 
-	/** The address a client connects to. */
+	/**
+	 * The address a client connects to.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function endpoint(): string {
 		return rest_url( ltrim( McpServer::restPath(), '/' ) );
 	}
 
-	/** Can this account have application passwords at all? Sites and hosts can turn them off. */
+	/**
+	 * Can this account have application passwords at all? Sites and hosts can turn them off.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function passwordsAvailable( int $userId ): bool {
 		$user = get_userdata( $userId );
 
@@ -75,6 +93,8 @@ final class Access {
 
 	/**
 	 * The screen's view of access: the switch, the address, and this account's agents.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, mixed>
 	 */
@@ -95,6 +115,8 @@ final class Access {
 	/**
 	 * This account's agent passwords, newest first. Never the password itself — WordPress keeps
 	 * only its hash.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<array{uuid: string, name: string, client: string, created: string, lastUsed: string}>
 	 */
@@ -124,6 +146,8 @@ final class Access {
 
 	/**
 	 * Create an agent password. The plain password is in the result and nowhere else, ever.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{password: string, agent: array<string, string>}|WP_Error
 	 */
@@ -172,6 +196,8 @@ final class Access {
 	/**
 	 * Rename one of this account's agent passwords.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return true|WP_Error True on success. Declared `bool` natively: a standalone `true` type needs PHP 8.2.
 	 */
 	public static function renameAgent( int $userId, string $uuid, string $name ): bool|WP_Error {
@@ -195,6 +221,8 @@ final class Access {
 	/**
 	 * Revoke one of this account's agent passwords. It stops working on the next request.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return true|WP_Error True on success. Declared `bool` natively: a standalone `true` type needs PHP 8.2.
 	 */
 	public static function revokeAgent( int $userId, string $uuid ): bool|WP_Error {
@@ -213,6 +241,8 @@ final class Access {
 	 * Is this one of the account's Blicks agent passwords? Anything else — another plugin's
 	 * password, another account's — is answered as "not found", never touched.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return true|WP_Error True when owned. Declared `bool` natively: a standalone `true` type needs PHP 8.2.
 	 */
 	private static function owned( int $userId, string $uuid ): bool|WP_Error {
@@ -228,19 +258,28 @@ final class Access {
 	/**
 	 * Is this application-password record one of the agent passwords Blicks made?
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $item As WordPress stores it.
 	 */
 	public static function isAgentItem( array $item ): bool {
 		return null !== self::clientFor( (string) ( $item['app_id'] ?? '' ) );
 	}
 
-	/** Is the password with this uuid, on this account, a Blicks agent password? */
+	/**
+	 * Is the password with this uuid, on this account, a Blicks agent password?
+	 *
+	 * @since 2.0.0
+	 */
 	public static function isAgentPassword( int $userId, string $uuid ): bool {
 		$item = WP_Application_Passwords::get_user_application_password( $userId, $uuid );
 
 		return is_array( $item ) && self::isAgentItem( $item );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function clientFor( string $appId ): ?string {
 		foreach ( self::CLIENTS as $client => [ $id ] ) {
 			if ( $id === $appId ) {
@@ -251,6 +290,9 @@ final class Access {
 		return null;
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function date( mixed $timestamp ): string {
 		return is_numeric( $timestamp ) && (int) $timestamp > 0 ? gmdate( DATE_ATOM, (int) $timestamp ) : '';
 	}

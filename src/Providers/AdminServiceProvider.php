@@ -20,6 +20,8 @@ use Blicks\Core\Plugin as BasePlugin;
 
 /**
  * Registers the admin submenu pages and the plugin action links.
+ *
+ * @since 1.0.0
  */
 final class AdminServiceProvider extends ServiceProvider {
 
@@ -56,6 +58,9 @@ final class AdminServiceProvider extends ServiceProvider {
 	 * Each page also names its `group` (one of {@see self::GROUPS}) and an `order` inside it, so a
 	 * companion page lands beside the pages it belongs with rather than after every built-in.
 	 * The returned array is in menu order.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Added `mcp` and `entries` pages, and `group` and `order` keys; pages are returned sorted.
 	 *
 	 * @return array<string, array{view:string,label:string,capability:string,group:string,order:int}> slug => page
 	 */
@@ -113,6 +118,8 @@ final class AdminServiceProvider extends ServiceProvider {
 		 * it (default last). Built-ins use 0–40 in steps of 10; Overview's 0 is reserved, so a
 		 * registered page never lands above it.
 		 *
+		 * @since 2.0.0
+		 *
 		 * @param array<string, array{view:string,label:string,capability?:string,group?:string,order?:int}> $views slug => page.
 		 */
 		$filtered = apply_filters( 'blicks_admin_views', $builtin );
@@ -125,6 +132,8 @@ final class AdminServiceProvider extends ServiceProvider {
 	/**
 	 * Menu order: group by group, then `order`, then the order the pages were registered in, so
 	 * two pages with the same `order` keep a stable, predictable place.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, array{view:string,label:string,capability:string,group:string,order:int}> $views
 	 * @return array<string, array{view:string,label:string,capability:string,group:string,order:int}>
@@ -142,9 +151,17 @@ final class AdminServiceProvider extends ServiceProvider {
 		return $views;
 	}
 
-	/** Who opens Blicks › Entries: the same capability its REST routes check. */
+	/**
+	 * Who opens Blicks › Entries: the same capability its REST routes check.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function entriesCapability(): string {
-		/** This filter is documented in src/Forms/Entries.php */
+		/**
+		 * This filter is documented in src/Forms/Entries.php
+		 *
+		 * @since 2.0.0
+		 */
 		$capability = apply_filters( 'blicks_entries_capability', 'manage_options' );
 
 		return is_string( $capability ) && '' !== $capability ? $capability : 'manage_options';
@@ -159,6 +176,9 @@ final class AdminServiceProvider extends ServiceProvider {
 	 *
 	 * A `group` it does not know falls back to `build`, and an `order` below 1 is raised to 1:
 	 * a bad value moves the page, it never drops it.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Normalizes the `group` (default `build`) and `order` keys of registered pages.
 	 *
 	 * @param mixed                                                                                $filtered Raw filter output.
 	 * @param array<string, array{view:string,label:string,capability:string,group:string,order:int}> $builtin  Pages this plugin owns.
@@ -215,6 +235,8 @@ final class AdminServiceProvider extends ServiceProvider {
 	 * This is what the app routes on, so it is capability-filtered: offering a nav link to a page
 	 * WordPress will refuse is a dead end the user cannot diagnose.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @return array<string, string>
 	 */
 	public static function pageSlugs(): array {
@@ -235,6 +257,9 @@ final class AdminServiceProvider extends ServiceProvider {
 	 * The app needs to know a page exists before the companion plugin's own script has run —
 	 * otherwise the tab only appears once that bundle loads, and never at all if it fails. The
 	 * label is translated here, in the plugin that owns the string.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Treats the `mcp` and `entries` views as built-in.
 	 *
 	 * @return list<array{id:string,label:string,slug:string}>
 	 */
@@ -268,6 +293,9 @@ final class AdminServiceProvider extends ServiceProvider {
 	 * A link whose constant is undefined is omitted rather than emitted as a dead `/issues/new`
 	 * — a broken CTA is worse than an absent one.
 	 *
+	 * @since 1.0.1
+	 * @since 2.0.0 The documentation link now carries campaign tracking parameters.
+	 *
 	 * @return array<string, array{label: string, url: string}>
 	 */
 	public static function supportLinks(): array {
@@ -297,6 +325,8 @@ final class AdminServiceProvider extends ServiceProvider {
 		/**
 		 * Filters the support links shown on the Plugins screen and in the admin app.
 		 *
+		 * @since 2.0.0
+		 *
 		 * @param array<string, array{label: string, url: string}> $links key => label and url.
 		 */
 		return apply_filters( 'blicks_support_links', $links );
@@ -307,6 +337,8 @@ final class AdminServiceProvider extends ServiceProvider {
 	 *
 	 * The values are fixed strings: nothing about the site or the user goes into them. A fork that
 	 * points BLICKS_DOCS_URI at its own host gets the URL back untouched.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function campaignUrl( string $url, string $content ): string {
 		$host = (string) wp_parse_url( $url, PHP_URL_HOST );
@@ -330,6 +362,8 @@ final class AdminServiceProvider extends ServiceProvider {
 	 * The admin header draws its tabs from this, so it shows the same pages, in the same order,
 	 * with the dividers in the same places as the WP submenu.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<array{id:string,label:string,slug:string,group:string}>
 	 */
 	public static function menu(): array {
@@ -351,7 +385,11 @@ final class AdminServiceProvider extends ServiceProvider {
 		return $menu;
 	}
 
-	/** The view a slug maps to, or an empty string when the slug is not ours. */
+	/**
+	 * The view a slug maps to, or an empty string when the slug is not ours.
+	 *
+	 * @since 1.0.0
+	 */
 	public static function viewForSlug( string $slug ): string {
 		return self::views()[ $slug ]['view'] ?? '';
 	}
@@ -371,6 +409,10 @@ final class AdminServiceProvider extends ServiceProvider {
 		return isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
 	}
 
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Marks group dividers, fires `blicks_admin_page_load` per page and `blicks_admin_menu_registered`.
+	 */
 	#[Action( 'admin_menu' )]
 	public function addMenuPages(): void {
 		add_menu_page(
@@ -422,6 +464,8 @@ final class AdminServiceProvider extends ServiceProvider {
 						 * screen options, read a form post — without knowing WordPress's hook suffix
 						 * for it. A companion plugin checks `$view` for its own page.
 						 *
+						 * @since 2.0.0
+						 *
 						 * @param string $view The page's view id, e.g. `settings` or `kits`.
 						 * @param string $slug The page's slug, e.g. `blicks-settings`.
 						 */
@@ -440,6 +484,8 @@ final class AdminServiceProvider extends ServiceProvider {
 		 * its own `add_submenu_page()` call, under {@see self::PARENT_SLUG}), or to hide one from the
 		 * menu while keeping it reachable.
 		 *
+		 * @since 2.0.0
+		 *
 		 * @param array<string, array{view:string,label:string,capability:string,group:string,order:int}> $views
 		 *        Every page, in menu order, slug => page.
 		 */
@@ -452,6 +498,8 @@ final class AdminServiceProvider extends ServiceProvider {
 	 *
 	 * `add_submenu_page()` takes no class, but WordPress prints a submenu entry's fifth element as
 	 * its `<li>` class (wp-admin/menu-header.php), so the class is set on the entry it just added.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<string> $slugs Page slugs that start a group.
 	 */
@@ -473,6 +521,8 @@ final class AdminServiceProvider extends ServiceProvider {
 	/**
 	 * The divider between the Blicks submenu's groups. The menu is on every admin screen, so this
 	 * rides on core's own `admin-menu` stylesheet rather than on a Blicks one.
+	 *
+	 * @since 2.0.0
 	 */
 	#[Action( 'admin_enqueue_scripts' )]
 	public function addMenuGroupStyle(): void {
@@ -486,7 +536,11 @@ final class AdminServiceProvider extends ServiceProvider {
 	/** The notice hooks WordPress fires above a screen's content, every admin context included. */
 	public const NOTICE_HOOKS = [ 'admin_notices', 'all_admin_notices', 'user_admin_notices', 'network_admin_notices' ];
 
-	/** Whether this request is one of the Blicks admin pages, registered ones included. */
+	/**
+	 * Whether this request is one of the Blicks admin pages, registered ones included.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function isBlicksScreen(): bool {
 		$slug = self::currentSlug();
 
@@ -506,6 +560,8 @@ final class AdminServiceProvider extends ServiceProvider {
 	 *
 	 * `in_admin_header` fires in admin-header.php just before the notice hooks run, late enough that
 	 * every plugin has registered its notice, and only on screens that render the admin chrome.
+	 *
+	 * @since 2.0.0
 	 */
 	#[Action( 'in_admin_header', PHP_INT_MAX )]
 	public function hideAdminNotices(): void {

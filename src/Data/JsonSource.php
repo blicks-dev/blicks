@@ -3,6 +3,7 @@
  * Reads a Loop's items out of JSON.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -21,6 +22,8 @@ use WP_Error;
  * A Loop does not ask for a path: it offers every list of objects inside the JSON ("data.items · 8
  * items") and stores the one chosen. When that path is gone (the JSON changed) the first list is
  * used, so a Loop keeps showing something sensible instead of nothing.
+ *
+ * @since 2.0.0
  */
 final class JsonSource {
 
@@ -30,10 +33,15 @@ final class JsonSource {
 	/** How deep the list finder looks. Real APIs nest their lists two or three levels down. */
 	private const SCAN_DEPTH = 6;
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
 	/**
 	 * Decode JSON with the size and depth caps.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return mixed|WP_Error
 	 */
@@ -56,6 +64,8 @@ final class JsonSource {
 	/**
 	 * The items at `$path`, or in the first list found when the path is empty or missing.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array{items: list<array<string, mixed>>, path: string}|WP_Error
 	 */
 	public static function items( mixed $value, string $path ): array|WP_Error {
@@ -76,6 +86,8 @@ final class JsonSource {
 	/**
 	 * Every list of objects inside a value, in document order, with its dot path and length.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<array{path: string, count: int}>
 	 */
 	public static function lists( mixed $value ): array {
@@ -85,7 +97,11 @@ final class JsonSource {
 		return $out;
 	}
 
-	/** The value at a dot path ("data.items"); "" is the value itself. */
+	/**
+	 * The value at a dot path ("data.items"); "" is the value itself.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function at( mixed $value, string $path ): mixed {
 		if ( '' === $path ) {
 			return $value;
@@ -101,7 +117,11 @@ final class JsonSource {
 		return $value;
 	}
 
-	/** @param list<array{path: string, count: int}> $out */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param list<array{path: string, count: int}> $out
+	 */
 	private static function walk( mixed $value, string $path, int $depth, array &$out ): void {
 		if ( $depth > self::SCAN_DEPTH || ! is_array( $value ) ) {
 			return;
@@ -122,7 +142,11 @@ final class JsonSource {
 		}
 	}
 
-	/** @param list<mixed> $list */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param list<mixed> $list
+	 */
 	private static function allObjects( array $list ): bool {
 		foreach ( $list as $item ) {
 			if ( ! is_array( $item ) || ( [] !== $item && array_is_list( $item ) ) ) {

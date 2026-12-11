@@ -3,6 +3,7 @@
  * One send of a form, checked in order.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -32,11 +33,16 @@ use WP_REST_Response;
  * Companions shape a send through filters, run in this order: `blicks_form_values` right after
  * validation, `blicks_form_errors` before the 422, `blicks_form_entry` before the entry is
  * stored, and `blicks_form_response` on an accepted send's reply.
+ *
+ * @since 2.0.0
  */
 final class Submission {
 
 	private const FORM_TYPES = [ 'application/x-www-form-urlencoded', 'multipart/form-data' ];
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function handle( WP_REST_Request $request ): WP_REST_Response {
 		$formId = Schema::uid( (string) $request->get_param( 'form' ) );
 		$noJs = self::isPlainPost( $request );
@@ -150,6 +156,8 @@ final class Submission {
 		/**
 		 * A form was sent and accepted (never for Spam). Companions add lists and webhooks here.
 		 *
+		 * @since 2.0.0
+		 *
 		 * @param int                                 $entryId The stored entry, 0 when the form does not save entries.
 		 * @param array<string, mixed>                $form    The saved form: block, settings, fields, post, title.
 		 * @param array<string, mixed>                $values  The validated values, after `blicks_form_values`.
@@ -162,6 +170,8 @@ final class Submission {
 	/**
 	 * Validated values, then `blicks_form_values`.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param list<array<string, mixed>> $fields
 	 * @param array<mixed>               $input
 	 * @param array<string, mixed>       $form
@@ -173,6 +183,8 @@ final class Submission {
 		/**
 		 * The values of a send, validated and cleaned, before anything else reads them: drop a
 		 * value, recompute one. Runs on every send that reaches validation, Spam included.
+		 *
+		 * @since 2.0.0
 		 *
 		 * @param array<string, mixed> $values Field name => cleaned value.
 		 * @param array<string, mixed> $form   The saved form: block, settings, fields, post, title.
@@ -188,6 +200,8 @@ final class Submission {
 	/**
 	 * The field errors, then `blicks_form_errors`. Any left means a 422.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, string> $errors
 	 * @param array<string, mixed>  $values
 	 * @param array<string, mixed>  $form
@@ -197,6 +211,8 @@ final class Submission {
 		/**
 		 * The errors of a send, field name => message, for checks of a companion's own. Leave one
 		 * and the send is refused (422) with it, shown on that field.
+		 *
+		 * @since 2.0.0
 		 *
 		 * @param array<string, string> $errors Field name => message, from the validator.
 		 * @param array<string, mixed>  $values The values, after `blicks_form_values`.
@@ -216,6 +232,8 @@ final class Submission {
 
 	/**
 	 * Save the entry, when the form saves entries.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed>                $form
 	 * @param array<string, mixed> $values
@@ -261,6 +279,8 @@ final class Submission {
 		 * An entry about to be stored, Spam included. Change its fields or notes, or its status to
 		 * any of {@see Entries::statuses()} (another status is ignored).
 		 *
+		 * @since 2.0.0
+		 *
 		 * @param array<string, mixed> $entry The entry, as {@see Entries::create()} takes it.
 		 * @param array<string, mixed> $form  The saved form.
 		 */
@@ -286,6 +306,8 @@ final class Submission {
 	 * The reply to a send that looks accepted. Only a send that really was (`$form` given) goes
 	 * through `blicks_form_response`; a send kept as Spam gets the plain reply.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed>      $settings
 	 * @param array<string, mixed>|null $form
 	 */
@@ -302,6 +324,8 @@ final class Submission {
 			 * The reply to an accepted send, before it goes back to the page: add what a companion's
 			 * script needs (a redirect, a client secret). `status` is always `sent`.
 			 *
+			 * @since 2.0.0
+			 *
 			 * @param array<string, mixed> $response The reply's data: status, and message when set.
 			 * @param int                  $entryId  The stored entry, 0 when the form does not save entries.
 			 * @param array<string, mixed> $form     The saved form.
@@ -314,6 +338,9 @@ final class Submission {
 		return new WP_REST_Response( $body, 200 );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function expired(): WP_REST_Response {
 		return new WP_REST_Response(
 			[
@@ -324,7 +351,11 @@ final class Submission {
 		);
 	}
 
-	/** A plain HTML form post: a form body and no token. */
+	/**
+	 * A plain HTML form post: a form body and no token.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function isPlainPost( WP_REST_Request $request ): bool {
 		$type = $request->get_content_type();
 		$value = is_array( $type ) ? strtolower( (string) ( $type['value'] ?? '' ) ) : '';
@@ -336,6 +367,8 @@ final class Submission {
 	/**
 	 * The request comes from this site: its `Origin`, or failing that its `Referer`, names this
 	 * site's host. A request carrying neither (a non-browser client) is left to the token.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function sameSite( WP_REST_Request $request ): bool {
 		$origin = $request->get_header( 'origin' );
@@ -350,7 +383,11 @@ final class Submission {
 		return is_string( $host ) && in_array( strtolower( $host ), self::hosts(), true );
 	}
 
-	/** @return list<string> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return list<string>
+	 */
 	private static function hosts(): array {
 		$hosts = [];
 
@@ -365,7 +402,11 @@ final class Submission {
 		return $hosts;
 	}
 
-	/** The page it was sent from: the `Referer` when it is this site, else the post's permalink. */
+	/**
+	 * The page it was sent from: the `Referer` when it is this site, else the post's permalink.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function pageUrl( WP_REST_Request $request, int $post ): string {
 		$referer = $request->get_header( 'referer' );
 
@@ -382,6 +423,9 @@ final class Submission {
 		return is_string( $link ) ? $link : '';
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function pagePath( WP_REST_Request $request, int $post ): string {
 		$url = self::pageUrl( $request, $post );
 		$path = '' !== $url ? wp_parse_url( $url, PHP_URL_PATH ) : null;
@@ -389,7 +433,11 @@ final class Submission {
 		return is_string( $path ) && '' !== $path ? sanitize_text_field( $path ) : ( '' !== $url ? '/' : '' );
 	}
 
-	/** Back to the page, which shows its sent message for `?bl_form=<uid>`. */
+	/**
+	 * Back to the page, which shows its sent message for `?bl_form=<uid>`.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function returnUrl( int $post, string $formId ): string {
 		$link = $post > 0 && 'publish' === get_post_status( $post ) ? get_permalink( $post ) : false;
 		$base = is_string( $link ) ? $link : home_url( '/' );

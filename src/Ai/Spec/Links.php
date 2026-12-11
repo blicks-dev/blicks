@@ -3,6 +3,7 @@
  * Which link targets an agent may write.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -22,12 +23,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  * `java&#115;cript:alert(1)` and `javascript&colon;alert(1)` are `javascript:` links, even though
  * neither matches a scheme pattern as written. The value is decoded first, then stripped of the
  * whitespace and control characters a browser ignores inside a scheme, and only then checked.
+ *
+ * @since 2.0.0
  */
 final class Links {
 
 	/** The schemes a link may use. Anything without a scheme is a relative link, and fine. */
 	public const SCHEMES = [ 'http', 'https', 'mailto', 'tel' ];
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function isSafe( string $value ): bool {
 		$scheme = self::scheme( $value );
 
@@ -39,6 +45,8 @@ final class Links {
 	 *
 	 * Decoded until it stops changing (three rounds at most): a double-encoded reference is
 	 * harmless in a browser, but a check that is stricter than the browser costs nothing here.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function scheme( string $value ): ?string {
 		for ( $round = 0; $round < 3; $round++ ) {

@@ -3,6 +3,7 @@
  * Writes an item's values into the blocks of a Loop's card.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -32,6 +33,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * **Escaping.** Text is written as text (`&`, `<`, quotes encoded), never markup. Addresses have
  * already been narrowed to http(s) or site-relative by {@see Formatter::resolve()}. An image whose
  * address resolves to nothing is dropped rather than printed with an empty `src`.
+ *
+ * @since 2.0.0
  */
 final class Bindings {
 
@@ -41,10 +44,15 @@ final class Bindings {
 	/** A Loop inside a card: its blocks are bound to its own items, so the card's stop at it. */
 	private const LOOP = 'blicks/loop';
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
 	/**
 	 * A copy of `$blocks` for one item: bound values written in, hidden blocks removed.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<array<string, mixed>> $blocks   Parsed blocks (the Loop's inner blocks).
 	 * @param array<string, mixed>       $item
@@ -66,6 +74,8 @@ final class Bindings {
 	}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $block
 	 * @param array<string, mixed> $item
 	 * @param list<string>         $hide
@@ -130,6 +140,8 @@ final class Bindings {
 	 * The children for one item, and `innerContent` with the slot of every removed child taken out
 	 * (each child is a `null` in `innerContent`, in order).
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param list<array<string, mixed>> $inner
 	 * @param list<string|null>          $content
 	 * @param array<string, mixed>       $item
@@ -162,6 +174,8 @@ final class Bindings {
 	/**
 	 * Whether a spec's `onlyIf` holds for these attributes.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $spec
 	 * @param array<string, mixed> $attrs
 	 */
@@ -177,6 +191,8 @@ final class Bindings {
 
 	/**
 	 * Write a value into the first chunk of saved markup that holds the spec's element.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<string|null>    $content
 	 * @param array<string, mixed> $spec

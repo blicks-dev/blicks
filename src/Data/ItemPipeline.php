@@ -3,6 +3,7 @@
  * Filters, sorts and slices the items a Loop shows.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -21,6 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * (`resources/blocks/loop/data.ts`) and both are held to `tests/fixtures/loop-cases.json`. A Loop
  * that shows different items in the editor and on the page is the one bug this block must not
  * have.
+ *
+ * @since 2.0.0
  */
 final class ItemPipeline {
 
@@ -30,10 +33,15 @@ final class ItemPipeline {
 	/** Filter and rule operators. Anything else matches nothing. */
 	public const OPS = [ 'is', 'not', 'has', 'gt', 'lt', 'set', 'empty' ];
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
 	/**
 	 * Filter, sort and slice.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<array<string, mixed>> $items
 	 * @param array<string, mixed>       $config `filter` {field, op, value}, `sort` {field, dir}, `offset`, `limit`,
@@ -81,6 +89,8 @@ final class ItemPipeline {
 	 * Whether a value passes one operator. Lists compare as their items joined with ", ", the way
 	 * they read on the page; text compares without case. A list is set when it has items, whatever
 	 * they hold: a list of objects joins to nothing, and must not read as empty.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function matches( mixed $value, string $op, string $want ): bool {
 		if ( is_array( $value ) && ( 'set' === $op || 'empty' === $op ) ) {
@@ -113,6 +123,8 @@ final class ItemPipeline {
 	 * Sort order: numbers by value, everything else as text with numbers inside compared
 	 * naturally ("Item 2" before "Item 10"). A missing value compares as greater than any other,
 	 * so it sorts last ascending and first descending — the same rule as the editor's comparator.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function compare( mixed $a, mixed $b ): int {
 		$a = self::sortable( $a );
@@ -137,6 +149,8 @@ final class ItemPipeline {
 	/**
 	 * The fields of the first item, with a type each, for the editor's field list and pickers.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param list<array<string, mixed>> $items
 	 * @return list<array{key: string, type: string}>
 	 */
@@ -154,7 +168,11 @@ final class ItemPipeline {
 		return $out;
 	}
 
-	/** A field's type, guessed from its first value and its name. */
+	/**
+	 * A field's type, guessed from its first value and its name.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function typeOf( string $key, mixed $value ): string {
 		if ( is_array( $value ) ) {
 			return array_is_list( $value ) ? 'list' : 'object';
@@ -180,7 +198,11 @@ final class ItemPipeline {
 		return 'text';
 	}
 
-	/** Any value as the text a comparison or the page sees: booleans as "true"/"false", null as "". */
+	/**
+	 * Any value as the text a comparison or the page sees: booleans as "true"/"false", null as "".
+	 *
+	 * @since 2.0.0
+	 */
 	public static function scalar( mixed $value ): string {
 		if ( is_bool( $value ) ) {
 			return $value ? 'true' : 'false';
@@ -192,6 +214,9 @@ final class ItemPipeline {
 		return '';
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function sortable( mixed $value ): int|float|string|null {
 		if ( is_int( $value ) || is_float( $value ) ) {
 			return $value;

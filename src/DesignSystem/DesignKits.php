@@ -3,6 +3,7 @@
  * Kits — a whole look saved under one name.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -23,6 +24,8 @@ use Blicks\Style\Breakpoints;
  *
  * A kit names its language and palette by id. One that no longer exists falls back where it is
  * used (the default language, the default palette), so deleting a palette never breaks a kit.
+ *
+ * @since 2.0.0
  */
 final class DesignKits {
 
@@ -30,6 +33,8 @@ final class DesignKits {
 
 	/**
 	 * Every kit, oldest first.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<array{id: string, name: string, language: string, palette: string, values: array{tokens: array<string, array<string, string>>, breakpoints: array<string, int>, typeRoles: array<string, array<string, string>>}}>
 	 */
@@ -46,7 +51,11 @@ final class DesignKits {
 		);
 	}
 
-	/** @return array{id: string, name: string, language: string, palette: string, values: array<string, mixed>}|null */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array{id: string, name: string, language: string, palette: string, values: array<string, mixed>}|null
+	 */
 	public static function find( string $id ): ?array {
 		foreach ( self::all() as $kit ) {
 			if ( $kit['id'] === $id ) {
@@ -59,6 +68,8 @@ final class DesignKits {
 
 	/**
 	 * Save a kit. Its values go through the same whole-value allow-list as a design-system save.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $values
 	 * @return array{id: string, name: string, language: string, palette: string, values: array<string, mixed>}
@@ -81,13 +92,19 @@ final class DesignKits {
 	 * Add a kit as it was already stored — for {@see Store}'s one-time move of palettes' values,
 	 * which were validated when they were first saved.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $values
 	 */
 	public static function adopt( string $name, string $language, string $palette, array $values ): void {
 		KitModel::insert( self::generateId(), self::sanitizeName( $name ), $language, $palette, Overrides::normalize( $values ) );
 	}
 
-	/** Rename a kit. False when there is no such kit or the name is empty. */
+	/**
+	 * Rename a kit. False when there is no such kit or the name is empty.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function rename( string $id, string $name ): bool {
 		$name = self::sanitizeName( $name );
 		if ( '' === $name || null === self::find( $id ) ) {
@@ -98,6 +115,9 @@ final class DesignKits {
 		return true;
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function delete( string $id ): bool {
 		if ( null === self::find( $id ) ) {
 			return false;
@@ -110,6 +130,8 @@ final class DesignKits {
 	/**
 	 * Use a kit: its language, its palette and its values become the site's. False when there is no
 	 * such kit.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function apply( string $id ): bool {
 		$kit = self::find( $id );
@@ -123,10 +145,16 @@ final class DesignKits {
 		return true;
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function sanitizeName( string $name ): string {
 		return mb_substr( trim( sanitize_text_field( $name ) ), 0, self::MAX_NAME_LENGTH );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function generateId(): string {
 		return 'k' . substr( str_replace( '-', '', wp_generate_uuid4() ), 0, 12 );
 	}

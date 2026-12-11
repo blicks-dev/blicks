@@ -3,6 +3,7 @@
  * The fonts a kit names, installed into the WordPress Font Library.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -25,6 +26,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Nothing here runs by itself: it downloads from a third party, so it runs only on an explicit
  * request (the spec CLI's `kit`, or an admin action that says so first).
+ *
+ * @since 2.0.0
  */
 final class KitFonts {
 
@@ -36,6 +39,8 @@ final class KitFonts {
 
 	/**
 	 * The families a kit's values name, each with the weights its roles use.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $values A kit's values (`typeRoles`, `tokens.fontFamily`).
 	 * @return array<string, list<string>> Family name => weights, `400` always among them.
@@ -71,7 +76,11 @@ final class KitFonts {
 		return $needed;
 	}
 
-	/** The first family of a CSS stack, unquoted; '' for a preset variable or a system font. */
+	/**
+	 * The first family of a CSS stack, unquoted; '' for a preset variable or a system font.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function firstFamily( string $stack ): string {
 		$first = trim( explode( ',', $stack )[0] );
 		$first = trim( $first, " \t\"'" );
@@ -84,6 +93,8 @@ final class KitFonts {
 
 	/**
 	 * Installs and activates the families a kit needs that the site does not already have.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $values A kit's values.
 	 * @return array{installed: list<string>, present: list<string>, missing: list<string>, errors: list<string>}
@@ -138,6 +149,8 @@ final class KitFonts {
 	/**
 	 * The collection's families, by lower-case name.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, array<string, mixed>>|\WP_Error
 	 */
 	private static function catalog(): array|\WP_Error {
@@ -167,6 +180,8 @@ final class KitFonts {
 	/**
 	 * Downloads a family's faces for the given weights (upright only), records them in the Font
 	 * Library and activates the family.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $entry   The collection's `font_family_settings`.
 	 * @param list<string>         $weights
@@ -204,6 +219,8 @@ final class KitFonts {
 	/**
 	 * The upright faces closest to each weight.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param list<array<string, mixed>> $faces
 	 * @param list<string>               $weights
 	 * @return list<array<string, mixed>>
@@ -234,7 +251,11 @@ final class KitFonts {
 		return array_values( $picked );
 	}
 
-	/** The family's Font Library post, made if the site has none with its slug. */
+	/**
+	 * The family's Font Library post, made if the site has none with its slug.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function libraryFamily( array $entry ): int|\WP_Error {
 		$existing = get_posts(
 			[
@@ -270,6 +291,8 @@ final class KitFonts {
 
 	/**
 	 * Downloads one face into the fonts directory and records it under the family.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $face A collection face (`src` is a remote URL).
 	 * @return array<string, mixed>|\WP_Error The face as the global styles list it (`src` local).
@@ -345,7 +368,11 @@ final class KitFonts {
 		return $settings;
 	}
 
-	/** `bold` / `normal` / a number as a three-digit weight. */
+	/**
+	 * `bold` / `normal` / a number as a three-digit weight.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function weight( string $weight ): string {
 		$weight = strtolower( trim( $weight ) );
 

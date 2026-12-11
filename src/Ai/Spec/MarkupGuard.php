@@ -3,6 +3,7 @@
  * What an agent may not put in a page, whoever it signs in as.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -38,6 +39,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * plain drawing elements the icon set is made of are allowed. A fragment that ends partway through
  * a tag is refused too: joined to the next block on the page, its open attribute would swallow the
  * next block's text as attribute value and turn it into attributes.
+ *
+ * @since 2.0.0
  */
 final class MarkupGuard {
 
@@ -80,6 +83,8 @@ final class MarkupGuard {
 
 	/**
 	 * Every problem in a piece of markup, as short phrases naming what was found. Empty means clean.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<string>
 	 */

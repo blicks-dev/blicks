@@ -33,6 +33,7 @@ Blicks is free and GPL-2.0-or-later. It ships no license key, adds no telemetry,
 - **Steps** and **Step**: Steppers, "how it works" rows and timelines, with a current step.
 - **Form**, **Field** and **Input**: Contact and sign-up forms, with entries kept in the admin, email notifications and built-in spam checks.
 - **Dialog**: Modals, drawers, bottom sheets and full screens on the browser's own `<dialog>` element, opened by a Button or a link, with Esc, click-outside and focus return built in.
+- **Accordion**: Questions and answers or any foldable rows on the browser's own `<details>` element, with one-open-at-a-time, an Expand all button and optional FAQ data for search engines.
 - **Loop**: Repeat one card for every item in pasted JSON, a data endpoint an administrator adds, or a WordPress query, with pages.
 - **Menu link**: A link with a description line, an icon and a badge, for menus and link columns.
 
@@ -256,6 +257,7 @@ A clean break: Blicks 2.0 rewrites the blocks, the inspector and the style engin
 * New: Steps and Step — steppers, "how it works" rows and timelines with a current step.
 * New: Form, Field and Input — contact and sign-up forms with templates, Blicks → Entries, email notifications and built-in spam checks, plus optional reCAPTCHA or Turnstile.
 * New: Dialog — modals, drawers, bottom sheets and full screens on the browser's own `<dialog>` element.
+* New: Accordion, with Item, Title and Panel — foldable rows on the browser's own `<details>` element, with one open at a time, Expand all and FAQ data for search engines. A Loop can show its cards as an Accordion too.
 * New: Loop — repeat a card for every item in pasted JSON, a data endpoint or a WordPress query, with pages.
 * New: Menu link — a link with a description line, an icon and a badge.
 * New: The inspector has three tabs, Settings, Style and Motion, with sections named for what you want to do. On hover, When clicked and Keyboard focus are ready-made looks you can customize, phone layouts are switches on each block, and All settings lists every value a block stores.

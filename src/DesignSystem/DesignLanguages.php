@@ -3,6 +3,7 @@
  * Design languages — how a site is drawn, picked apart from its colours.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -41,6 +42,8 @@ use Blicks\Style\CssValue;
  *
  * Minimal is what Blicks ships and sets nothing, so a site that never picks a language renders
  * exactly as before.
+ *
+ * @since 2.0.0
  */
 final class DesignLanguages {
 
@@ -64,6 +67,8 @@ final class DesignLanguages {
 	/**
 	 * Every built-in language. Each sets the same token keys, so switching never leaves another
 	 * language's value behind.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<array{id: string, name: string, description: string, traits: list<string>, tokens: array<string, array<string, string>>, typeRoles: array<string, array<string, string>>, components: array<string, string>}>
 	 */
@@ -366,7 +371,11 @@ final class DesignLanguages {
 		];
 	}
 
-	/** @return array{id: string, name: string, description: string, traits: list<string>, tokens: array<string, array<string, string>>, typeRoles: array<string, array<string, string>>, components: array<string, string>} */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array{id: string, name: string, description: string, traits: list<string>, tokens: array<string, array<string, string>>, typeRoles: array<string, array<string, string>>, components: array<string, string>}
+	 */
 	public static function find( string $id ): ?array {
 		foreach ( self::builtins() as $language ) {
 			if ( $language['id'] === $id ) {
@@ -377,19 +386,31 @@ final class DesignLanguages {
 		return null;
 	}
 
-	/** The chosen language's id; an unknown stored id reads as the default. */
+	/**
+	 * The chosen language's id; an unknown stored id reads as the default.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function activeId(): string {
 		$stored = SettingModel::getValue( self::SETTING, self::DEFAULT );
 
 		return is_string( $stored ) && null !== self::find( $stored ) ? $stored : self::DEFAULT;
 	}
 
-	/** @return array{id: string, name: string, description: string, traits: list<string>, tokens: array<string, array<string, string>>, typeRoles: array<string, array<string, string>>, components: array<string, string>} */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array{id: string, name: string, description: string, traits: list<string>, tokens: array<string, array<string, string>>, typeRoles: array<string, array<string, string>>, components: array<string, string>}
+	 */
 	public static function active(): array {
 		return self::find( self::activeId() ) ?? self::builtins()[0];
 	}
 
-	/** Choose a language. False for an id no language has. */
+	/**
+	 * Choose a language. False for an id no language has.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function setActive( string $id ): bool {
 		if ( null === self::find( $id ) ) {
 			return false;
@@ -402,6 +423,8 @@ final class DesignLanguages {
 
 	/**
 	 * The list the admin shows: every language with what its picker card draws, plus the chosen id.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{active: string, languages: list<array{id: string, name: string, description: string, traits: list<string>, sample: array<string, string>}>}
 	 */
@@ -425,6 +448,8 @@ final class DesignLanguages {
 	 * The few values a picker card needs to draw a language — its own where it sets one, else
 	 * what Blicks ships — with component values left as written (`{color.x}` is resolved by the
 	 * page against the palette it shows).
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array{tokens: array<string, array<string, string>>, typeRoles: array<string, array<string, string>>, components: array<string, string>} $language
 	 * @return array<string, string>
@@ -453,6 +478,8 @@ final class DesignLanguages {
 	}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<string, string> $values
 	 * @return array<string, string>
 	 */
@@ -469,6 +496,8 @@ final class DesignLanguages {
 	 * The language's component variables as CSS declarations, `{color.x}` resolved to the palette's
 	 * variable. Every value goes through the same allow-list as a token value and is dropped whole
 	 * when it fails.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, string> $components
 	 * @return list<string>
@@ -497,6 +526,8 @@ final class DesignLanguages {
 	}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param list<string> $traits
 	 * @param array<string, array<string, string>> $tokens
 	 * @param array<string, array<string, string>> $typeRoles
@@ -515,7 +546,11 @@ final class DesignLanguages {
 		];
 	}
 
-	/** @return array<string, array<string, string>> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, array<string, string>>
+	 */
 	private static function headings( string $weight, string $tracking, ?string $family = null ): array {
 		$roles = [];
 		foreach ( self::HEADINGS as $role ) {

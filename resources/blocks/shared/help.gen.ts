@@ -14,7 +14,7 @@ export const GENERATED_BLOCK_HELP: Record< string, GeneratedBlockHelp > = {
 		controls: {
 			"fold": __( "The Accordion's settings. **Look**: Lines between the rows, Cards, or Plain. **Icon**: a chevron, plus and minus, or none, on the left or the right. **Space between** the items. **One open at a time**: opening an item closes the one that was open. **First item open** when the page loads. **Expand all button** above the items. **Mark up as FAQ for search**: FAQPage data for search engines, each title a question and its panel the answer.", 'blicks' )
 		},
-		tips: [ __( "Style an item when it is open under **Style › States › On**, or a title's or panel's blocks under **Card on**: an open item counts as on.", 'blicks' ), __( "Give an item an HTML anchor under **More**, and a link to `#that-anchor` opens it and scrolls to it.", 'blicks' ), __( "Turn on FAQ for search on one Accordion per page.", 'blicks' ) ],
+		tips: [ __( "Style an item when it is open under **Style › States › On**, or a title's or panel's blocks under **Card on**: an open item counts as on.", 'blicks' ), __( "Turn on FAQ for search on one Accordion per page.", 'blicks' ) ],
 	},
 	"accordion-item": {
 		description: __( "One item of an Accordion: an Accordion title, the row a visitor clicks, and an Accordion panel, shown when the item is open. An item is always that title and that panel; what goes inside each is up to you.", 'blicks' ),

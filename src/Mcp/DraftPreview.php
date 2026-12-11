@@ -3,6 +3,7 @@
  * A short-lived link that shows one unpublished post, for a client that cannot sign in a browser.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -31,6 +32,8 @@ use WP_Query;
  *
  * Signed with `wp_salt( 'nonce' ) . '|blicks-preview'`: nothing is stored, and changing the site's
  * salts ends every link at once.
+ *
+ * @since 2.0.0
  */
 final class DraftPreview {
 
@@ -40,12 +43,20 @@ final class DraftPreview {
 	/** The query argument that carries the token. */
 	public const PARAM = 'blicks_preview';
 
-	/** The token for one post until one moment: `<expiry>.<hmac>`. */
+	/**
+	 * The token for one post until one moment: `<expiry>.<hmac>`.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function sign( int $postId, int $expires ): string {
 		return $expires . '.' . hash_hmac( 'sha256', $postId . '|' . $expires, wp_salt( 'nonce' ) . '|blicks-preview' );
 	}
 
-	/** Does this token open this post at `$now`? */
+	/**
+	 * Does this token open this post at `$now`?
+	 *
+	 * @since 2.0.0
+	 */
 	public static function check( string $token, int $postId, int $now ): bool {
 		$parts = explode( '.', $token );
 
@@ -65,6 +76,8 @@ final class DraftPreview {
 
 	/**
 	 * A fresh link for a post.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{url: string, expires: int}
 	 */
@@ -86,6 +99,8 @@ final class DraftPreview {
 	/**
 	 * On the main front-end query: if the request carries a good token for the post it asks for,
 	 * let that one post render for this request.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function open( WP_Query $query ): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- the HMAC is the check; there is no session to protect.
@@ -124,6 +139,8 @@ final class DraftPreview {
 	 * The post reads as published only for that check. `the_posts` runs right after it and before
 	 * WordPress caches the query's posts, so the real status is put back there: with a persistent
 	 * object cache, a status left changed would be served to every later visitor.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return callable(array<int, mixed>, WP_Query): array<int, mixed>
 	 */

@@ -3,6 +3,7 @@
  * The send token: what stands in for a nonce on a public form.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -23,6 +24,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * post, be at least the form's `spam.minSeconds` old (the timing check) and at most two hours, and
  * its id must not have been used before. The id is spent ({@see self::spend()}) only once a send is
  * accepted, so a visitor who corrects a field after a 422 can send again with the same token.
+ *
+ * @since 2.0.0
  */
 final class Token {
 
@@ -37,6 +40,8 @@ final class Token {
 
 	/**
 	 * A fresh token for this form on this post.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param int|null $now The issue time; the current time when null (tests pass one).
 	 * @return array{token: string, expires: int}
@@ -61,6 +66,8 @@ final class Token {
 
 	/**
 	 * Why a token may not be used for this send, or '' when it may.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param int|null $now The check time; the current time when null.
 	 * @return string '' | `forged` | `mismatch` | `early` | `expired` | `spent`
@@ -96,6 +103,8 @@ final class Token {
 	/**
 	 * Mark a checked token as used, until it would have expired anyway.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return bool False when it was already spent (a second send racing the first).
 	 */
 	public static function spend( string $token, ?int $now = null ): bool {
@@ -118,6 +127,8 @@ final class Token {
 
 	/**
 	 * The signed claims of a token, or null when it is malformed or its signature is wrong.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{f: string, p: int, t: int, j: string}|null
 	 */
@@ -153,15 +164,24 @@ final class Token {
 		];
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function sign( string $payload ): string {
 		return hash_hmac( 'sha256', $payload, wp_salt( 'nonce' ) . '|blicks-form', true );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function encode( string $bytes ): string {
 		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- token encoding, not obfuscation.
 		return rtrim( strtr( base64_encode( $bytes ), '+/', '-_' ), '=' );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function decode( string $text ): string {
 		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- token encoding, not obfuscation.
 		$bytes = base64_decode( strtr( $text, '-_', '+/' ), true );

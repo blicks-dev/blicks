@@ -3,6 +3,7 @@
  * The abilities this plugin registers.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -55,6 +56,8 @@ use Blicks\Style\ElementStyle;
  *
  * **Annotations are a contract, not documentation.** A client reads `readonly` / `destructive` to
  * decide whether to ask the user first, so the three write tools say so and nothing else does.
+ *
+ * @since 2.0.0
  */
 final class CoreAbilities {
 
@@ -113,6 +116,8 @@ final class CoreAbilities {
 	/**
 	 * The category definition, for `wp_register_ability_category()`.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array{slug: string, label: string, description: string}
 	 */
 	public static function category(): array {
@@ -125,6 +130,8 @@ final class CoreAbilities {
 
 	/**
 	 * Every ability, keyed by name.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */
@@ -151,6 +158,8 @@ final class CoreAbilities {
 	 * can reach. These are offered on this plugin's own server only, behind its own gate — one door,
 	 * not two. `show_in_rest` stays at core's default (off) for the same reason.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, mixed>
 	 */
 	private static function meta( bool $readonly, bool $destructive = false, bool $idempotent = true ): array {
@@ -169,7 +178,11 @@ final class CoreAbilities {
 		];
 	}
 
-	/** An input schema taking no arguments. */
+	/**
+	 * An input schema taking no arguments.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function noInput(): array {
 		return [
 			'type' => 'object',
@@ -178,7 +191,11 @@ final class CoreAbilities {
 		];
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	private static function postId( string $description ): array {
 		return [
 			'type' => 'integer',
@@ -187,7 +204,11 @@ final class CoreAbilities {
 		];
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	private static function blocksInput( string $description ): array {
 		return [
 			'type' => 'array',
@@ -197,7 +218,11 @@ final class CoreAbilities {
 		];
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	private static function listBlocks(): array {
 		return [
 			'label' => 'List Blicks blocks',
@@ -224,7 +249,11 @@ final class CoreAbilities {
 		];
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	private static function describeBlock(): array {
 		return [
 			'label' => 'Describe a Blicks block',
@@ -270,6 +299,8 @@ final class CoreAbilities {
 	 * keeps on the first try instead of learning the shape from refusals.
 	 *
 	 * An unknown name is answered, not thrown: a model handed the real names fixes it next turn.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, mixed>
 	 */
@@ -325,6 +356,8 @@ final class CoreAbilities {
 	 *
 	 * Endpoints are listed by id and name only — the addresses are for administrators, and an agent
 	 * only ever needs the id ({@see \Blicks\Http\Controllers\LoopController::endpoints()}).
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, mixed>
 	 */
@@ -458,6 +491,8 @@ final class CoreAbilities {
 	 * The slugs of every token scale the controls read, so `x-tokens: "spacing"` can be resolved
 	 * without a second call. Reads the live design system, so it is added outside {@see describe()}.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param list<array{valueSchema: array<string, mixed>|null}> $controls
 	 * @return array<string, list<string>>
 	 */
@@ -475,7 +510,11 @@ final class CoreAbilities {
 		return $scales;
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	private static function getDesignSystem(): array {
 		return [
 			'label' => 'Get the Blicks design system',
@@ -501,6 +540,8 @@ final class CoreAbilities {
 	/**
 	 * The keyframe library as an agent needs it: what to write in `animation.name`, and for a
 	 * custom entry the steps, so it can be read back and changed rather than guessed at.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<array<string, mixed>>
 	 */
@@ -528,6 +569,8 @@ final class CoreAbilities {
 	 * Gated as the Design System screen's own animation routes are — `manage_options` — because the
 	 * library is site-wide: every block naming the animation changes with it. Saving an existing
 	 * slug replaces that entry, so a retry is harmless.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, mixed>
 	 */
@@ -634,7 +677,11 @@ final class CoreAbilities {
 		];
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	private static function validateLayout(): array {
 		return [
 			'label' => 'Validate a Blicks layout',
@@ -667,6 +714,8 @@ final class CoreAbilities {
 
 	/**
 	 * The body of `validate-layout`, testable without WordPress.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<mixed> $blocks
 	 * @return array{valid: bool, errors?: list<array<string, string>>}
@@ -716,7 +765,11 @@ final class CoreAbilities {
 		];
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	private static function listPosts(): array {
 		return [
 			'label' => 'List posts you can edit',
@@ -755,7 +808,11 @@ final class CoreAbilities {
 		];
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	private static function getPostLayout(): array {
 		return [
 			'label' => 'Read a post\'s Blicks layout',
@@ -783,7 +840,11 @@ final class CoreAbilities {
 		];
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	private static function updatePostLayout(): array {
 		return [
 			'label' => 'Replace a post\'s Blicks layout',
@@ -818,7 +879,11 @@ final class CoreAbilities {
 		];
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	private static function createPage(): array {
 		return [
 			'label' => 'Create a draft page',
@@ -857,7 +922,11 @@ final class CoreAbilities {
 		];
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	private static function setPostStatus(): array {
 		return [
 			'label' => 'Publish or unpublish a post',

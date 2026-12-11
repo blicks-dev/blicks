@@ -3,6 +3,7 @@
  * Core's HTML tag processor, with the byte span of the tag it is on.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -20,6 +21,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * between tags. The tag processor keeps that span in a bookmark but has no public reader for it;
  * this is the reader. Everything else, tokenizing attributes included, is core's.
  *
+ * @since 2.0.0
+ *
  * @internal
  */
 final class TagCursor extends WP_HTML_Tag_Processor {
@@ -28,6 +31,8 @@ final class TagCursor extends WP_HTML_Tag_Processor {
 
 	/**
 	 * Where the current tag starts and how many bytes it takes, or null between tags.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{start: int, length: int}|null
 	 */
@@ -45,7 +50,11 @@ final class TagCursor extends WP_HTML_Tag_Processor {
 		];
 	}
 
-	/** Move to the opening tag that starts at `$start`. */
+	/**
+	 * Move to the opening tag that starts at `$start`.
+	 *
+	 * @since 2.0.0
+	 */
 	public function openerAt( int $start ): bool {
 		while ( $this->next_tag() ) {
 			$at = $this->span()['start'] ?? -1;

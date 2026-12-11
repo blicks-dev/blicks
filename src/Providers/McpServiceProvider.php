@@ -3,6 +3,7 @@
  * Registers the Blicks MCP server and the screen that turns it on.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -36,9 +37,14 @@ use Blicks\Mcp\Posts;
  * **Everything here is behind {@see Access::enabled()}.** Off — the default — registers nothing:
  * no ability, no server, no `/wp-json/blicks/mcp`. The admin routes stay, because they are how the
  * switch is turned on, and they require `manage_options`.
+ *
+ * @since 2.0.0
  */
 final class McpServiceProvider extends ServiceProvider {
 
+	/**
+	 * @since 2.0.0
+	 */
 	#[Action( 'wp_abilities_api_categories_init' )]
 	public function registerCategory(): void {
 		if ( ! Access::enabled() ) {
@@ -65,6 +71,8 @@ final class McpServiceProvider extends ServiceProvider {
 	 *
 	 * An ability some other plugin already registered under the same name — an older Blicks Pro —
 	 * is left alone rather than registered twice, which core reports as an error.
+	 *
+	 * @since 2.0.0
 	 */
 	#[Action( 'wp_abilities_api_init' )]
 	public function registerAbilities(): void {
@@ -86,6 +94,8 @@ final class McpServiceProvider extends ServiceProvider {
 	 * into a callback. One declared with no permission is dropped: core's default for a missing
 	 * callback is any logged-in user, and an ability that forgot to say who may call it should
 	 * reach nobody rather than everybody.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */
@@ -113,6 +123,8 @@ final class McpServiceProvider extends ServiceProvider {
 	 *
 	 * Per-post checks also require the post's type to be one an agent may touch
 	 * ({@see Posts::types()}) — `edit_post` alone would admit a template or a navigation menu.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function permissionCallback( mixed $permission ): callable {
 		if ( is_string( $permission ) && '' !== $permission ) {
@@ -181,6 +193,8 @@ final class McpServiceProvider extends ServiceProvider {
 	 * The transport is gated as well as each tool. Without it an account that may call none of
 	 * them — a subscriber — could still complete the handshake and read every tool's name and
 	 * schema. Same capability as the read tools, so the outer gate is never looser than the inner.
+	 *
+	 * @since 2.0.0
 	 */
 	#[Action( 'mcp_adapter_init' )]
 	public function registerServer( $adapter ): void {
@@ -221,6 +235,8 @@ final class McpServiceProvider extends ServiceProvider {
 	 * An action, not a filter: WordPress hands over its error collector and fails the sign-in if
 	 * anything was added to it.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param mixed $error WordPress's error collector for this sign-in.
 	 * @param mixed $user
 	 * @param mixed $item  The application password record being used.
@@ -241,7 +257,11 @@ final class McpServiceProvider extends ServiceProvider {
 		}
 	}
 
-	/** Is this a REST request for the Blicks MCP server? Decided from the route WordPress parsed. */
+	/**
+	 * Is this a REST request for the Blicks MCP server? Decided from the route WordPress parsed.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function isMcpRequest(): bool {
 		if ( ! defined( 'REST_REQUEST' ) || ! REST_REQUEST || ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) ) {
 			return false;
@@ -253,6 +273,9 @@ final class McpServiceProvider extends ServiceProvider {
 		return self::isMcpRoute( '/' . trim( $route, '/' ) );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function isMcpRoute( string $route ): bool {
 		$path = McpServer::restPath();
 
@@ -262,6 +285,8 @@ final class McpServiceProvider extends ServiceProvider {
 	/**
 	 * Refuse every REST route but `/wp-json/blicks/mcp` to a request signed in with an agent
 	 * password. See {@see self::limitAgentSignIn()}.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param mixed $result
 	 * @param mixed $server
@@ -293,6 +318,8 @@ final class McpServiceProvider extends ServiceProvider {
 	 * The admin screen's routes. All `manage_options`, all on the signed-in account — and only from
 	 * a signed-in browser. A request authenticated with any application password is refused, so no
 	 * agent, Blicks' or otherwise, can turn access on or mint itself a password.
+	 *
+	 * @since 2.0.0
 	 */
 	#[Action( 'init' )]
 	public function registerRoutes(): void {
@@ -362,13 +389,21 @@ final class McpServiceProvider extends ServiceProvider {
 			);
 	}
 
-	/** Sign a browser in from a one-use editor link. See {@see EditorLink}, which checks the switch. */
+	/**
+	 * Sign a browser in from a one-use editor link. See {@see EditorLink}, which checks the switch.
+	 *
+	 * @since 2.0.0
+	 */
 	#[Action( 'init', 1 )]
 	public function openEditorLink(): void {
 		EditorLink::open();
 	}
 
-	/** Let a signed draft-preview link render its one post. See {@see DraftPreview}. */
+	/**
+	 * Let a signed draft-preview link render its one post. See {@see DraftPreview}.
+	 *
+	 * @since 2.0.0
+	 */
 	#[Action( 'pre_get_posts' )]
 	public function openDraftPreview( mixed $query ): void {
 		if ( $query instanceof \WP_Query && Access::enabled() ) {

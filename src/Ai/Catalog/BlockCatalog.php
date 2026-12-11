@@ -3,6 +3,7 @@
  * Every registered Blicks block, described for a machine reader.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -24,6 +25,8 @@ use Blicks\Core\Plugin as BlicksPlugin;
  * is only populated once `init` has run and only inside a request that registered the blocks; the
  * metadata files are always there, which keeps this usable from a unit test with no WordPress
  * loaded.
+ *
+ * @since 2.0.0
  */
 final class BlockCatalog {
 
@@ -34,7 +37,11 @@ final class BlockCatalog {
 	 */
 	private static ?array $cache = null;
 
-	/** Forget the parsed metadata. For tests. */
+	/**
+	 * Forget the parsed metadata. For tests.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function reset(): void {
 		self::$cache = null;
 	}
@@ -46,6 +53,8 @@ final class BlockCatalog {
 	 * `resources/blocks` is not in the zip, so reading it there left every MCP tool with an empty
 	 * catalogue. The source copy is the fallback for a checkout that has not been built, which is
 	 * where the PHP unit tests run. Both hold the same `block.json`.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function blocksDir(): string {
 		$built = BlicksPlugin::path( 'build/blocks' );
@@ -55,6 +64,8 @@ final class BlockCatalog {
 
 	/**
 	 * Raw `block.json` for every block, keyed by slug.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */
@@ -100,12 +111,16 @@ final class BlockCatalog {
 	 * Writing a companion block through MCP also needs its saved shape ({@see BlockShapes},
 	 * `blicks_spec_shapes`); without one it is described but refused on save, by name.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, array<string, mixed>> $own
 	 * @return array<string, array<string, mixed>>
 	 */
 	private static function companions( array $own ): array {
 		/**
 		 * More blocks for the AI catalogue: slug => decoded `block.json`.
+		 *
+		 * @since 2.0.0
 		 *
 		 * @param array<string, array<string, mixed>> $blocks The plugin's own blocks.
 		 */
@@ -127,7 +142,11 @@ final class BlockCatalog {
 		return $added;
 	}
 
-	/** `blicks/box` → `box`. A slug that is already bare is returned unchanged. */
+	/**
+	 * `blicks/box` → `box`. A slug that is already bare is returned unchanged.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function slug( string $name ): string {
 		$slash = strpos( $name, '/' );
 
@@ -136,6 +155,8 @@ final class BlockCatalog {
 
 	/**
 	 * Every block name, fully qualified (`blicks/box`).
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<string>
 	 */
@@ -146,6 +167,9 @@ final class BlockCatalog {
 		);
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function has( string $name ): bool {
 		return isset( self::metadata()[ self::slug( $name ) ] );
 	}
@@ -158,6 +182,8 @@ final class BlockCatalog {
 	 * `spacing.*`, nor which ids that covers. {@see ControlCatalog::expand()} resolves it against
 	 * the rules the engine can actually emit, so an id that appears here is one that will survive
 	 * to the page.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{
 	 *     name: string,
@@ -197,6 +223,8 @@ final class BlockCatalog {
 	 * allow-list {@see \Blicks\Style\ElementStyle::problems()} judges against. Empty for an
 	 * unknown block, which allows nothing.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<string>
 	 */
 	public static function allowList( string $name ): array {
@@ -213,6 +241,8 @@ final class BlockCatalog {
 	 * a caller shown `"default": []` for an object-typed attribute will write `"blicks": []`, and
 	 * be refused by the validator for doing exactly what it was told. Restored by casting on the
 	 * way out, where the attribute's own declared `type` says which it should be.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $meta
 	 * @return array<string, mixed>
@@ -249,6 +279,8 @@ final class BlockCatalog {
 	/**
 	 * Every block, described. The shape {@see self::describe()} returns, keyed by block name.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, array<string, mixed>>
 	 */
 	public static function all(): array {
@@ -267,6 +299,8 @@ final class BlockCatalog {
 	/**
 	 * The attribute defaults `block.json` declares, which are the values WordPress fills in for
 	 * any attribute a caller leaves unset.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, mixed>
 	 */

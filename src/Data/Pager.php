@@ -4,6 +4,7 @@
  * markup of the page links or the Load more button.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -31,6 +32,8 @@ use Blicks\Core\Plugin as BasePlugin;
  *
  * Every setting is narrowed to a fixed set here; nothing from post content reaches a class name
  * or an attribute unescaped.
+ *
+ * @since 2.0.0
  */
 final class Pager {
 
@@ -53,10 +56,15 @@ final class Pager {
 
 	private const MAX_LABEL = 80;
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
 	/**
 	 * The `pagination` attribute narrowed to its allowed values, or null when the Loop is not paged.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{mode: string, show: string, look: string, button: string, align: string, infinite: bool, labels: array<string, string>}|null
 	 */
@@ -85,7 +93,11 @@ final class Pager {
 		];
 	}
 
-	/** Items per page: the Loop's limit, or {@see self::DEFAULT_PER_PAGE} when it shows every item. */
+	/**
+	 * Items per page: the Loop's limit, or {@see self::DEFAULT_PER_PAGE} when it shows every item.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function perPage( int $limit ): int {
 		return $limit > 0 ? min( ItemPipeline::MAX_ITEMS, $limit ) : self::DEFAULT_PER_PAGE;
 	}
@@ -93,6 +105,8 @@ final class Pager {
 	/**
 	 * The pages one address renders, as `[first, count]`. Page numbers show page N alone; Load more
 	 * shows pages 1 to N, or page N alone once that would pass {@see self::MAX_STACK} items.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{0: int, 1: int}
 	 */
@@ -106,7 +120,11 @@ final class Pager {
 		return [ $page, 1 ];
 	}
 
-	/** How many pages `$count` items make. Never less than one, so page 1 always exists. */
+	/**
+	 * How many pages `$count` items make. Never less than one, so page 1 always exists.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function count( int $count, int $perPage ): int {
 		return max( 1, (int) ceil( max( 0, $count ) / max( 1, $perPage ) ) );
 	}
@@ -114,6 +132,8 @@ final class Pager {
 	/**
 	 * The query arg a Loop's page is read from: `loop-` and its block id. A Loop with no id (one
 	 * written by hand without it) is numbered in page order instead.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function arg( string $uniqueId ): string {
 		static $unnamed = 0;
@@ -123,7 +143,11 @@ final class Pager {
 		return 'loop-' . ( '' !== $id ? substr( $id, 0, 16 ) : 'n' . ( ++$unnamed ) );
 	}
 
-	/** The page a visitor asked for: the Loop's own arg, or the archive's page for an inheriting Loop. */
+	/**
+	 * The page a visitor asked for: the Loop's own arg, or the archive's page for an inheriting Loop.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function requested( string $arg, bool $inherit ): int {
 		if ( $inherit ) {
 			return max( 1, (int) get_query_var( 'paged' ) );
@@ -142,6 +166,8 @@ final class Pager {
 	 * screens show it: `wide` (reach 2) and `narrow` (reach 1). One list, so the markup is the same
 	 * everywhere and CSS hides the wide-only entries on phones. Shared with the editor through
 	 * `tests/fixtures/loop-cases.json` ("pages").
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<array{n: int|null, after: int, wide: bool, narrow: bool}>
 	 */
@@ -196,6 +222,8 @@ final class Pager {
 	 * The address of page `$n`: the archive's own for an inheriting Loop, else this address with
 	 * the Loop's arg set (page 1 has none, so the plain address stays the canonical one). Other
 	 * query args, another Loop's among them, are kept.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function url( int $n, string $arg, bool $inherit, string $fragment = '' ): string {
 		if ( $inherit ) {
@@ -210,6 +238,8 @@ final class Pager {
 	/**
 	 * The page links or the Load more button for a Loop.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array{mode: string, show: string, look: string, button: string, align: string, infinite: bool, labels: array<string, string>} $settings
 	 * @param array{page: int, pages: int, shown: int, total: int, arg: string, inherit: bool, id: string} $state
 	 *   `shown` is the number of the last item on the page (Load more), `id` the wrapper's id.
@@ -223,6 +253,8 @@ final class Pager {
 	}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array{mode: string, show: string, look: string, button: string, align: string, infinite: bool, labels: array<string, string>} $settings
 	 * @param array{page: int, pages: int, shown: int, total: int, arg: string, inherit: bool, id: string} $state
 	 */
@@ -279,7 +311,11 @@ final class Pager {
 		);
 	}
 
-	/** Previous or Next: a link, or an inert placeholder at either end so the row keeps its shape. */
+	/**
+	 * Previous or Next: a link, or an inert placeholder at either end so the row keeps its shape.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function step( string $which, string $label, string $href ): string {
 		$arrow = 'prev' === $which ? 'M10 3L5 8l5 5' : 'M6 3l5 5-5 5';
 		$icon = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' . $arrow . '"/></svg>';
@@ -296,6 +332,8 @@ final class Pager {
 	/**
 	 * The count and the Load more link. The link opens the next page's address, which renders
 	 * pages 1 to N + 1, and its fragment lands on the first new item.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array{mode: string, show: string, look: string, button: string, align: string, infinite: bool, labels: array<string, string>} $settings
 	 * @param array{page: int, pages: int, shown: int, total: int, arg: string, inherit: bool, id: string} $state
@@ -328,7 +366,11 @@ final class Pager {
 		return '<div class="bl-loop__more is-align-' . esc_attr( $settings['align'] ) . '">' . $html . '</div>';
 	}
 
-	/** The Load more script (resources/runtime/loop-more.ts) and the Button block's styles it borrows. */
+	/**
+	 * The Load more script (resources/runtime/loop-more.ts) and the Button block's styles it borrows.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function enqueueScript(): void {
 		if ( wp_style_is( 'blicks-button-style', 'registered' ) ) {
 			wp_enqueue_style( 'blicks-button-style' );
@@ -349,7 +391,11 @@ final class Pager {
 		);
 	}
 
-	/** @param list<string> $allowed */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param list<string> $allowed
+	 */
 	private static function pick( mixed $value, array $allowed, string $default = '' ): string {
 		return is_string( $value ) && in_array( $value, $allowed, true ) ? $value : ( '' !== $default ? $default : $allowed[0] );
 	}

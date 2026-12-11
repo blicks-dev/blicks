@@ -15,6 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Holds a route until {@see Rest} registers it on `rest_api_init`.
+ *
+ * @since 1.0.0
  */
 final class RestRoute {
 
@@ -35,7 +37,11 @@ final class RestRoute {
 	) {
 	}
 
-	/** Who may call this route. Required — see {@see self::toArgs()}. */
+	/**
+	 * Who may call this route. Required — see {@see self::toArgs()}.
+	 *
+	 * @since 1.0.0
+	 */
 	public function permission( callable $callback ): self {
 		$this->permissionCallback = $callback;
 
@@ -44,6 +50,8 @@ final class RestRoute {
 
 	/**
 	 * Argument schema for the request, each entry carrying its own sanitize callback.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @param array<string, mixed> $schema
 	 */
@@ -59,6 +67,8 @@ final class RestRoute {
 	 * A route that never called {@see self::permission()} is registered as **denied**, not as
 	 * "any logged-in user": every route in this plugin states its own capability, so a missing one
 	 * is a mistake, and failing closed keeps that mistake from exposing the route to subscribers.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @return array<string, mixed>
 	 */

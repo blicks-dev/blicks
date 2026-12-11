@@ -3,6 +3,7 @@
  * Admin routes for form entries.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -27,6 +28,8 @@ use WP_REST_Response;
  * What leaves here is the entry as stored, with each value as its type displays it (`display`),
  * less the IP hash (never sent anywhere) and, in lists,
  * the user agent (only the single read carries it). The admin screen renders every value as text.
+ *
+ * @since 2.0.0
  */
 final class EntriesController {
 
@@ -37,7 +40,11 @@ final class EntriesController {
 	/** Bulk changes per request. */
 	private const MAX_BULK = 200;
 
-	/** Declare the routes (called from RestServiceProvider on init). */
+	/**
+	 * Declare the routes (called from RestServiceProvider on init).
+	 *
+	 * @since 2.0.0
+	 */
 	public static function routes(): void {
 		$id = [
 			'id' => [
@@ -82,6 +89,9 @@ final class EntriesController {
 			->schema( $id );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function index( WP_REST_Request $request ): WP_REST_Response {
 		$form = (string) $request->get_param( 'form' );
 		$status = (string) $request->get_param( 'status' );
@@ -144,12 +154,18 @@ final class EntriesController {
 		);
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function show( WP_REST_Request $request ): WP_REST_Response {
 		$entry = Entries::get( (int) $request->get_param( 'id' ) );
 
 		return null === $entry ? self::missing() : new WP_REST_Response( self::shape( $entry, true ), 200 );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function update( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request->get_param( 'id' );
 
@@ -163,6 +179,9 @@ final class EntriesController {
 		return null === $entry ? self::missing() : new WP_REST_Response( self::shape( $entry, true ), 200 );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function remove( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request->get_param( 'id' );
 
@@ -173,6 +192,9 @@ final class EntriesController {
 		return new WP_REST_Response( [ 'deleted' => false !== wp_delete_post( $id, true ) ], 200 );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function bulk( WP_REST_Request $request ): WP_REST_Response {
 		$raw = $request->get_param( 'ids' );
 		$ids = array_slice( array_values( array_unique( array_filter( array_map( 'absint', is_array( $raw ) ? $raw : [] ) ) ) ), 0, self::MAX_BULK );
@@ -196,6 +218,8 @@ final class EntriesController {
 
 	/**
 	 * The entry as the screen gets it. `$full` adds the user agent; the IP hash never leaves.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $entry From {@see Entries::get()}.
 	 * @return array<string, mixed>
@@ -235,6 +259,8 @@ final class EntriesController {
 	/**
 	 * Query arguments shared by the list, the counts and the CSV.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, mixed>
 	 */
 	public static function queryArgs( string $form, string $status = '' ): array {
@@ -269,7 +295,11 @@ final class EntriesController {
 		return $args;
 	}
 
-	/** One value as one line of text. */
+	/**
+	 * One value as one line of text.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function text( mixed $value ): string {
 		if ( is_array( $value ) ) {
 			return implode( ', ', array_map( static fn ( $v ): string => is_scalar( $v ) ? (string) $v : '', $value ) );
@@ -281,6 +311,8 @@ final class EntriesController {
 	/**
 	 * Entries whose title or stored fields hold the search. The fields are JSON, so the term is
 	 * also looked for as JSON writes it (non-ASCII as `\uXXXX`, `/` as `\/`).
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $base
 	 * @return list<int>
@@ -326,6 +358,8 @@ final class EntriesController {
 	/**
 	 * Every form that has entries, with its latest title and how many.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<array{id: string, title: string, count: int}>
 	 */
 	private static function forms(): array {
@@ -362,6 +396,8 @@ final class EntriesController {
 	 * A status argument, checked against {@see Entries::statuses()} when the request arrives (so a
 	 * status a companion adds late still counts), plus any extra words.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param list<string> $extra
 	 * @return array<string, mixed>
 	 */
@@ -376,6 +412,8 @@ final class EntriesController {
 
 	/**
 	 * How many entries are in each status ({@see Entries::statuses()}), within the chosen form.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, int>
 	 */
@@ -395,7 +433,11 @@ final class EntriesController {
 		return $counts;
 	}
 
-	/** @param array<string, mixed> $fields */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array<string, mixed> $fields
+	 */
 	private static function email( array $fields ): string {
 		foreach ( $fields as $value ) {
 			$text = trim( self::text( $value ) );
@@ -409,6 +451,8 @@ final class EntriesController {
 
 	/**
 	 * The first field named or labelled like a name.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $fields
 	 * @param array<string, mixed> $labels
@@ -428,6 +472,8 @@ final class EntriesController {
 
 	/**
 	 * A preview of what the sender said: the message field, else the longest free text.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $fields
 	 * @param array<string, mixed> $labels
@@ -457,7 +503,11 @@ final class EntriesController {
 		return mb_strlen( $best ) > 80 ? rtrim( mb_substr( $best, 0, 79 ) ) . '…' : $best;
 	}
 
-	/** @return array<string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
 	private static function integer(): array {
 		return [
 			'type' => 'integer',
@@ -466,6 +516,9 @@ final class EntriesController {
 		];
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function missing(): WP_REST_Response {
 		return new WP_REST_Response(
 			[

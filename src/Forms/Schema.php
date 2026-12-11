@@ -3,6 +3,7 @@
  * The Form and Field blocks' vocabulary, read from saved blocks.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -20,6 +21,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The server acts only on what this class reads out of a **saved** block — who is emailed, which
  * fields exist, which are required, which options are allowed. A submit request supplies values,
  * never definitions.
+ *
+ * @since 2.0.0
  */
 final class Schema {
 
@@ -67,13 +70,19 @@ final class Schema {
 	public const FORM_BLOCK = 'blicks/form';
 	public const FIELD_BLOCK = 'blicks/field';
 
-	/** True for a name entries and requests may use. */
+	/**
+	 * True for a name entries and requests may use.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function isName( string $name ): bool {
 		return 1 === preg_match( '/^[a-z][a-z0-9_]{0,39}$/', $name ) && ! in_array( $name, self::RESERVED, true );
 	}
 
 	/**
 	 * A Field block's attributes, cleaned.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $attrs
 	 * @return array{uid: string, type: string, name: string, label: string, placeholder: string, help: string, required: bool, errorMessage: string, width: string, options: list<string>, multiple: bool, min: string, max: string, step: string, defaultValue: string}
@@ -121,6 +130,8 @@ final class Schema {
 	/**
 	 * A Form block's attributes, cleaned.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $attrs
 	 * @return array{uid: string, name: string, error: string, template: string, look: string, labels: string, save: bool, email: array{on: bool, to: string, subject: string, replyTo: bool}, after: array{kind: string, title: string, message: string, page: int, dialog: string}, spam: array{minSeconds: int, challenge: string, minScore: float}}
 	 */
@@ -167,6 +178,8 @@ final class Schema {
 	 * The fields of a parsed `blicks/form` block, depth-first, in page order. A field with no usable
 	 * name is skipped; when two share a name, the first wins.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $formBlock A block as `parse_blocks()` returns it.
 	 * @return list<array<string, mixed>>
 	 */
@@ -210,6 +223,8 @@ final class Schema {
 	/**
 	 * The parsed `blicks/form` block with this `uniqueId`, anywhere in a block list.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<int, mixed> $blocks
 	 * @return array<string, mixed>|null
 	 */
@@ -239,7 +254,11 @@ final class Schema {
 		return null;
 	}
 
-	/** The message shown when a field is missing or wrong and the author wrote none. */
+	/**
+	 * The message shown when a field is missing or wrong and the author wrote none.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function defaultError( string $type, string $label ): string {
 		switch ( $type ) {
 			case 'email':
@@ -269,13 +288,19 @@ final class Schema {
 			: __( 'Fill in this field.', 'blicks' );
 	}
 
-	/** A uniqueId as the factory writes it: lower-case hex/alphanumerics, at most 32. */
+	/**
+	 * A uniqueId as the factory writes it: lower-case hex/alphanumerics, at most 32.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function uid( mixed $value ): string {
 		return is_string( $value ) && 1 === preg_match( '/^[a-z0-9]{1,32}$/', $value ) ? $value : '';
 	}
 
 	/**
 	 * One note per option, in option order ('' where none): a description or a price.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $attrs
 	 * @param list<string>         $options
@@ -292,7 +317,11 @@ final class Schema {
 		return $notes;
 	}
 
-	/** A type's appearance, '' for its default or anything it does not offer. */
+	/**
+	 * A type's appearance, '' for its default or anything it does not offer.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function appearance( string $type, mixed $value ): string {
 		$list = self::APPEARANCES[ $type ] ?? [];
 
@@ -303,6 +332,8 @@ final class Schema {
 	 * A Field's type as saved, key-sanitised but never swapped for another: a type no plugin
 	 * registers ({@see FieldTypes::types()}) is kept, so its Field renders nothing instead of
 	 * turning into a text box. A missing type is `text`, the block's default.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function type( mixed $value ): string {
 		$type = is_string( $value ) ? sanitize_key( $value ) : '';
@@ -314,6 +345,8 @@ final class Schema {
 	 * A block's `extensions` attribute, passed through untouched for companion plugins (Blicks
 	 * never reads it); `[]` when it is not an object.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $attrs
 	 * @return array<string, mixed>
 	 */
@@ -321,11 +354,18 @@ final class Schema {
 		return is_array( $attrs['extensions'] ?? null ) ? $attrs['extensions'] : [];
 	}
 
-	/** @param list<string> $allowed */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param list<string> $allowed
+	 */
 	private static function pick( mixed $value, array $allowed, string $fallback ): string {
 		return is_string( $value ) && in_array( $value, $allowed, true ) ? $value : $fallback;
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function text( mixed $value ): string {
 		return is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '';
 	}

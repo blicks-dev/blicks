@@ -3,6 +3,7 @@
  * Checks a block spec against what the plugin can actually emit.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -45,11 +46,15 @@ use Blicks\Style\Schema;
  * Blocks this plugin does not own travel as stored markup ({@see BlockSpec::isOpaque()}). Those
  * are checked for being one well-formed block of the name they claim, and nothing more — their
  * content is WordPress's to judge, which it does with KSES on the way in.
+ *
+ * @since 2.0.0
  */
 final class SpecValidator {
 
 	/**
 	 * Validate a spec. An empty list means it is safe to build.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param bool $inLoop The spec sits inside a Loop's card, so its blocks may bind to item fields.
 	 * @param int  $loops  How many Loops it sits inside.
@@ -106,6 +111,8 @@ final class SpecValidator {
 	 * The Button saves as one `<a>` or `<button>`, which only takes phrasing content: so its blocks
 	 * must be inline (`tag: "span"`, an Image's `inline`) and carry no link of their own. In label
 	 * mode it holds nothing — its words are `text`.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<array{path: string, message: string, reason: string}>
 	 */
@@ -179,6 +186,8 @@ final class SpecValidator {
 	 * it through verbatim would skip every check on this page — the allow-list, the value cleaning,
 	 * the byte-for-byte serializer — for whoever thought to send markup instead of a spec.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<array{path: string, message: string, reason: string}>
 	 */
 	private static function checkOpaque( BlockSpec $spec, string $path ): array {
@@ -249,6 +258,8 @@ final class SpecValidator {
 	/**
 	 * Does a parsed block hold a Blicks block anywhere inside it?
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $block
 	 */
 	private static function nestsBlicks( array $block ): bool {
@@ -271,6 +282,8 @@ final class SpecValidator {
 	 * Both are silent losses otherwise. WordPress drops an undeclared attribute when it parses the
 	 * block back, and drops one whose JSON type does not match the declaration — so a `level` sent
 	 * as `"2"` reaches the page as the default heading level, with nothing to say why.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $block
 	 * @return list<array{path: string, message: string, reason: string}>
@@ -386,6 +399,8 @@ final class SpecValidator {
 	 *
 	 * Checked here rather than left to the page because a Loop with a bad source renders its empty
 	 * state without complaint, and an agent would report a page that shows nothing as done.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<array{path: string, message: string, reason: string}>
 	 */
@@ -503,6 +518,8 @@ final class SpecValidator {
 	 * Only attributes the block declares `bindable` can be bound, and only inside a Loop — outside
 	 * one there is no item, and the page would show the typed value with nothing to say why.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $declared
 	 * @return list<array{path: string, message: string, reason: string}>
 	 */
@@ -576,6 +593,8 @@ final class SpecValidator {
 	 * A binding's `opts`: an object of the format options {@see Formatter::OPTS} (each one of its
 	 * values) and the free-text ones {@see Formatter::TEXT_OPTS}.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<array{path: string, message: string, reason: string}>
 	 */
 	private static function checkFormatOpts( mixed $opts, string $at ): array {
@@ -604,7 +623,11 @@ final class SpecValidator {
 		return $errors;
 	}
 
-	/** @return array{path: string, message: string, reason: string} */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array{path: string, message: string, reason: string}
+	 */
 	private static function metadataError( string $path, string $message, string $reason = 'invalid-metadata' ): array {
 		return [
 			'path' => $path,
@@ -616,7 +639,11 @@ final class SpecValidator {
 	/** Attributes that become an `href` or `src`. */
 	private const LINK_ATTRIBUTES = [ 'url', 'href' ];
 
-	/** JSON type check, as WordPress applies it to block attributes. */
+	/**
+	 * JSON type check, as WordPress applies it to block attributes.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function isType( mixed $value, string $type ): bool {
 		return match ( $type ) {
 			'string' => is_string( $value ),
@@ -631,6 +658,8 @@ final class SpecValidator {
 
 	/**
 	 * The `blicks` tree: control id → state or part → breakpoint → value.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $block
 	 * @return list<array{path: string, message: string, reason: string}>
@@ -666,6 +695,8 @@ final class SpecValidator {
 	/**
 	 * What the engine does not judge because it never gets that far: a tree that is not an object,
 	 * a state the block's stylesheet ignores, a side or corner that does not exist.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<string> $states
 	 * @return list<array{path: string, message: string, reason: string}>
@@ -742,6 +773,8 @@ final class SpecValidator {
 	/**
 	 * A sides or corners value's keys, and a scalar control given an object.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array{id: string, valueShape: string} $control
 	 * @return list<array{path: string, message: string, reason: string}>
 	 */
@@ -795,6 +828,8 @@ final class SpecValidator {
 	/**
 	 * One engine finding as a sentence that says what to write instead.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array{id: string, reason: string, slot?: string, breakpoint?: string, value?: mixed} $problem
 	 * @return array{path: string, message: string, reason: string}
 	 */
@@ -838,6 +873,8 @@ final class SpecValidator {
 	/**
 	 * Naming the token scale is the whole value of this message: "sm is not valid CSS" sends a
 	 * caller looking for a unit, when what it needed was a slug from a scale it had not been shown.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function invalidValue( string $id, mixed $value ): string {
 		$shown = is_scalar( $value ) ? (string) $value : (string) wp_json_encode( $value );
@@ -894,6 +931,8 @@ final class SpecValidator {
 	/**
 	 * Does a value schema accept a bare string anywhere — directly or as one `oneOf`/`anyOf` branch?
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $schema
 	 */
 	private static function acceptsString( array $schema ): bool {
@@ -915,7 +954,11 @@ final class SpecValidator {
 		return null === $type && ! isset( $schema['oneOf'] ) && ! isset( $schema['anyOf'] );
 	}
 
-	/** Controls sharing a prefix with an unknown id — usually the caller invented a leaf. */
+	/**
+	 * Controls sharing a prefix with an unknown id — usually the caller invented a leaf.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function didYouMean( string $id ): string {
 		$dot = strpos( $id, '.' );
 		$prefix = false === $dot ? $id : substr( $id, 0, $dot );
@@ -934,7 +977,11 @@ final class SpecValidator {
 		return sprintf( 'Controls under "%s": %s.', $prefix, implode( ', ', $siblings ) );
 	}
 
-	/** Which blocks do accept a control the caller put on one that does not. */
+	/**
+	 * Which blocks do accept a control the caller put on one that does not.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function blocksSupporting( string $id ): string {
 		$names = [];
 

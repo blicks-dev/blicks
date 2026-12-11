@@ -3,6 +3,7 @@
  * A block tree in the shape a caller describes rather than the shape WordPress stores.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -26,10 +27,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * validator has real rules about, and the part worth seeing at a glance — burying it among
  * `tag`, `level` and `content` hides all three. {@see self::fromArray()} accepts it in either
  * position and normalises, so a caller that writes it the WordPress way is not punished for it.
+ *
+ * @since 2.0.0
  */
 final class BlockSpec {
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param string               $name        Fully qualified block name, e.g. `blicks/box`.
 	 * @param array<string, mixed> $attributes  Semantic attributes, without `blicks`.
 	 * @param array<string, mixed> $blicks      The style tree: control id → state → breakpoint.
@@ -51,6 +56,8 @@ final class BlockSpec {
 	 * A page is usually a mix of Blicks and core blocks. Only Blicks blocks can be rebuilt from a
 	 * spec, so every other block is read as its stored markup and written back verbatim — which is
 	 * what lets an agent change one Blicks section of a page without dropping the paragraph above it.
+	 *
+	 * @since 2.0.0
 	 */
 	public function isOpaque(): bool {
 		return null !== $this->markup;
@@ -63,6 +70,8 @@ final class BlockSpec {
 	 * becomes an empty default here, and {@see SpecValidator} is what reports it. Splitting it
 	 * that way means a malformed payload produces a list of errors naming every problem, instead
 	 * of a type error naming the first.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $data
 	 */
@@ -99,6 +108,8 @@ final class BlockSpec {
 	 * is a format an LLM both reads and writes, and every token of structural noise is one it
 	 * pays for and may imitate.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, mixed>
 	 */
 	public function toArray(): array {
@@ -131,6 +142,8 @@ final class BlockSpec {
 	/**
 	 * The attributes as WordPress stores them — `blicks` folded back in.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, mixed>
 	 */
 	public function wpAttributes(): array {
@@ -145,6 +158,8 @@ final class BlockSpec {
 
 	/**
 	 * This block and every descendant, depth first, parents before children.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<BlockSpec>
 	 */

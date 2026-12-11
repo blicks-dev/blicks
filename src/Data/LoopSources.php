@@ -3,6 +3,7 @@
  * Loop sources other plugins add.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -45,6 +46,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * its own items: the Loop's Order by never reorders a page. A Loop with an "Only show" rule can't be
  * paged by the source (the rule would change the count), so it gets no `offset` or `limit` and reads
  * a flat list, as any source does; a flat list returned to a paged call is read that way too.
+ *
+ * @since 2.0.0
  */
 final class LoopSources {
 
@@ -54,10 +57,15 @@ final class LoopSources {
 	/** @var array<string, array{label: string, items: callable, sanitize: callable|null, sort: bool, rules: bool, paged: bool}>|null */
 	private static ?array $sources = null;
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
 	/**
 	 * Every registered source, by id. Read once per request.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, array{label: string, items: callable, sanitize: callable|null, sort: bool, rules: bool, paged: bool}>
 	 */
@@ -68,6 +76,8 @@ final class LoopSources {
 
 		/**
 		 * Filters the Loop sources other plugins add. Keyed by a namespaced id (`vendor/name`).
+		 *
+		 * @since 2.0.0
 		 *
 		 * @param array<string, array<string, mixed>> $sources
 		 */
@@ -93,18 +103,28 @@ final class LoopSources {
 		return $out;
 	}
 
-	/** @return array{label: string, items: callable, sanitize: callable|null, sort: bool, rules: bool, paged: bool}|null */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array{label: string, items: callable, sanitize: callable|null, sort: bool, rules: bool, paged: bool}|null
+	 */
 	public static function get( string $id ): ?array {
 		return self::all()[ $id ] ?? null;
 	}
 
-	/** Whether a value is shaped like a registered source's id, registered or not (its plugin may be off). */
+	/**
+	 * Whether a value is shaped like a registered source's id, registered or not (its plugin may be off).
+	 *
+	 * @since 2.0.0
+	 */
 	public static function isId( mixed $id ): bool {
 		return is_string( $id ) && 1 === preg_match( self::ID, $id );
 	}
 
 	/**
 	 * A source's arguments, cleaned by the source. An unregistered source keeps nothing.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, mixed>
 	 */
@@ -123,6 +143,8 @@ final class LoopSources {
 	 * A source's items: flat arrays, in the source's order, at most `ItemPipeline::MAX_ITEMS`.
 	 * Anything else it returns is dropped, and a source that throws reads as empty.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $args
 	 * @param array{current: int, parent: array<string, mixed>|null} $context
 	 * @return list<array<string, mixed>>
@@ -135,6 +157,8 @@ final class LoopSources {
 	 * A source's items and, from a source that pages itself and was asked for a page (`offset` and
 	 * `limit` in `$context`), how many it has in all. `total` is null for a flat list, which is held
 	 * to `ItemPipeline::MAX_ITEMS`; a page is held to its `limit` and to {@see Pager::MAX_STACK}.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $args
 	 * @param array<string, mixed> $context `current`, `parent`, and for a page `offset` and `limit`.
@@ -179,6 +203,8 @@ final class LoopSources {
 	/**
 	 * The sources as the editor lists them: id and label.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<array{id: string, label: string}>
 	 */
 	public static function describe(): array {
@@ -193,7 +219,11 @@ final class LoopSources {
 		return $out;
 	}
 
-	/** Forget what was read, so a test or a late registration is seen. */
+	/**
+	 * Forget what was read, so a test or a late registration is seen.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function reset(): void {
 		self::$sources = null;
 	}

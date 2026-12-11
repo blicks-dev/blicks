@@ -3,6 +3,7 @@
  * Fetches and caches an endpoint's answer.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -30,6 +31,8 @@ use WP_Error;
  * Fetches go through `wp_safe_remote_get` (it refuses private and loopback addresses after DNS
  * resolution), with an eight-second timeout, at most two redirects, and a one-megabyte cap on the
  * body. Nothing about the request is configurable from a block.
+ *
+ * @since 2.0.0
  */
 final class EndpointSource {
 
@@ -45,10 +48,15 @@ final class EndpointSource {
 	/** How long after a failed fetch before a page load may try again inline. */
 	private const RETRY_AFTER = 300;
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
 	/**
 	 * The endpoint's decoded answer, from cache when possible.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param bool $wait Fetch now when the fresh copy has run out, instead of serving the last good one
 	 *                   and refreshing later. The editor's "Refresh now" and the admin's "Test now".
@@ -106,6 +114,8 @@ final class EndpointSource {
 	/**
 	 * Fetch now and store the answer. Also the WP-Cron callback for {@see self::REFRESH_HOOK}.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array{value: mixed, fetchedAt: int, stale: bool, error: string}|WP_Error
 	 */
 	public static function refresh( string $id ): array|WP_Error {
@@ -146,7 +156,11 @@ final class EndpointSource {
 		return self::answer( $entry, false, '' );
 	}
 
-	/** Drop the cached answers, after an endpoint is edited or removed. */
+	/**
+	 * Drop the cached answers, after an endpoint is edited or removed.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function forget( array $endpoint ): void {
 		$key = self::key( $endpoint );
 		delete_transient( $key );
@@ -160,6 +174,8 @@ final class EndpointSource {
 	 * `state` is `fresh` (within its cache time), `stale` (only the last good answer is left),
 	 * `failed` (the last fetch failed; `error` says why, `failedAt` when) or `never` (no answer
 	 * yet). A failure after a good answer is `failed` too, with `fetchedAt` still set.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array{id: string, url: string} $endpoint
 	 * @return array{state: string, fetchedAt: int, failedAt: int, error: string}
@@ -194,6 +210,8 @@ final class EndpointSource {
 
 	/**
 	 * GET a URL and decode its JSON.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return mixed|WP_Error
 	 */
@@ -269,6 +287,8 @@ final class EndpointSource {
 	/**
 	 * One GET, no redirects followed.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array<string, mixed>|WP_Error
 	 */
 	private static function get( string $url ) {
@@ -295,7 +315,11 @@ final class EndpointSource {
 		return $response;
 	}
 
-	/** @param array<string, mixed> $response */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array<string, mixed> $response
+	 */
 	private static function isRedirect( $response ): bool {
 		return in_array( (int) wp_remote_retrieve_response_code( $response ), [ 301, 302, 303, 307, 308 ], true );
 	}
@@ -303,6 +327,8 @@ final class EndpointSource {
 	/**
 	 * Where a redirect points, made absolute against the address that answered; "" when it does
 	 * not say.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $response
 	 */
@@ -314,6 +340,9 @@ final class EndpointSource {
 		return '' === $location ? '' : (string) \WP_Http::make_absolute_url( $location, $from );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function privateMessage(): string {
 		return __( 'Private and local addresses are blocked, so the site can’t be used to reach its own network.', 'blicks' );
 	}
@@ -321,6 +350,8 @@ final class EndpointSource {
 	/**
 	 * `pre_http_request` callback for {@see self::fetch()}: refuse a host that resolves to a
 	 * private address, unless an earlier filter already answered the request.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param false|array|WP_Error $pre
 	 * @param array<string, mixed> $args
@@ -340,6 +371,8 @@ final class EndpointSource {
 	 * `wp_safe_remote_get` refuses loopback and the RFC 1918 ranges after DNS, but not link-local
 	 * (169.254.169.254, the cloud metadata service) or carrier-grade NAT, so a host name pointing
 	 * there would get through. A host that does not resolve is left to the request, which fails.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function resolvesPublic( string $host ): bool {
 		$host = trim( $host, '[]' );
@@ -361,7 +394,11 @@ final class EndpointSource {
 		return true;
 	}
 
-	/** Not private, reserved (loopback, link-local) or carrier-grade NAT (100.64.0.0/10). */
+	/**
+	 * Not private, reserved (loopback, link-local) or carrier-grade NAT (100.64.0.0/10).
+	 *
+	 * @since 2.0.0
+	 */
 	private static function isPublicIp( string $ip ): bool {
 		$second = (int) ( explode( '.', $ip )[1] ?? 0 );
 		if ( str_starts_with( $ip, '100.' ) && $second >= 64 && $second <= 127 ) {
@@ -371,19 +408,29 @@ final class EndpointSource {
 		return false !== filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
 	}
 
-	/** One refresh per endpoint at a time: a queued one is not queued again. */
+	/**
+	 * One refresh per endpoint at a time: a queued one is not queued again.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function queueRefresh( string $id ): void {
 		if ( function_exists( 'wp_next_scheduled' ) && false === wp_next_scheduled( self::REFRESH_HOOK, [ $id ] ) ) {
 			wp_schedule_single_event( time(), self::REFRESH_HOOK, [ $id ] );
 		}
 	}
 
-	/** The cache key: the endpoint and its address, so editing the address starts a new cache. */
+	/**
+	 * The cache key: the endpoint and its address, so editing the address starts a new cache.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function key( array $endpoint ): string {
 		return 'blicks_ep_' . md5( $endpoint['id'] . '|' . $endpoint['url'] );
 	}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $entry
 	 * @return array{value: mixed, fetchedAt: int, stale: bool, error: string}
 	 */

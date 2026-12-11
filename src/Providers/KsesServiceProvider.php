@@ -3,6 +3,7 @@
  * Keeps the markup and inline styles Blicks blocks save through kses.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -26,6 +27,8 @@ use Blicks\Style\SafeCss;
  *  - the inline icon SVG of Icon, Button and Menu link.
  *
  * Both lists are closed: they allow what the blocks write and nothing that can run script.
+ *
+ * @since 2.0.0
  */
 final class KsesServiceProvider extends ServiceProvider {
 
@@ -133,6 +136,8 @@ final class KsesServiceProvider extends ServiceProvider {
 	];
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $tags
 	 * @return array<string, mixed>
 	 */
@@ -152,12 +157,17 @@ final class KsesServiceProvider extends ServiceProvider {
 		return $tags;
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	#[Filter( 'safecss_filter_attr_allow_css', priority: 10, args: 2 )]
 	public function allowCss( bool $allow_css, string $css_test_string ): bool {
 		return SafeCss::allow( $allow_css, $css_test_string );
 	}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<int, string> $properties
 	 * @return array<int, string>
 	 */

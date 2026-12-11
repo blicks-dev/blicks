@@ -3,6 +3,7 @@
  * The part axis — mirror of resources/framework/parts.ts.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -18,6 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * A part slot styles a pseudo-element through tier-3 scoped CSS; an element slot takes the static
  * tier-1/2 path. See parts.ts for why parts are not simply more states.
+ *
+ * @since 2.0.0
  */
 final class Parts {
 
@@ -25,16 +28,27 @@ final class Parts {
 
 	private const STATES = [ 'default', 'group', 'groupActive', 'hover', 'focus', 'active', 'play', 'on', 'groupOn', 'reduced' ];
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function isPart( string $id ): bool {
 		return self::ELEMENT === $id || array_key_exists( $id, Schema::PARTS );
 	}
 
-	/** The selector suffix a part adds after `.bl-{uniqueId}` — '' for the element itself. */
+	/**
+	 * The selector suffix a part adds after `.bl-{uniqueId}` — '' for the element itself.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function partSuffix( string $id ): string {
 		return Schema::PARTS[ $id ] ?? '';
 	}
 
-	/** From the engine schema, so tier 3 writes the selector runtime.scss does — see states.ts. */
+	/**
+	 * From the engine schema, so tier 3 writes the selector runtime.scss does — see states.ts.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function stateSuffix( string $state ): string {
 		return Schema::STATE_PSEUDO[ $state ] ?? '';
 	}
@@ -42,6 +56,8 @@ final class Parts {
 	/**
 	 * Split a slot key into its part and state. An unrecognised key resolves to the element's base
 	 * state, as the emitters treat an unknown state key.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{part: string, state: string}
 	 */
@@ -71,6 +87,9 @@ final class Parts {
 		];
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function isElementSlot( string $slot ): bool {
 		return self::ELEMENT === self::parseSlot( $slot )['part'];
 	}
@@ -78,6 +97,8 @@ final class Parts {
 	/**
 	 * The selector suffix a slot contributes after `.bl-{uniqueId}` — e.g. `:hover::before`. The state
 	 * comes first: Chrome drops a rule with a pseudo-class after a pseudo-element.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function slotSelectorSuffix( string $slot ): string {
 		$parsed = self::parseSlot( $slot );
@@ -95,7 +116,11 @@ final class Parts {
 		return self::stateSuffix( $parsed['state'] ) . self::partSuffix( $parsed['part'] );
 	}
 
-	/** The media query a slot suffix plays under (`!reduced::after` → its query), or ''. Mirrors slotMedia() in parts.ts. */
+	/**
+	 * The media query a slot suffix plays under (`!reduced::after` → its query), or ''. Mirrors slotMedia() in parts.ts.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function slotMedia( string $suffix ): string {
 		return 1 === preg_match( '/^!([a-zA-Z]+)/', $suffix, $media ) ? ( Schema::STATE_MEDIA[ $media[1] ] ?? '' ) : '';
 	}
@@ -104,6 +129,8 @@ final class Parts {
 	 * The full selector for an element (`.bl-abc123`) and a suffix from slotSelectorSuffix(). An
 	 * ancestor state (`@group::before`) becomes the nearest-card form runtime.scss writes. Mirrors
 	 * `selectorFor()` in resources/framework/parts.ts.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function selectorFor( string $base, string $suffix ): string {
 		if ( 1 === preg_match( '/^!([a-zA-Z]+)(.*)$/', $suffix, $media ) && isset( Schema::STATE_MEDIA[ $media[1] ] ) ) {
@@ -119,7 +146,11 @@ final class Parts {
 		return ':where(' . $ancestor['on'] . ') ' . $base . $base . ':not(:where(' . $ancestor['off'] . ') *)' . $m[2];
 	}
 
-	/** Can this state style that control? Mirrors stateAllows() in parts.ts. */
+	/**
+	 * Can this state style that control? Mirrors stateAllows() in parts.ts.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function stateAllows( string $state, string $controlId ): bool {
 		$allowed = Schema::STATE_CONTROLS[ $state ] ?? null;
 
@@ -128,6 +159,8 @@ final class Parts {
 
 	/**
 	 * A control's value tree without the slots its state may not style. Mirrors allowedSlots().
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string|int, mixed> $tree
 	 * @return array<string|int, mixed>

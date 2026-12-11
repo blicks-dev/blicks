@@ -3,6 +3,7 @@
  * Raised when a spec names a block this side cannot write.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -20,9 +21,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * block silently loses the author's content; approximating it corrupts the post. Stopping is the
  * only outcome that leaves the page exactly as it was, and a caller can turn this into a message
  * naming the block, which is something a model can act on.
+ *
+ * @since 2.0.0
  */
 final class UnsupportedBlock extends \RuntimeException {
 
+	/**
+	 * @since 2.0.0
+	 */
 	public function __construct( public readonly string $blockName ) {
 		// The message is escaped here, at the point it is built, rather than at each `throw`.
 		// It can reach a client, and escaping it once where it is composed means no call site has

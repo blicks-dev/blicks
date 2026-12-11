@@ -40,6 +40,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * A value that fails any check yields `''`, and the caller drops the declaration rather than
  * emitting a partially-scrubbed one. Rejecting whole values keeps the failure mode obvious: the
  * declaration is missing, not silently mangled into something else.
+ *
+ * @since 1.0.0
  */
 final class CssValue {
 
@@ -176,6 +178,8 @@ final class CssValue {
 	/**
 	 * Validate one CSS value. Returns the value unchanged when it passes, `''` when it does not.
 	 *
+	 * @since 1.0.0
+	 *
 	 * @param mixed $value Raw value from a block attribute or a style-engine builder.
 	 */
 	public static function clean( $value ): string {
@@ -227,6 +231,8 @@ final class CssValue {
 	 * Kept apart from {@see self::clean()} because a URL legitimately needs `:` and `?`, which no
 	 * other value may contain. Only absolute http(s) URLs and site-relative paths are accepted, so
 	 * `javascript:`, `data:` and protocol-relative URLs are all refused.
+	 *
+	 * @since 1.0.0
 	 */
 	public static function url( $value ): string {
 		$raw = trim( (string) ( is_scalar( $value ) ? $value : '' ) );

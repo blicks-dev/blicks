@@ -89,6 +89,9 @@ final class DesignThemes {
 	 * preset) and an `edited` flag — true when the theme diverges from its preset (built-in) or
 	 * holds any override (custom). The active theme's bag is what blocks render via {@see Store}.
 	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Themes no longer report edits, and custom themes list only their colour tokens.
+	 *
 	 * @return array{active: string, themes: list<array{id: string, name: string, builtin: bool, edited: bool, tokens: array<string, mixed>}>}
 	 */
 	public static function all(): array {
@@ -142,6 +145,9 @@ final class DesignThemes {
 	 * Create a custom theme from a token payload (a `{tokens, breakpoints, typeRoles}` bag — usually
 	 * a snapshot of the current values).
 	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Stores only the colour tokens of the new theme.
+	 *
 	 * @param array<string, mixed> $tokens
 	 * @return array{active: string, themes: list<array<string, mixed>>}
 	 */
@@ -165,6 +171,9 @@ final class DesignThemes {
 
 	/**
 	 * Rename / re-snapshot a custom theme. Built-ins are immutable.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Stores only the colour tokens when updating a theme's tokens.
 	 *
 	 * @param array<string, mixed>|null $tokens
 	 * @return array{active: string, themes: list<array<string, mixed>>}
@@ -238,13 +247,19 @@ final class DesignThemes {
 	 * Every palette as it was stored before kits, values and all, with the one in use — what
 	 * {@see Store} reads once to move each palette's non-colour values into kits.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array{active: string, custom: list<array{id: string, name: string, tokens: array<string, mixed>}>, builtinOverrides: array<string, array<string, mixed>>}
 	 */
 	public static function legacy(): array {
 		return self::state();
 	}
 
-	/** After {@see legacy()} has been read: keep each palette's colours and drop the rest. */
+	/**
+	 * After {@see legacy()} has been read: keep each palette's colours and drop the rest.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function settleAsPalettes(): void {
 		$state = self::state();
 		foreach ( $state['custom'] as &$theme ) {
@@ -257,6 +272,8 @@ final class DesignThemes {
 
 	/**
 	 * A built-in palette's own colours by id, or null for an id that is not one.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{tokens: array<string, array<string, string>>, breakpoints: array<string, int>, typeRoles: array<string, array<string, string>>}|null
 	 */
@@ -290,7 +307,12 @@ final class DesignThemes {
 
 	// ─── Internals ──────────────────────────────────────────────────────────────
 
-	/** @return array{active: string, custom: list<array{id: string, name: string, tokens: array<string, mixed>}>, builtinOverrides: array<string, array<string, mixed>>} */
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Reads theme state through `SettingModel`, adopting the legacy option.
+	 *
+	 * @return array{active: string, custom: list<array{id: string, name: string, tokens: array<string, mixed>}>, builtinOverrides: array<string, array<string, mixed>>}
+	 */
 	private static function state(): array {
 		$value = SettingModel::adoptOption( self::OPTION, self::SETTING, [] );
 		if ( ! is_array( $value ) ) {
@@ -327,7 +349,12 @@ final class DesignThemes {
 		];
 	}
 
-	/** @param array{active: string, custom: list<array<string, mixed>>, builtinOverrides?: array<string, array<string, mixed>>} $state */
+	/**
+	 * @since 1.0.0
+	 * @since 2.0.0 Saves theme state through `SettingModel::setValue()` instead of `update_option()`.
+	 *
+	 * @param array{active: string, custom: list<array<string, mixed>>, builtinOverrides?: array<string, array<string, mixed>>} $state
+	 */
 	private static function persist( array $state ): void {
 		SettingModel::setValue( self::SETTING, $state );
 	}
@@ -383,6 +410,8 @@ final class DesignThemes {
 	/**
 	 * A bag with its colours and nothing else.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $bag
 	 * @return array{tokens: array<string, array<string, string>>, breakpoints: array<string, int>, typeRoles: array<string, array<string, string>>}
 	 */
@@ -435,6 +464,9 @@ final class DesignThemes {
 		return mb_substr( trim( $name ), 0, self::MAX_NAME_LENGTH );
 	}
 
+	/**
+	 * @since 1.0.0
+	 */
 	private static function generateId(): string {
 		return 'c' . substr( str_replace( '-', '', wp_generate_uuid4() ), 0, 12 );
 	}

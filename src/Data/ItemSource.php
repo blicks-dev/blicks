@@ -3,6 +3,7 @@
  * A Loop's items from a list of the item above it.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -22,6 +23,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * A list of objects gives one item per object. A list of plain values (`["Guide", "Permits"]`)
  * gives items `{ value }`, so a card binds `value`. Anything else in the list is skipped.
+ *
+ * @since 2.0.0
  */
 final class ItemSource {
 
@@ -34,11 +37,16 @@ final class ItemSource {
 	/** The key a plain value is given as an item. */
 	public const VALUE = 'value';
 
+	/**
+	 * @since 2.0.0
+	 */
 	private function __construct() {}
 
 	/**
 	 * The lists the parent item holds, with their lengths, in field order: what the List picker
 	 * offers.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $parent
 	 * @return list<array{path: string, count: int}>
@@ -59,6 +67,8 @@ final class ItemSource {
 
 	/**
 	 * The items at `$path` in the parent item; the first list when `$path` is empty.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed>|null $parent
 	 * @return array{items: list<array<string, mixed>>, path: string}

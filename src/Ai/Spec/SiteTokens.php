@@ -3,6 +3,7 @@
  * A theme's own token slugs, written the way the inspector stores them.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -32,11 +33,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  * engine slug or layers.
  *
  * Pure: the caller passes the site's catalogue (`Catalogue::catalogue()`).
+ *
+ * @since 2.0.0
  */
 final class SiteTokens {
 
 	/**
 	 * The spec with every site-only slug in its style tree written as its variable.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, list<string|int>> $site Category → the slugs this site offers.
 	 */
@@ -60,7 +65,11 @@ final class SiteTokens {
 		);
 	}
 
-	/** The token category a control's slugs resolve against, or null when it has none. */
+	/**
+	 * The token category a control's slugs resolve against, or null when it has none.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function category( string $id ): ?string {
 		$control = ControlCatalog::get( $id );
 		if ( null === $control ) {
@@ -75,6 +84,8 @@ final class SiteTokens {
 
 	/**
 	 * Every string leaf of a value tree, rewritten when it is a slug only the site knows.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param list<string|int> $slugs
 	 */

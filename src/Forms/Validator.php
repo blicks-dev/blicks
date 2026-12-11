@@ -3,6 +3,7 @@
  * Checks and cleans the values of a send.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -22,6 +23,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * when nothing usable was sent), and every field that is missing or wrong gets its own error
  * message, the one the author wrote or {@see Schema::defaultError()}. A field whose type is not
  * registered gets neither: it is not on the page, so nothing is asked of it.
+ *
+ * @since 2.0.0
  */
 final class Validator {
 
@@ -30,6 +33,8 @@ final class Validator {
 	public const EMAIL_MAX = 254;
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param list<array<string, mixed>> $fields Saved field definitions.
 	 * @param array<mixed>               $input  `name => value` as sent.
 	 * @return array{values: array<string, mixed>, errors: array<string, string>}
@@ -69,6 +74,8 @@ final class Validator {
 	 * Blicks' own types' `validate` ({@see FieldTypes}): the cleaned value, and the field's error
 	 * message when it fails.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $field
 	 * @return array{value: string|list<string>, error: string}
 	 */
@@ -84,6 +91,8 @@ final class Validator {
 
 	/**
 	 * One field: its cleaned value, and whether it passes.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $field
 	 * @return array{0: string|list<string>, 1: bool}
@@ -157,6 +166,8 @@ final class Validator {
 	/**
 	 * A choice that allows several: a list, every value one of the saved options.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param list<string> $options
 	 * @return array{0: list<string>, 1: bool}
 	 */
@@ -195,6 +206,8 @@ final class Validator {
 	}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $field
 	 * @return array{0: string, 1: bool}
 	 */
@@ -227,6 +240,8 @@ final class Validator {
 	 * The author's length limit on a text type, counted in characters: a longer value is cut to it
 	 * and fails.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $field
 	 * @param string|list<string>  $value
 	 * @return array{0: string|list<string>, 1: bool}
@@ -243,6 +258,8 @@ final class Validator {
 
 	/**
 	 * A time of day as `HH:MM`, within the field's min and max.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $field
 	 * @return array{0: string, 1: bool}
@@ -263,12 +280,17 @@ final class Validator {
 		return [ $text, $ok ];
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function isTime( string $text ): bool {
 		return 1 === preg_match( '/^([01]\d|2[0-3]):[0-5]\d$/', $text );
 	}
 
 	/**
 	 * A slider's value: a number within its min and max (0 to 100 when unset), on its step (1).
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $field
 	 * @return array{0: string, 1: bool}
@@ -287,6 +309,8 @@ final class Validator {
 	}
 
 	/**
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $field
 	 * @return array{0: string, 1: bool}
 	 */
@@ -304,7 +328,11 @@ final class Validator {
 		return [ $text, $ok ];
 	}
 
-	/** A date bound as Y-m-d: `today` in the site's timezone, '' when unset or invalid. */
+	/**
+	 * A date bound as Y-m-d: `today` in the site's timezone, '' when unset or invalid.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function day( string $bound ): string {
 		if ( 'today' === $bound ) {
 			return (string) wp_date( 'Y-m-d' );
@@ -313,6 +341,9 @@ final class Validator {
 		return self::isDate( $bound ) ? $bound : '';
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function isDate( string $text ): bool {
 		if ( 1 !== preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $text, $m ) ) {
 			return false;
@@ -321,6 +352,9 @@ final class Validator {
 		return checkdate( (int) $m[2], (int) $m[3], (int) $m[1] );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function bound( mixed $value ): ?float {
 		if ( is_int( $value ) || is_float( $value ) ) {
 			return (float) $value;
@@ -329,6 +363,9 @@ final class Validator {
 		return is_string( $value ) && '' !== $value && is_numeric( $value ) ? (float) $value : null;
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function cut( string $text, int $max ): string {
 		return mb_strlen( $text ) > $max ? mb_substr( $text, 0, $max ) : $text;
 	}

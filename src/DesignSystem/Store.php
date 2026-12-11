@@ -35,6 +35,9 @@ final class Store {
 	 * The live override set: the palette's colours with someone's own values on top. This single
 	 * read is the seam the snapshot + CSS pipeline uses.
 	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Merges the active palette with the stored own values instead of returning the palette alone.
+	 *
 	 * @return array{tokens: array<string, array<string, string>>, breakpoints: array<string, int>, typeRoles: array<string, array<string, string>>}
 	 */
 	public static function getOverrides(): array {
@@ -52,6 +55,9 @@ final class Store {
 	 * Save a token payload as someone's own values (the Design system's Save lands here), and
 	 * forward-sync the changed values to the user Global Styles entity when theme.json sync is on.
 	 * A colour equal to the palette's is the palette's, not theirs, so the next palette repaints it.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Saves only values that differ from the active palette, and returns the merged overrides.
 	 *
 	 * @param array<string, mixed> $payload
 	 * @return array{tokens: array<string, array<string, string>>, breakpoints: array<string, int>, typeRoles: array<string, array<string, string>>}
@@ -73,6 +79,8 @@ final class Store {
 	/**
 	 * Use a palette: its colours replace any of the same colours someone set themselves; every other
 	 * value of theirs stays.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function usePalette( string $id ): void {
 		DesignThemes::setActive( $id );
@@ -82,6 +90,8 @@ final class Store {
 
 	/**
 	 * Replace someone's own values and the palette in use at once — a kit being used.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $values
 	 */
@@ -96,6 +106,8 @@ final class Store {
 	 * Someone's own values. Before kits these lived inside each palette, so the first read moves
 	 * them out: the palette in use hands its values over, every other palette with values of its
 	 * own becomes a kit, and palettes keep only their colours. Nothing anyone saved is dropped.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{tokens: array<string, array<string, string>>, breakpoints: array<string, int>, typeRoles: array<string, array<string, string>>}
 	 */
@@ -140,6 +152,8 @@ final class Store {
 	/**
 	 * Drop the colours that equal the palette's own — those are the palette's, not someone's.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array{tokens: array<string, array<string, string>>, breakpoints: array<string, int>, typeRoles: array<string, array<string, string>>} $values
 	 * @param array{tokens: array<string, array<string, string>>, breakpoints: array<string, int>, typeRoles: array<string, array<string, string>>} $palette
 	 * @return array{tokens: array<string, array<string, string>>, breakpoints: array<string, int>, typeRoles: array<string, array<string, string>>}
@@ -159,12 +173,20 @@ final class Store {
 		return $values;
 	}
 
-	/** @param array{tokens: array<string, array<string, string>>, breakpoints: array<string, int>, typeRoles: array<string, array<string, string>>} $values */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array{tokens: array<string, array<string, string>>, breakpoints: array<string, int>, typeRoles: array<string, array<string, string>>} $values
+	 */
 	private static function persistValues( array $values ): void {
 		SettingModel::setValue( self::VALUES_SETTING, $values );
 	}
 
-	/** @return array{tokens: array<string, array<string, string>>, breakpoints: array<string, int>, typeRoles: array<string, array<string, string>>} */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array{tokens: array<string, array<string, string>>, breakpoints: array<string, int>, typeRoles: array<string, array<string, string>>}
+	 */
 	private static function emptyBag(): array {
 		return [
 			'tokens' => [],
@@ -177,6 +199,9 @@ final class Store {
 	 * User-added token slugs per category, unioned into the catalogue so their values pass
 	 * sanitisation and round-trip. Base catalogue + theme-palette slugs are excluded (they're
 	 * already present); only genuinely new slugs live here.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Reads custom slugs through `SettingModel`, adopting the legacy option.
 	 *
 	 * @return array<string, list<string>>
 	 */
@@ -206,6 +231,9 @@ final class Store {
 	/**
 	 * Merge new custom slugs into the registry (skipping base/theme slugs already in the catalogue),
 	 * persist, and return the full registry.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Saves custom slugs through `SettingModel::setValue()` instead of `update_option()`.
 	 *
 	 * @param array<string, mixed> $incoming
 	 * @return array<string, list<string>>
@@ -239,6 +267,9 @@ final class Store {
 	 * Reset a token group: drop someone's own values in it and any custom slugs. Values fall back to
 	 * the palette (for colours) and the theme.json projection. Tokens already synced to theme.json (forward-only) are not clawed
 	 * back — they're legitimately part of the user Global Styles now.
+	 *
+	 * @since 1.0.0
+	 * @since 2.0.0 Resets only the stored own values, leaving the active palette untouched.
 	 */
 	public static function resetCategory( string $category ): void {
 		$own = self::values();

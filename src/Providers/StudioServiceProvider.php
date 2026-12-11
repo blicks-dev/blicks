@@ -3,6 +3,7 @@
  * Loads the Studio in the post editor.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -39,6 +40,8 @@ use Blicks\Settings\AdminSettings;
  *
  * Gated on `edit_posts`: the Studio writes blocks into a post, so a user who cannot edit one has no
  * use for it and should not be shipped the bundle.
+ *
+ * @since 2.0.0
  */
 final class StudioServiceProvider extends ServiceProvider {
 
@@ -51,6 +54,9 @@ final class StudioServiceProvider extends ServiceProvider {
 	/** The editor bundle: the block library, and `window.blicks`. */
 	private const EDITOR_HANDLE = 'blicks-editor';
 
+	/**
+	 * @since 2.0.0
+	 */
 	#[Action( 'enqueue_block_editor_assets' )]
 	public function enqueueEditorAssets(): void {
 		if ( ! current_user_can( 'edit_posts' ) ) {
@@ -119,11 +125,15 @@ final class StudioServiceProvider extends ServiceProvider {
 	 * handle that is not registered would be enqueued as nothing, silently, so it is dropped here
 	 * instead, where a test can see it.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<string>
 	 */
 	public static function modeHandles(): array {
 		/**
 		 * Script handles for Studio modes, enqueued with the Studio.
+		 *
+		 * @since 2.0.0
 		 *
 		 * @param list<string> $handles
 		 */
@@ -143,6 +153,8 @@ final class StudioServiceProvider extends ServiceProvider {
 	 * What the library needs to show a pattern in any design language: the site's own, and every
 	 * language's custom properties computed against this site's palette and values. A preview is
 	 * the site in another language, not a stock sample.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{site: string, languages: list<array{id: string, name: string, description: string, css: string}>, motion: array{properties: list<string>, canEdit: bool}, marketplace: array{enabled: bool, settingsUrl: string}}
 	 */
@@ -180,6 +192,8 @@ final class StudioServiceProvider extends ServiceProvider {
 	 * The keyframes a saved pattern carries, so a pattern taken to another site arrives with the
 	 * custom animations its blocks name. Kept on the `wp_block` post rather than in its markup —
 	 * the markup stays plain blocks, and the copy is cleaned exactly as the library cleans a record.
+	 *
+	 * @since 2.0.0
 	 */
 	#[Action( 'init' )]
 	public function registerPatternKeyframes(): void {

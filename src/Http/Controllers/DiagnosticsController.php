@@ -103,7 +103,11 @@ final class DiagnosticsController {
 		);
 	}
 
-	/** @return array{id:string,label:string,detail:string,status:string} */
+	/**
+	 * @since 1.0.0
+	 *
+	 * @return array{id:string,label:string,detail:string,status:string}
+	 */
 	private static function themeJson(): array {
 		$hasThemeJson = AdminSettings::themeJsonSupported();
 		$isBlockTheme = wp_is_block_theme();
@@ -127,7 +131,11 @@ final class DiagnosticsController {
 		);
 	}
 
-	/** @return array{id:string,label:string,detail:string,status:string} */
+	/**
+	 * @since 1.0.0
+	 *
+	 * @return array{id:string,label:string,detail:string,status:string}
+	 */
 	private static function globalStyles(): array {
 		$postId = (int) \WP_Theme_JSON_Resolver::get_user_global_styles_post_id();
 		if ( $postId <= 0 ) {
@@ -151,7 +159,11 @@ final class DiagnosticsController {
 		);
 	}
 
-	/** @return array{id:string,label:string,detail:string,status:string} */
+	/**
+	 * @since 1.0.0
+	 *
+	 * @return array{id:string,label:string,detail:string,status:string}
+	 */
 	private static function phpVersion(): array {
 		$ok = version_compare( PHP_VERSION, Plugin::MIN_PHP, '>=' );
 
@@ -168,7 +180,11 @@ final class DiagnosticsController {
 		);
 	}
 
-	/** @return array{id:string,label:string,detail:string,status:string} */
+	/**
+	 * @since 1.0.0
+	 *
+	 * @return array{id:string,label:string,detail:string,status:string}
+	 */
 	private static function wpVersion(): array {
 		$version = (string) get_bloginfo( 'version' );
 		$ok = version_compare( $version, Plugin::MIN_WP, '>=' );
@@ -202,6 +218,9 @@ final class DiagnosticsController {
 		return $count;
 	}
 
+	/**
+	 * @since 1.0.0
+	 */
 	private static function registeredBlockCount(): int {
 		$names = array_keys( WP_Block_Type_Registry::get_instance()->get_all_registered() );
 

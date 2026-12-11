@@ -3,6 +3,7 @@
  * Spam challenges: reCAPTCHA v3, reCAPTCHA v2, Cloudflare Turnstile.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -23,6 +24,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * wrong, or the provider cannot be reached, the answer is `unchecked` and the entry is kept with a
  * note. Only a response the provider itself rejects, or one that fails the hostname, action or score
  * checks, is `fail`.
+ *
+ * @since 2.0.0
  */
 final class Challenge {
 
@@ -50,7 +53,11 @@ final class Challenge {
 	 */
 	private const SETUP_ERRORS = [ 'missing-input-secret', 'invalid-input-secret', 'internal-error', 'bad-request' ];
 
-	/** @return array<string, array{siteKey: string, secret: string}> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<string, array{siteKey: string, secret: string}>
+	 */
 	public static function keys(): array {
 		$stored = get_option( self::OPTION, [] );
 		$keys = [];
@@ -66,7 +73,11 @@ final class Challenge {
 		return $keys;
 	}
 
-	/** The site-wide v3 score threshold set in Settings › Forms (0–1). */
+	/**
+	 * The site-wide v3 score threshold set in Settings › Forms (0–1).
+	 *
+	 * @since 2.0.0
+	 */
 	public static function minScore(): float {
 		$stored = get_option( self::OPTION, [] );
 		$score = is_array( $stored ) && is_numeric( $stored['minScore'] ?? null ) ? (float) $stored['minScore'] : self::DEFAULT_MIN_SCORE;
@@ -74,19 +85,31 @@ final class Challenge {
 		return self::clampScore( $score );
 	}
 
-	/** A score threshold held to 0–1, two decimals. */
+	/**
+	 * A score threshold held to 0–1, two decimals.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function clampScore( float $score ): float {
 		return round( max( 0.0, min( 1.0, $score ) ), 2 );
 	}
 
-	/** True when a Form may use this challenge: a known kind with both keys set. */
+	/**
+	 * True when a Form may use this challenge: a known kind with both keys set.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function configured( string $kind ): bool {
 		$keys = self::keys()[ $kind ] ?? null;
 
 		return null !== $keys && '' !== $keys['siteKey'] && '' !== $keys['secret'];
 	}
 
-	/** The public site key, '' when not configured. */
+	/**
+	 * The public site key, '' when not configured.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function siteKey( string $kind ): string {
 		return self::configured( $kind ) ? self::keys()[ $kind ]['siteKey'] : '';
 	}
@@ -98,6 +121,8 @@ final class Challenge {
 	 * loaded site-wide. Both reCAPTCHA kinds share one handle: Google's script loaded for v3
 	 * (`render=<siteKey>`) can also render v2 widgets explicitly, so when a page holds both, the
 	 * v3 address wins.
+	 *
+	 * @since 2.0.0
 	 */
 	public static function enqueue( string $kind ): void {
 		if ( ! self::configured( $kind ) ) {
@@ -140,6 +165,8 @@ final class Challenge {
 	 * Check a challenge response with the provider.
 	 *
 	 * The visitor's IP address is not sent (`remoteip` is optional for both providers).
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array{result: string, score?: float, note?: string} `pass`, `fail`, or `unchecked`
 	 *         (not configured, or the provider could not be reached: the entry is kept).
@@ -231,7 +258,11 @@ final class Challenge {
 		return $withScore( [ 'result' => 'pass' ] );
 	}
 
-	/** @return array{result: string, note: string} */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array{result: string, note: string}
+	 */
 	private static function unchecked(): array {
 		return [
 			'result' => 'unchecked',

@@ -3,6 +3,7 @@
  * What kses keeps of the style engine's inline output, for accounts without unfiltered_html.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -23,6 +24,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * be a colour, gradient, filter or easing function whose arguments are plain values, or a `url()`
  * to an http(s) address or a path on this site (no nested unknown function, no other URL scheme,
  * no comment, no `\ & = }`).
+ *
+ * @since 2.0.0
  */
 final class SafeCss {
 
@@ -44,6 +47,8 @@ final class SafeCss {
 
 	/**
 	 * The `safecss_filter_attr_allow_css` filter.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param bool   $allow_css       Core's verdict.
 	 * @param string $css_test_string The declaration, with the functions core trusts removed.
@@ -75,6 +80,8 @@ final class SafeCss {
 	/**
 	 * The `safe_style_css` filter: the clip-to-text pair a gradient text fill writes, and the
 	 * picture `filter` Image writes (its values are checked in {@see allow()}).
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<int, string> $properties
 	 * @return array<int, string>

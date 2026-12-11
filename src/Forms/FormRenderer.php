@@ -3,6 +3,7 @@
  * Renders a Form block.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -24,13 +25,19 @@ if ( ! defined( 'ABSPATH' ) ) {
  * so the post id, REST URLs, the logged-in nonce and a challenge's site key can change without a
  * migration. Who is emailed and any secret stay on the server: nothing from `email` and nothing
  * from the challenge keys but the public site key reaches the page.
+ *
+ * @since 2.0.0
  */
 final class FormRenderer {
 
 	/** The query var a no-JS send returns with: `?bl_form=<uid>`. */
 	public const SENT_FLAG = 'bl_form';
 
-	/** @param array<string, mixed> $attributes */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @param array<string, mixed> $attributes
+	 */
 	public static function render( array $attributes, string $content, mixed $block = null ): string {
 		$settings = Schema::settings( $attributes );
 		$uid = $settings['uid'];
@@ -125,6 +132,8 @@ final class FormRenderer {
 	 * site-wide default from Settings › Forms (Schema::settings() falls back to 0.5, which is not
 	 * the site's choice).
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $attributes
 	 */
 	public static function minScore( array $attributes ): float {
@@ -137,6 +146,8 @@ final class FormRenderer {
 
 	/**
 	 * The words the behaviour writes, translated here so the page's script needs no i18n.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, string>
 	 */
@@ -151,7 +162,11 @@ final class FormRenderer {
 		];
 	}
 
-	/** True when this page load is the no-JS return from sending this form. */
+	/**
+	 * True when this page load is the no-JS return from sending this form.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function returned( string $uid ): bool {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display flag: it only shows the sent message; nothing is stored or changed.
 		$flag = isset( $_GET[ self::SENT_FLAG ] ) ? sanitize_key( wp_unslash( (string) $_GET[ self::SENT_FLAG ] ) ) : '';
@@ -163,6 +178,8 @@ final class FormRenderer {
 	 * The post the form is in: the block's context, else the current post, else 0. Inside a Loop
 	 * card the context names the looped item, not the page that holds the card; when the item does
 	 * not hold the form but the page being viewed does, the page is the one the send must name.
+	 *
+	 * @since 2.0.0
 	 */
 	private static function postId( mixed $block, string $uid ): int {
 		$context = $block instanceof \WP_Block ? $block->context : ( is_object( $block ) && isset( $block->context ) && is_array( $block->context ) ? $block->context : [] );
@@ -182,7 +199,11 @@ final class FormRenderer {
 		return max( 0, $id );
 	}
 
-	/** A challenge is used only once its keys are set; otherwise the form runs without one. */
+	/**
+	 * A challenge is used only once its keys are set; otherwise the form runs without one.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function challenge( string $kind ): string {
 		return 'none' !== $kind && Challenge::configured( $kind ) ? $kind : 'none';
 	}
@@ -190,6 +211,8 @@ final class FormRenderer {
 	/**
 	 * What happens after sending, resolved for the page: a page id becomes its permalink, a dialog
 	 * anchor its element id.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array{kind: string, title: string, message: string, page: int, dialog: string} $after
 	 * @return array{kind: string, url: string, dialog: string}
@@ -214,7 +237,11 @@ final class FormRenderer {
 		];
 	}
 
-	/** The widget a visible challenge draws into, or the notice reCAPTCHA v3 asks for. */
+	/**
+	 * The widget a visible challenge draws into, or the notice reCAPTCHA v3 asks for.
+	 *
+	 * @since 2.0.0
+	 */
 	private static function challengeMarkup( string $kind ): string {
 		if ( 'recaptcha-v2' === $kind || 'turnstile' === $kind ) {
 			return '<div class="bl-form__challenge" data-bl-challenge="' . esc_attr( $kind ) . '"></div>';
@@ -238,6 +265,8 @@ final class FormRenderer {
 	/**
 	 * The `data-wp-context` attribute, with a leading space.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $context
 	 */
 	private static function context( array $context ): string {
@@ -253,6 +282,8 @@ final class FormRenderer {
 	/**
 	 * Attributes as HTML, each with a leading space; empty strings are left out, `true` is written
 	 * bare.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, string|bool> $attributes
 	 */

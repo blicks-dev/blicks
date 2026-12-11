@@ -3,6 +3,7 @@
  * Form entries: a private post type.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -29,6 +30,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *   _ble_user        the logged-in sender's id    _ble_ip_hash     salted hash, never the address
  *   _ble_ua          the user agent, cut to 255   _ble_challenge   pass | fail | unchecked | none
  *   _ble_log         what was done with it (JSON list of lines)
+ *
+ * @since 2.0.0
  */
 final class Entries {
 
@@ -39,6 +42,8 @@ final class Entries {
 
 	/**
 	 * Every status an entry may have, slug => label: Blicks' own first, then companions'.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, string>
 	 */
@@ -52,6 +57,8 @@ final class Entries {
 		/**
 		 * The statuses an entry may have, slug => label. Blicks' own (new, handled, spam) cannot be
 		 * removed; their labels can be changed. A slug is a key (`sanitize_key`).
+		 *
+		 * @since 2.0.0
 		 *
 		 * @param array<string, string> $statuses
 		 */
@@ -69,12 +76,20 @@ final class Entries {
 		return $out;
 	}
 
-	/** True for a status in {@see self::statuses()}. */
+	/**
+	 * True for a status in {@see self::statuses()}.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function isStatus( string $status ): bool {
 		return '' !== $status && array_key_exists( $status, self::statuses() );
 	}
 
-	/** On `init`. */
+	/**
+	 * On `init`.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function register(): void {
 		register_post_type(
 			self::POST_TYPE,
@@ -102,10 +117,16 @@ final class Entries {
 		);
 	}
 
-	/** Who may read, change and export entries. `manage_options` unless filtered. */
+	/**
+	 * Who may read, change and export entries. `manage_options` unless filtered.
+	 *
+	 * @since 2.0.0
+	 */
 	public static function capability(): bool {
 		/**
 		 * The capability that opens Blicks › Entries and its REST routes.
+		 *
+		 * @since 2.0.0
 		 *
 		 * @param string $capability Default `manage_options`.
 		 */
@@ -117,6 +138,8 @@ final class Entries {
 	/**
 	 * Store one entry. Values are expected already validated and sanitised (Validator); they are
 	 * stored as given.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array{form: string, formTitle?: string, post?: int, page?: string, fields: array<string, mixed>, labels?: array<string, string>, definitions?: array<string, array<string, mixed>>, status?: string, notes?: list<string>, user?: int, ipHash?: string, userAgent?: string, challenge?: string} $entry
 	 * @return int The entry's id, 0 when it could not be stored.
@@ -168,6 +191,8 @@ final class Entries {
 	/**
 	 * One entry, or null when there is no such entry.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return array{id: int, form: string, formTitle: string, post: int, page: string, fields: array<string, mixed>, labels: array<string, string>, definitions: array<string, array<string, mixed>>, status: string, notes: list<string>, user: int, ipHash: string, userAgent: string, challenge: string, received: string, log: list<string>}|null
 	 */
 	public static function get( int $id ): ?array {
@@ -199,6 +224,9 @@ final class Entries {
 		];
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	public static function setStatus( int $id, string $status ): bool {
 		if ( ! self::isStatus( $status ) || null === self::get( $id ) ) {
 			return false;
@@ -212,6 +240,8 @@ final class Entries {
 	/**
 	 * Each stored value as one line of plain text ({@see FieldTypes::display()}), name => text, in
 	 * the entry's order. A field stored before definitions were kept is shown as text.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $entry From {@see self::get()}.
 	 * @return array<string, string>
@@ -236,7 +266,11 @@ final class Entries {
 		return $out;
 	}
 
-	/** Note what was done with an entry: "Saved", "Emailed to …". */
+	/**
+	 * Note what was done with an entry: "Saved", "Emailed to …".
+	 *
+	 * @since 2.0.0
+	 */
 	public static function addLog( int $id, string $line ): void {
 		if ( $id <= 0 ) {
 			return;
@@ -249,6 +283,8 @@ final class Entries {
 
 	/**
 	 * The entry's title in lists: the first email value, else the first non-empty value.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $fields
 	 */
@@ -270,13 +306,20 @@ final class Entries {
 		return '' !== $first ? wp_html_excerpt( $first, 80, '…' ) : __( '(empty entry)', 'blicks' );
 	}
 
+	/**
+	 * @since 2.0.0
+	 */
 	private static function json( mixed $value ): string {
 		$json = wp_json_encode( $value );
 
 		return is_string( $json ) ? $json : '[]';
 	}
 
-	/** @return array<int|string, mixed> */
+	/**
+	 * @since 2.0.0
+	 *
+	 * @return array<int|string, mixed>
+	 */
 	private static function decode( mixed $value ): array {
 		$decoded = is_string( $value ) ? json_decode( $value, true ) : null;
 

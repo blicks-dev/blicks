@@ -3,6 +3,7 @@
  * CSS shadow text, read into the layer objects the style engine stores.
  *
  * @package Blicks
+ * @since 2.0.0
  */
 
 declare(strict_types=1);
@@ -24,6 +25,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * specs are translated here, on the way in, into the layers the editor itself would have saved —
  * the saved markup is the same either way, and the engine's own reading of a string stays as it
  * shipped. Text that does not read as shadows is left alone for the validator to name.
+ *
+ * @since 2.0.0
  */
 final class ShadowText {
 
@@ -38,6 +41,8 @@ final class ShadowText {
 
 	/**
 	 * The `blicks` tree with every shadow written as CSS text turned into layers.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @param array<string, mixed> $blicks
 	 * @return array<string, mixed>
@@ -75,6 +80,8 @@ final class ShadowText {
 	 * the corners object. Copied whole into each corner it is either the wrong shape (two values
 	 * a corner) or invalid (`/` is shorthand-only), and the corners render square.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param array<string, mixed> $blicks
 	 * @return array<string, mixed>
 	 */
@@ -111,6 +118,8 @@ final class ShadowText {
 	/**
 	 * One to four shorthand values spread to four, as CSS does; null for anything else.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @param list<string> $v
 	 * @return list<string>|null
 	 */
@@ -126,6 +135,8 @@ final class ShadowText {
 
 	/**
 	 * `box-shadow` text as layers, first on top, or null when it does not read as one.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<array<string, mixed>>|array<string, mixed>|null One layer as an object, several as a list.
 	 */
@@ -152,6 +163,8 @@ final class ShadowText {
 	/**
 	 * `text-shadow` text as layers — one as an object, several as a list — or null.
 	 *
+	 * @since 2.0.0
+	 *
 	 * @return list<array<string, mixed>>|array<string, mixed>|null
 	 */
 	public static function text( string $css ): ?array {
@@ -176,6 +189,8 @@ final class ShadowText {
 
 	/**
 	 * One layer: two to four lengths (two or three for text), a colour, and `inset` for a box.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return array<string, mixed>|null
 	 */
@@ -227,6 +242,8 @@ final class ShadowText {
 
 	/**
 	 * Split on a separator outside parentheses, so `rgba(0, 0, 0, .4)` stays one token.
+	 *
+	 * @since 2.0.0
 	 *
 	 * @return list<string>
 	 */
