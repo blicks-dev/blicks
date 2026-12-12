@@ -8,6 +8,10 @@
 
 	/* On top: every child shares the one grid cell, so later children layer over earlier ones
 	   (words over a picture). The parent's placement comes from the style tree. */
+	.bl-box--layers {
+		display: grid; /* layering needs a grid; a display set in the style tree still wins */
+	}
+
 	.bl-box--layers > * {
 		grid-area: 1 / 1;
 	}

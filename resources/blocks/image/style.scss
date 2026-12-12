@@ -14,6 +14,9 @@
 			object-fit: var(--bl-img-fit);
 		}
 
+		// A set height, or pinned to a box's edges (a hero's photo): the picture fills the figure.
+		&.bl-h img,
+		&.bl-pos.bl-inset img,
 		&.has-aspect-ratio img {
 			width: 100%;
 			height: 100%;
