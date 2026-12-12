@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use Blicks\Core\BlockNamespaces;
 use Blicks\Core\Plugin as BlicksPlugin;
 
 /**
@@ -105,8 +106,9 @@ final class BlockCatalog {
 	 * A companion's blocks (a header, its rows and menu items) are blocks agents should be able to
 	 * describe and build, so they join the catalogue in the same shape: a `block.json` decoded,
 	 * keyed by slug. The plugin's own entries win a clash and are restored after filtering — a
-	 * companion can add a block here, never redefine one of ours. An entry without a `blicks/`
-	 * name is dropped: the catalogue is keyed by slug, so `acme/box` would shadow `blicks/box`.
+	 * companion can add a block here, never redefine one of ours. An entry whose name is outside
+	 * the family ({@see BlockNamespaces}) is dropped. A `blicks/` entry is keyed by slug; any other
+	 * namespace by its full name, so `blicks-kits/heading` can never shadow `blicks/heading`.
 	 *
 	 * Writing a companion block through MCP also needs its saved shape ({@see BlockShapes},
 	 * `blicks_spec_shapes`); without one it is described but refused on save, by name.
@@ -121,6 +123,7 @@ final class BlockCatalog {
 		 * More blocks for the AI catalogue: slug => decoded `block.json`.
 		 *
 		 * @since 2.0.0
+		 * @since 2.1.0 Accepts blocks from any namespace added through `blicks_block_namespaces`.
 		 *
 		 * @param array<string, array<string, mixed>> $blocks The plugin's own blocks.
 		 */
@@ -130,11 +133,11 @@ final class BlockCatalog {
 		foreach ( is_array( $filtered ) ? $filtered : [] as $meta ) {
 			$name = is_array( $meta ) && is_string( $meta['name'] ?? null ) ? $meta['name'] : '';
 
-			if ( ! str_starts_with( $name, 'blicks/' ) || isset( $own[ self::slug( $name ) ] ) ) {
+			if ( ! BlockNamespaces::isFamily( $name ) || isset( $own[ self::key( $name ) ] ) ) {
 				continue;
 			}
 
-			$added[ self::slug( $name ) ] = $meta;
+			$added[ self::key( $name ) ] = $meta;
 		}
 
 		ksort( $added );
@@ -151,6 +154,17 @@ final class BlockCatalog {
 		$slash = strpos( $name, '/' );
 
 		return false === $slash ? $name : substr( $name, $slash + 1 );
+	}
+
+	/**
+	 * Where a block sits in {@see self::metadata()}: the full name for a block in a companion's
+	 * family namespace (`blicks-kits/heading`), so it can never collide with one of ours; the slug
+	 * for everything else, as before (`blicks/box` → `box`).
+	 *
+	 * @since 2.1.0
+	 */
+	private static function key( string $name ): string {
+		return ! str_starts_with( $name, 'blicks/' ) && BlockNamespaces::isFamily( $name ) ? $name : self::slug( $name );
 	}
 
 	/**
@@ -171,7 +185,7 @@ final class BlockCatalog {
 	 * @since 2.0.0
 	 */
 	public static function has( string $name ): bool {
-		return isset( self::metadata()[ self::slug( $name ) ] );
+		return isset( self::metadata()[ self::key( $name ) ] );
 	}
 
 	/**
@@ -195,7 +209,7 @@ final class BlockCatalog {
 	 * }|null
 	 */
 	public static function describe( string $name ): ?array {
-		$meta = self::metadata()[ self::slug( $name ) ] ?? null;
+		$meta = self::metadata()[ self::key( $name ) ] ?? null;
 
 		if ( null === $meta ) {
 			return null;
@@ -228,7 +242,7 @@ final class BlockCatalog {
 	 * @return list<string>
 	 */
 	public static function allowList( string $name ): array {
-		$controls = self::metadata()[ self::slug( $name ) ]['supports']['blicks']['controls'] ?? [];
+		$controls = self::metadata()[ self::key( $name ) ]['supports']['blicks']['controls'] ?? [];
 
 		return is_array( $controls ) ? array_values( array_map( 'strval', $controls ) ) : [];
 	}
@@ -305,7 +319,7 @@ final class BlockCatalog {
 	 * @return array<string, mixed>
 	 */
 	public static function defaults( string $name ): array {
-		$meta = self::metadata()[ self::slug( $name ) ] ?? null;
+		$meta = self::metadata()[ self::key( $name ) ] ?? null;
 
 		if ( null === $meta || ! is_array( $meta['attributes'] ?? null ) ) {
 			return [];

@@ -23,7 +23,8 @@ auth), so they run under the unit suite:
    block's `save()` and that vitest fails first; re-record it deliberately, then make the PHP match.**
    What cannot be reproduced (a duotone image) is refused by name, never approximated.
 3. **Blocks this plugin does not own travel as markup.** A page is a mix. Anything that is not
-   `blicks/*` is read as its stored markup and written back verbatim, so an agent can change one
+   `blicks/*` (or in a namespace a companion adds through `blicks_block_namespaces`, see
+   `Blicks\Core\BlockNamespaces`) is read as its stored markup and written back verbatim, so an agent can change one
    Blicks section without dropping the paragraph above it. A Blicks block may not be sent as markup
    — that would skip every check here.
 4. **Sizes are bounded** (`Limits`) before anything else runs.

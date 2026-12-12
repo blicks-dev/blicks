@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Blicks\Ai\Spec;
 
+use Blicks\Core\BlockNamespaces;
 use Blicks\Blocks\Fold;
 use Blicks\Data\Bindings;
 use Blicks\Data\ItemSource;
@@ -921,6 +922,7 @@ final class BlockShapes {
 		 * More block shapes for the spec serializer: block name => shape.
 		 *
 		 * @since 2.0.0
+		 * @since 2.1.0 Accepts blocks from any namespace added through `blicks_block_namespaces`.
 		 *
 		 * @param array<string, array<string, mixed>> $shapes The plugin's own shapes.
 		 */
@@ -928,7 +930,7 @@ final class BlockShapes {
 		$added = [];
 
 		foreach ( is_array( $filtered ) ? $filtered : [] as $name => $shape ) {
-			if ( is_string( $name ) && str_starts_with( $name, 'blicks/' ) && ! isset( $own[ $name ] ) && is_array( $shape ) ) {
+			if ( is_string( $name ) && BlockNamespaces::isFamily( $name ) && ! isset( $own[ $name ] ) && is_array( $shape ) ) {
 				$added[ $name ] = $shape;
 			}
 		}
