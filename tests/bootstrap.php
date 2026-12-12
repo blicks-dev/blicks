@@ -573,6 +573,37 @@ if (!function_exists('current_user_can')) {
     }
 }
 
+// The active theme and post meta, for the full-width template (FullWidth).
+if (!function_exists('wp_is_block_theme')) {
+    function wp_is_block_theme(): bool
+    {
+        return (bool) ($GLOBALS['blicks_test_block_theme'] ?? false);
+    }
+}
+
+if (!function_exists('get_stylesheet')) {
+    function get_stylesheet(): string
+    {
+        return (string) ($GLOBALS['blicks_test_stylesheet'] ?? 'twentytwentyfive');
+    }
+}
+
+if (!function_exists('get_template')) {
+    function get_template(): string
+    {
+        return (string) ($GLOBALS['blicks_test_template'] ?? get_stylesheet());
+    }
+}
+
+if (!function_exists('get_post_meta')) {
+    function get_post_meta(int $id, string $key = '', bool $single = false): mixed
+    {
+        $value = $GLOBALS['blicks_test_post_meta'][$id][$key] ?? '';
+
+        return $single ? $value : [$value];
+    }
+}
+
 // The plugin's own tables, in memory, fresh for every test (see phpunit.xml).
 require_once __DIR__ . '/Support/FakeTables.php';
 require_once __DIR__ . '/Support/FreshTables.php';

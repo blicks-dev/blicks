@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use Blicks\Ai\Spec\PostLayout;
+use Blicks\Core\FullWidth;
 
 /**
  * Listing, creating and publishing posts on an agent's behalf.
@@ -139,6 +140,7 @@ final class Posts {
 				'status' => (string) $post->post_status,
 				'modified' => self::modified( $post ),
 				'usesBlicks' => str_contains( (string) $post->post_content, '<!-- wp:blicks/' ),
+				'template' => FullWidth::of( (int) $post->ID ),
 			],
 			array_slice( $editable, ( $page - 1 ) * $perPage, $perPage )
 		);
@@ -157,12 +159,16 @@ final class Posts {
 	/**
 	 * A new draft, owned by the current account.
 	 *
+	 * A page goes on the "Blicks full width" template unless `$fullWidth` is false, or the theme is
+	 * a block theme, which has no such template ({@see FullWidth}).
+	 *
 	 * @since 2.0.0
+	 * @since 2.1.0 Added `$fullWidth`; the result names the template.
 	 *
 	 * @param list<mixed> $blocks
 	 * @return array<string, mixed>
 	 */
-	public static function create( string $title, string $type, array $blocks ): array {
+	public static function create( string $title, string $type, array $blocks, bool $fullWidth = true ): array {
 		if ( ! self::isAllowedType( $type ) ) {
 			return [ 'error' => sprintf( '"%s" is not a post type you can create here. Use one of: %s.', $type, implode( ', ', self::types() ) ) ];
 		}
@@ -182,19 +188,20 @@ final class Posts {
 			$markup = $prepared['markup'];
 		}
 
-		$id = wp_insert_post(
-			wp_slash(
-				[
-					'post_type' => $type,
-					// Always a draft. Making it public is a separate, explicit step.
-					'post_status' => 'draft',
-					'post_title' => sanitize_text_field( $title ),
-					'post_content' => $markup,
-					'post_author' => get_current_user_id(),
-				]
-			),
-			true
-		);
+		$post = [
+			'post_type' => $type,
+			// Always a draft. Making it public is a separate, explicit step.
+			'post_status' => 'draft',
+			'post_title' => sanitize_text_field( $title ),
+			'post_content' => $markup,
+			'post_author' => get_current_user_id(),
+		];
+
+		if ( $fullWidth && 'page' === $type && FullWidth::available() ) {
+			$post['page_template'] = FullWidth::TEMPLATE;
+		}
+
+		$id = wp_insert_post( wp_slash( $post ), true );
 
 		if ( is_wp_error( $id ) ) {
 			return [
@@ -207,6 +214,7 @@ final class Posts {
 			'created' => true,
 			'id' => (int) $id,
 			'status' => 'draft',
+			'template' => FullWidth::of( (int) $id ),
 			'editUrl' => (string) get_edit_post_link( (int) $id, 'raw' ),
 		];
 	}
