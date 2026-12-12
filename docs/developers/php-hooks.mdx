@@ -168,13 +168,69 @@ A key sorts as text unless it is registered with `'type' => 'number'` or `'integ
 (`register_post_meta()`, with or without `show_in_rest`); then it sorts as a number, so `900`
 comes before `1200`. Filtering with greater-than or less-than always compares numbers.
 
+## Page templates
+
+### `blicks_full_width_theme_compat`
+
+Since 2.1.0. On classic themes Blicks adds a **Blicks full width** page template: the theme's header
+and footer around the page content, with no title, sidebar or comments. Pages created through the
+MCP `create-page` tool use it unless the agent passes `"template": "theme"`. Block themes get no
+such template; their page width is set in the Site Editor.
+
+Some themes still size the content from their own per-page setting. This filter maps a theme slug
+(stylesheet or parent template) to the post meta key that holds that setting and its "no sidebar"
+value, plus optional theme mods for a theme that boxes its content unless a layout mod says
+otherwise. On pages using the template, Blicks filters those values when they are read and never
+writes them. Travel Monster, TrailVista, Travel Muni, Travel Booking and Travel Agency are built in.
+
+```php
+add_filter( 'blicks_full_width_theme_compat', fn ( $themes ) => $themes + [
+	'acme-theme' => [
+		'key'   => '_acme_sidebar_layout',
+		'value' => 'no-sidebar',
+		'mods'  => [ 'acme_container' => 'stretched' ],
+	],
+] );
+```
+
+On the template, a block directly in the page content that is not full width (`alignfull`, as a
+Section is by default) and sets no width, max width or margin of its own sits at the content width,
+centred: `--bl-content-width`, which defaults to the design system's content size (the theme's
+`theme.json` content size, else 1200px) so it lines up with a Section's content. Override it on
+`.bl-full-width`.
+
 ## AI agents
+
+### `blicks_block_namespaces`
+
+Since 2.1.0. Block namespaces the MCP tools treat as Blicks blocks, beside `blicks`. A companion
+whose blocks are built on Blicks (`defineBlock`, `supports.blicks`) but named in its own namespace
+adds it here; its blocks can then join the catalogue and shapes below, and are read and written as
+specs instead of as another plugin's markup. Names must look like a block namespace (`acme-kit`);
+`core` and anything else are ignored, and `blicks` is always kept.
+
+```php
+add_filter( 'blicks_block_namespaces', fn ( $namespaces ) => [ ...$namespaces, 'acme-kit' ] );
+```
+
+### `blicks_loop_card_sources`
+
+Since 2.1.0. Loop sources an agent may put inside another Loop's card, beside `item`. A Loop in a
+card normally repeats a list of the card's own item (`"source": "item"`); any other source there
+would repeat its whole list in every card, so the spec checks refuse it as `nested-loop`. A source
+that instead reads the card's item from the `blicks/loopItem` context (a trip's dates inside a
+Trips card) is safe there: name it here.
+
+```php
+add_filter( 'blicks_loop_card_sources', fn ( $sources ) => [ ...$sources, 'acme-kit/dates' ] );
+```
 
 ### `blicks_ai_block_catalog`
 
 More blocks for the catalogue agents read through MCP (`blicks-list-blocks`,
-`blicks-describe-block`): a decoded `block.json` per block, keyed by slug. Only `blicks/*` names are
-kept.
+`blicks-describe-block`): a decoded `block.json` per block. Only names in a Blicks namespace
+(`blicks/*`, or one added through `blicks_block_namespaces`) are kept. A `blicks/*` block is keyed
+by slug; a block in another namespace by its full name, so it never replaces one of Blicks' own.
 
 ```php
 add_filter( 'blicks_ai_block_catalog', function ( $blocks ) {
@@ -191,6 +247,42 @@ Only registered names in the `namespace/name` form are kept; the plugin's own to
 
 ```php
 add_filter( 'blicks_mcp_tools', fn ( $tools ) => [ ...$tools, 'acme/create-header' ] );
+```
+
+### `blicks_mcp_templates`
+
+Since 2.1.0. Block templates the MCP layout tools may read and write. Empty by default: a template
+is site structure, and every page drawn with it changes when it does, so `wp_template` stays out of
+reach unless a companion names it here. Each entry is a template id — `theme//slug` as WordPress
+names it, or `plugin//slug` for one registered with `register_block_template()` — and `*` matches
+any run of characters.
+
+```php
+add_filter( 'blicks_mcp_templates', fn ( $templates ) => [ ...$templates, 'acme-kit//acme-single-*' ] );
+```
+
+An allowed template is listed by `list-posts` with `"postType": "template"`, and read, written and
+dry-run by `get-post-layout` and `update-post-layout` with `"template": "<id>"` in place of `id`.
+Both read and write need `edit_theme_options`, as in the Site Editor, whatever the agent may do
+with pages. The first write turns a template still drawn from its file into a customized
+`wp_template` post, through core's templates controller, so **Clear customizations** in the Site
+Editor restores the file; later writes update that post and keep the previous content as a revision.
+
+`previewWith` (a post the account can read) on `get-post-layout`, `update-post-layout` and
+`validate-layout` returns `preview`: `{ postId, url, loops }`, where each Loop on a registered source
+reports how many items it shows with that post as the current one (`"which": "this"`). It reports;
+it never refuses a write.
+
+### `blicks_mcp_template_preview_url`
+
+Since 2.1.0. The `preview.url` for a template and the post it is previewed with. By default the
+post's own page (its permalink, or a short-lived preview link for an unpublished post the account
+can edit), drawn by whichever template the site picks for it. A companion that can put its template
+on any of its posts returns a link that does.
+
+```php
+add_filter( 'blicks_mcp_template_preview_url', fn ( $url, $template, $post ) =>
+	add_query_arg( 'acme_template', $template->slug, $url ), 10, 3 );
 ```
 
 ### `blicks_spec_shapes`

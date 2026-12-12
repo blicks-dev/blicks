@@ -51,6 +51,11 @@ from your username and the application password.
 | `blicks-create-page` | A new draft, optionally with blocks. Never published | Whoever can create that post type |
 | `blicks-set-post-status` | Draft, pending, publish or private | Whoever can edit that post — and publish it, for publish or private |
 
+Block templates are out of reach unless a plugin opens specific ones (`blicks_mcp_templates`, in the
+[PHP hooks](/developers/php-hooks)). Those are listed with `"postType": "template"` and read or written
+with `"template": "<id>"`, only by an account that can edit templates in the Site Editor
+(`edit_theme_options`).
+
 Read tools are annotated `readOnlyHint`; `update-post-layout` and `set-post-status` are annotated
 `destructiveHint`, so a client knows to ask you before calling them.
 
