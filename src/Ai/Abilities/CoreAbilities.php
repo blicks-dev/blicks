@@ -31,6 +31,7 @@ use Blicks\Data\Pager;
 use Blicks\DesignSystem\Animations;
 use Blicks\DesignSystem\Keyframes;
 use Blicks\Mcp\Posts;
+use Blicks\Mcp\Templates;
 use Blicks\Style\ElementStyle;
 
 /**
@@ -78,6 +79,15 @@ final class CoreAbilities {
 	private const ON_POST = [
 		'cap' => 'edit_post',
 		'arg' => 'id',
+	];
+
+	/**
+	 * A post by `id`, or an allowed template by `template` ({@see Templates}), either read as on
+	 * the post `previewWith`.
+	 */
+	private const ON_POST_OR_TEMPLATE = self::ON_POST + [
+		'templateArg' => 'template',
+		'previewArg' => Templates::PREVIEW_ARG,
 	];
 
 	/** One block as an agent sends it. Children are checked by the validator, not the schema. */
@@ -201,6 +211,34 @@ final class CoreAbilities {
 			'type' => 'integer',
 			'minimum' => 1,
 			'description' => $description,
+		];
+	}
+
+	/**
+	 * @since 2.1.0
+	 *
+	 * @return array<string, mixed>
+	 */
+	private static function templateId(): array {
+		return [
+			'type' => 'string',
+			'maxLength' => 200,
+			'description' => 'A block template\'s id, as list-posts with postType "template" returns it (e.g. "theme//single-trip"), '
+				. 'in place of id. Only templates this site opens to agents, and only for an account that may edit templates.',
+		];
+	}
+
+	/**
+	 * @since 2.1.0
+	 *
+	 * @return array<string, mixed>
+	 */
+	private static function previewWith(): array {
+		return [
+			'type' => 'integer',
+			'minimum' => 1,
+			'description' => 'A post you can read (a trip, say) for blocks that show the current post: the response\'s '
+				. '"preview" says what each such Loop shows for it, and gives a link to see it. For templates.',
 		];
 	}
 
@@ -694,6 +732,7 @@ final class CoreAbilities {
 				'properties' => [
 					'blocks' => self::blocksInput( 'The blocks to check, as update-post-layout takes them.' ),
 					'block' => self::BLOCK,
+					'previewWith' => self::previewWith(),
 				],
 				'additionalProperties' => false,
 			],
@@ -705,9 +744,20 @@ final class CoreAbilities {
 					$blocks[] = $input['block'];
 				}
 
-				return self::validate( $blocks );
+				$previewWith = (int) ( $input[ Templates::PREVIEW_ARG ] ?? 0 );
+				$result = self::validate( $blocks );
+
+				if ( $previewWith > 0 && true === $result['valid'] ) {
+					$preview = Templates::preview( null, array_map( static fn ( mixed $block ): BlockSpec => BlockSpec::fromArray( (array) $block ), $blocks ), $previewWith );
+					$result += $preview;
+				}
+
+				return $result;
 			},
-			'permission' => self::READ,
+			'permission' => [
+				'cap' => self::READ,
+				'previewArg' => Templates::PREVIEW_ARG,
+			],
 			'meta' => self::meta( true ),
 		];
 	}
@@ -774,7 +824,8 @@ final class CoreAbilities {
 		return [
 			'label' => 'List posts you can edit',
 			'description' => 'Find pages and posts to work on: only ones your account may edit, newest change first, '
-				. 'with whether each already uses Blicks blocks. Use the id with get-post-layout.',
+				. 'with whether each already uses Blicks blocks and its page template ("full-width", "theme" or the '
+				. 'theme template\'s name). Use the id with get-post-layout.',
 			'category' => self::CATEGORY,
 			'input_schema' => [
 				'type' => 'object',
@@ -782,7 +833,7 @@ final class CoreAbilities {
 					'postType' => [
 						'type' => 'string',
 						'maxLength' => 40,
-						'description' => 'A post type, e.g. "page" (default) or "post".',
+						'description' => 'A post type, e.g. "page" (default) or "post"; "template" for the block templates this site opens to agents.',
 					],
 					'search' => [
 						'type' => 'string',
@@ -802,7 +853,7 @@ final class CoreAbilities {
 				'additionalProperties' => false,
 			],
 			'output_schema' => [ 'type' => 'object' ],
-			'execute_callback' => static fn ( array $input = [] ): array => Posts::list( $input ),
+			'execute_callback' => static fn ( array $input = [] ): array => Templates::TYPE === ( $input['postType'] ?? null ) ? Templates::list() : Posts::list( $input ),
 			'permission' => self::READ,
 			'meta' => self::meta( true ),
 		];
@@ -818,24 +869,32 @@ final class CoreAbilities {
 			'label' => 'Read a post\'s Blicks layout',
 			'description' => 'Read one post or page you can edit and return its blocks as a tree, with the style values '
 				. 'set on each. Blocks from other plugins come back as { name, markup }; send them back unchanged '
-				. 'to keep them — they cannot be edited over MCP. Read before you change a page.',
+				. 'to keep them — they cannot be edited over MCP. Read before you change a page. For a block template '
+				. 'this site opens to agents (list-posts with postType "template"), pass its id as template instead of id.',
 			'category' => self::CATEGORY,
 			'input_schema' => [
 				'type' => 'object',
-				'properties' => [ 'id' => self::postId( 'The post or page ID.' ) ],
-				'required' => [ 'id' ],
+				'properties' => [
+					'id' => self::postId( 'The post or page ID.' ),
+					'template' => self::templateId(),
+					'previewWith' => self::previewWith(),
+				],
 				'additionalProperties' => false,
 			],
 			'output_schema' => [ 'type' => 'object' ],
 			'execute_callback' => static function ( array $input ): array {
-				$layout = PostLayout::read( (int) $input['id'] );
+				if ( is_string( $input['template'] ?? null ) ) {
+					return Templates::read( $input['template'], (int) ( $input[ Templates::PREVIEW_ARG ] ?? 0 ) );
+				}
+
+				$layout = PostLayout::read( (int) ( $input['id'] ?? 0 ) );
 
 				// Unreachable in practice: `edit_post` is false for an id with no post, so a missing
 				// post is refused by the permission gate first, and "no such post" stays
 				// indistinguishable from "not yours". This covers a post deleted in between.
-				return $layout ?? [ 'error' => sprintf( 'Post %d could not be read.', (int) $input['id'] ) ];
+				return $layout ?? [ 'error' => sprintf( 'Post %d could not be read.', (int) ( $input['id'] ?? 0 ) ) ];
 			},
-			'permission' => self::ON_POST,
+			'permission' => self::ON_POST_OR_TEMPLATE,
 			'meta' => self::meta( true ),
 		];
 	}
@@ -853,28 +912,39 @@ final class CoreAbilities {
 				. 'blocks from other plugins can only be kept exactly as they are. Nothing is written if '
 				. 'anything is wrong — every problem is returned instead. Set dryRun to check the write, '
 				. 'including what WordPress would strip for your account, without saving. The previous content '
-				. 'is kept as a revision; the response names it so the change can be undone from the editor.',
+				. 'is kept as a revision; the response names it so the change can be undone from the editor. For an '
+				. 'allowed block template pass template instead of id: it changes every page the template draws, the '
+				. 'first write turns its file into a customized template (Clear customizations in the Site Editor restores it).',
 			'category' => self::CATEGORY,
 			'input_schema' => [
 				'type' => 'object',
 				'properties' => [
 					'id' => self::postId( 'The post or page ID to rewrite.' ),
+					'template' => self::templateId(),
 					'blocks' => self::blocksInput( 'The complete block tree the post should contain, in order.' ),
 					'dryRun' => [
 						'type' => 'boolean',
 						'description' => 'Check everything and report, but do not save.',
 					],
+					'previewWith' => self::previewWith(),
 				],
-				'required' => [ 'id', 'blocks' ],
+				'required' => [ 'blocks' ],
 				'additionalProperties' => false,
 			],
 			'output_schema' => [ 'type' => 'object' ],
-			'execute_callback' => static fn ( array $input ): array => PostLayout::write(
-				(int) $input['id'],
-				array_values( (array) $input['blocks'] ),
-				true === ( $input['dryRun'] ?? false )
-			),
-			'permission' => self::ON_POST,
+			'execute_callback' => static fn ( array $input ): array => is_string( $input['template'] ?? null )
+				? Templates::write(
+					$input['template'],
+					array_values( (array) $input['blocks'] ),
+					true === ( $input['dryRun'] ?? false ),
+					(int) ( $input[ Templates::PREVIEW_ARG ] ?? 0 )
+				)
+				: PostLayout::write(
+					(int) ( $input['id'] ?? 0 ),
+					array_values( (array) $input['blocks'] ),
+					true === ( $input['dryRun'] ?? false )
+				),
+			'permission' => self::ON_POST_OR_TEMPLATE,
 			'meta' => self::meta( false, true, false ),
 		];
 	}
@@ -888,8 +958,9 @@ final class CoreAbilities {
 		return [
 			'label' => 'Create a draft page',
 			'description' => 'Create a new page (or post) as a draft owned by you, optionally with Blicks blocks, '
-				. 'validated exactly as update-post-layout validates them. It is never published by this tool; use '
-				. 'set-post-status when the user asks for that.',
+				. 'validated exactly as update-post-layout validates them. A page goes on the Blicks full-width '
+				. 'template (the theme\'s header and footer, no sidebar) unless you set template to "theme"; block '
+				. 'themes keep their own. It is never published by this tool; use set-post-status when the user asks for that.',
 			'category' => self::CATEGORY,
 			'input_schema' => [
 				'type' => 'object',
@@ -904,6 +975,11 @@ final class CoreAbilities {
 						'description' => '"page" (default) or "post".',
 					],
 					'blocks' => self::blocksInput( 'The blocks the draft starts with.' ),
+					'template' => [
+						'type' => 'string',
+						'enum' => [ 'full-width', 'theme' ],
+						'description' => '"full-width" (default) or "theme" for the theme\'s default page layout. Pages only.',
+					],
 				],
 				'required' => [ 'title' ],
 				'additionalProperties' => false,
@@ -912,7 +988,8 @@ final class CoreAbilities {
 			'execute_callback' => static fn ( array $input ): array => Posts::create(
 				(string) $input['title'],
 				is_string( $input['postType'] ?? null ) ? $input['postType'] : 'page',
-				array_values( (array) ( $input['blocks'] ?? [] ) )
+				array_values( (array) ( $input['blocks'] ?? [] ) ),
+				'theme' !== ( $input['template'] ?? null )
 			),
 			'permission' => [
 				'typeCap' => 'create_posts',

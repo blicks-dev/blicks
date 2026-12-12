@@ -72,9 +72,25 @@ final class CoreAbilitiesTest extends TestCase
 
     public function test_read_tools_need_the_editor_capability_not_just_a_login(): void
     {
-        foreach (['blicks/list-blocks', 'blicks/describe-block', 'blicks/get-design-system', 'blicks/validate-layout', 'blicks/list-posts'] as $name) {
+        foreach (['blicks/list-blocks', 'blicks/describe-block', 'blicks/get-design-system', 'blicks/list-posts'] as $name) {
             $this->assertSame('edit_posts', CoreAbilities::all()[$name]['permission'], $name);
         }
+
+        $this->assertSame(['cap' => 'edit_posts', 'previewArg' => 'previewWith'], CoreAbilities::all()['blicks/validate-layout']['permission']);
+    }
+
+    public function test_the_layout_tools_take_a_template_and_a_post_to_preview_it_with(): void
+    {
+        foreach (['blicks/get-post-layout', 'blicks/update-post-layout'] as $name) {
+            $args = CoreAbilities::all()[$name];
+            $this->assertSame('template', $args['permission']['templateArg'], $name);
+            $this->assertSame('previewWith', $args['permission']['previewArg'], $name);
+            $this->assertArrayHasKey('template', $args['input_schema']['properties'], $name);
+            $this->assertArrayHasKey('previewWith', $args['input_schema']['properties'], $name);
+            $this->assertNotContains('id', $args['input_schema']['required'] ?? [], $name);
+        }
+
+        $this->assertArrayHasKey('previewWith', CoreAbilities::all()['blicks/validate-layout']['input_schema']['properties']);
     }
 
     #[DataProvider('names')]
