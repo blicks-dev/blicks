@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use Blicks\Core\BlockNamespaces;
 use Blicks\Ai\Catalog\BlockCatalog;
 use Blicks\Ai\Catalog\ControlCatalog;
 use Blicks\Data\ItemSource;
@@ -199,7 +200,7 @@ final class SpecValidator {
 			],
 		];
 
-		if ( str_starts_with( $spec->name, 'blicks/' ) ) {
+		if ( BlockNamespaces::isFamily( $spec->name ) ) {
 			return $fail( sprintf( '"%s" is a Blicks block: send it as { name, attributes, blicks, innerBlocks }, not as markup.', $spec->name ) );
 		}
 
@@ -268,7 +269,7 @@ final class SpecValidator {
 				continue;
 			}
 
-			if ( str_starts_with( (string) ( $child['blockName'] ?? '' ), 'blicks/' ) || self::nestsBlicks( $child ) ) {
+			if ( BlockNamespaces::isFamily( (string) ( $child['blockName'] ?? '' ) ) || self::nestsBlicks( $child ) ) {
 				return true;
 			}
 		}
@@ -395,6 +396,28 @@ final class SpecValidator {
 	}
 
 	/**
+	 * Loop sources that may sit inside another Loop's card because they read that card's item, the
+	 * way `"source": "item"` does (Blicks Kits' trip dates or facts inside a Trips card).
+	 *
+	 * @since 2.1.0
+	 *
+	 * @return list<string>
+	 */
+	private static function cardSources(): array {
+		/**
+		 * Loop sources allowed inside another Loop's card, besides `item`: each reads the card's item
+		 * (its `blicks/loopItem` context) instead of repeating its own whole list in every card.
+		 *
+		 * @since 2.1.0
+		 *
+		 * @param list<string> $sources Source ids. Empty by default.
+		 */
+		$sources = apply_filters( 'blicks_loop_card_sources', [] );
+
+		return is_array( $sources ) ? array_values( array_filter( $sources, 'is_string' ) ) : [];
+	}
+
+	/**
 	 * A Loop: its source must be one the page can read, and it needs a card to repeat.
 	 *
 	 * Checked here rather than left to the page because a Loop with a bad source renders its empty
@@ -412,7 +435,7 @@ final class SpecValidator {
 		// Inside a card, a Loop repeats a list the card's item holds (`"source": "item"`, a trip's days
 		// or its FAQs), as ItemSource renders it; any other source there would repeat the whole list
 		// again in every card.
-		if ( $inLoop && ItemSource::ID !== $source ) {
+		if ( $inLoop && ItemSource::ID !== $source && ! in_array( $source, self::cardSources(), true ) ) {
 			$errors[] = [
 				'path' => $path,
 				'reason' => 'nested-loop',

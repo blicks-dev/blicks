@@ -75,6 +75,23 @@ final class LoopSpecTest extends TestCase
         $this->assertSame(['nested-loop'], self::reasons($trip));
     }
 
+    public function test_a_source_named_as_a_card_source_may_sit_in_a_card(): void
+    {
+        // A companion source that reads the card's item (Blicks Kits' trip dates inside a Trips card).
+        blicks_test_add_filter('blicks_loop_card_sources', static fn (array $sources): array => [...$sources, 'json']);
+        $trip = self::loop(['source' => 'json', 'data' => '[{"title":"A"}]'], [
+            self::loop(['source' => 'json', 'data' => '[{"title":"B"}]']),
+        ]);
+
+        try {
+            $this->assertSame([], self::reasons($trip));
+        } finally {
+            blicks_test_reset_filters();
+        }
+
+        $this->assertSame(['nested-loop'], self::reasons($trip), 'without the filter it is refused again');
+    }
+
     public function test_an_item_loop_needs_a_card_around_it_and_a_list_to_repeat(): void
     {
         $this->assertSame(['item-outside-loop'], self::reasons(self::loop(['source' => 'item', 'path' => 'faq'])));

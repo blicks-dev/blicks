@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 namespace Blicks\Ai\Spec;
 
+use Blicks\Core\BlockNamespaces;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -70,7 +72,7 @@ final class SpecParser {
 				continue;
 			}
 
-			if ( ! str_starts_with( $name, 'blicks/' ) ) {
+			if ( ! BlockNamespaces::isFamily( $name ) ) {
 				$specs[] = new BlockSpec( $name, [], [], [], self::markup( $block ) );
 				continue;
 			}
