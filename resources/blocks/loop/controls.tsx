@@ -155,7 +155,10 @@ function DataSec( { attributes, setAttributes, clientId }: PanelProps ) {
 	return (
 		<Sec title={ __( 'Data', 'blicks' ) } icon="database" value={ data ? sprintf( /* translators: %d: items */ _n( '%d item', '%d items', data.total, 'blicks' ), data.total ) : '' }>
 			<Row label={ __( 'Comes from', 'blicks' ) } stack set={ source !== 'json' } hint={ __( 'JSON · an endpoint · a WordPress query', 'blicks' ) } note={ sourceNote } noteIcon="info">
-				<SegText label={ __( 'Where the items come from', 'blicks' ) } options={ sourceOptions } value={ source } onChange={ ( v ) => setAttributes( loopSource( v ) ? { source: v, sourceArgs: {} } : { source: v } ) } />
+				{ /* Buttons fit a few sources; once plugins add more, long labels clip, so it becomes a list. */ }
+				{ sourceOptions.length > 6
+					? <Select label={ __( 'Where the items come from', 'blicks' ) } options={ sourceOptions } value={ source } onChange={ ( v ) => setAttributes( loopSource( v ) ? { source: v, sourceArgs: {} } : { source: v } ) } />
+					: <SegText label={ __( 'Where the items come from', 'blicks' ) } options={ sourceOptions } value={ source } onChange={ ( v ) => setAttributes( loopSource( v ) ? { source: v, sourceArgs: {} } : { source: v } ) } /> }
 			</Row>
 
 			{ Settings && (
