@@ -25,11 +25,9 @@ const include = [
     // The production Composer install: the WordPress MCP Adapter and Jetpack's autoloader
     // (both GPL-2.0-or-later), plus the autoloaders themselves. Dev tools are not installed.
     'vendor',
+    // The "Blicks full width" page template (src/Core/FullWidth.php).
+    'templates/full-width.php',
 ];
-
-// `templates/` is deliberately absent. It holds nothing but a .gitkeep, so listing it here
-// bought no files and made the release fail outright if the empty directory were ever
-// removed. Add it back the moment something actually ships from it.
 
 
 // PHP reads these from resources/ at runtime by absolute path, so they must ship even though

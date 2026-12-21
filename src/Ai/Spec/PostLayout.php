@@ -14,6 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use Blicks\Core\BlockNamespaces;
+use Blicks\Core\FullWidth;
 use Blicks\Ai\Abilities\CoreAbilities;
 use Blicks\DesignSystem\Catalogue;
 
@@ -61,6 +63,7 @@ final class PostLayout {
 			'title' => (string) $post->post_title,
 			'type' => (string) $post->post_type,
 			'status' => (string) $post->post_status,
+			'template' => FullWidth::of( (int) $post->ID ),
 			'modified' => self::modified( $post ),
 			'blockCount' => self::count( $specs ),
 			'blocks' => array_map( static fn ( BlockSpec $spec ): array => $spec->toArray(), $specs ),
@@ -516,7 +519,7 @@ final class PostLayout {
 		$out = [];
 
 		foreach ( $specs as $spec ) {
-			if ( $spec->isOpaque() || ! str_starts_with( $spec->name, 'blicks/' ) ) {
+			if ( $spec->isOpaque() || ! BlockNamespaces::isFamily( $spec->name ) ) {
 				$out[] = $spec;
 				continue;
 			}

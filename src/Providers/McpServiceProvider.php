@@ -27,6 +27,7 @@ use Blicks\Mcp\AdapterBoot;
 use Blicks\Mcp\DraftPreview;
 use Blicks\Mcp\EditorLink;
 use Blicks\Mcp\Posts;
+use Blicks\Mcp\Templates;
 
 /**
  * The one place the MCP layer touches WordPress.
@@ -124,9 +125,45 @@ final class McpServiceProvider extends ServiceProvider {
 	 * Per-post checks also require the post's type to be one an agent may touch
 	 * ({@see Posts::types()}) — `edit_post` alone would admit a template or a navigation menu.
 	 *
+	 * Two keys add to any array form: `templateArg` names an input that, when given, replaces the
+	 * check with the template's own — a template a companion allowed, and `edit_theme_options`, as
+	 * in the Site Editor ({@see Templates}); `previewArg` names an input that, when given, must be
+	 * a post the account may read.
+	 *
 	 * @since 2.0.0
+	 * @since 2.1.0 `templateArg`, `previewArg`, and `[ 'cap' => … ]` alone for a site-wide capability.
 	 */
 	public static function permissionCallback( mixed $permission ): callable {
+		if ( is_array( $permission ) && ( isset( $permission['templateArg'] ) || isset( $permission['previewArg'] ) ) ) {
+			$templateArg = is_string( $permission['templateArg'] ?? null ) ? $permission['templateArg'] : null;
+			$previewArg = is_string( $permission['previewArg'] ?? null ) ? $permission['previewArg'] : null;
+			$base = self::permissionCallback( array_diff_key( $permission, array_flip( [ 'templateArg', 'previewArg' ] ) ) );
+
+			return static function ( mixed $input = null ) use ( $templateArg, $previewArg, $base ): bool {
+				$input = is_array( $input ) ? $input : [];
+
+				if ( null !== $previewArg && array_key_exists( $previewArg, $input ) ) {
+					$id = $input[ $previewArg ];
+					$id = is_int( $id ) || ( is_string( $id ) && ctype_digit( $id ) ) ? (int) $id : 0;
+					$post = $id > 0 ? get_post( $id ) : null;
+
+					if ( null === $post || 'trash' === $post->post_status || ! current_user_can( 'read_post', $id ) ) {
+						return false;
+					}
+				}
+
+				if ( null !== $templateArg && array_key_exists( $templateArg, $input ) ) {
+					return Access::enabled() && is_string( $input[ $templateArg ] ) && Templates::canEdit( $input[ $templateArg ] );
+				}
+
+				return (bool) $base( $input );
+			};
+		}
+
+		if ( is_array( $permission ) && is_string( $permission['cap'] ?? null ) && ! isset( $permission['arg'] ) && 1 === count( $permission ) ) {
+			$permission = $permission['cap'];
+		}
+
 		if ( is_string( $permission ) && '' !== $permission ) {
 			return static fn (): bool => Access::enabled() && current_user_can( $permission );
 		}
